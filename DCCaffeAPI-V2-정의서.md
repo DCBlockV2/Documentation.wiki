@@ -1,9 +1,11 @@
 ## API Version 
 * [API Versioning 3가지 방법 - 참고 자료](https://restfulapi.net/versioning/)
 * API Version은 Request Header에 다음과 같이 설정한다.
+
 ```
-Accept: application/vnd.digicap.v1+json
+Accept: application/vnd.digicap.v2+json
 ```
+
 ## API Header
 * 요청 API 중에서 Body에 json 데이터를 전달하는 경우에는 아래와 같이 Content-Type을 설정한다.
 ```
