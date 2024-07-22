@@ -1,0 +1,968 @@
+## API Version 
+* [API Versioning 3가지 방법 - 참고 자료](https://restfulapi.net/versioning/)
+* API Version은 Request Header에 다음과 같이 설정한다.
+```
+Accept: application/vnd.digicap.v1+json
+```
+## API Header
+* 요청 API 중에서 Body에 json 데이터를 전달하는 경우에는 아래와 같이 Content-Type을 설정한다.
+```
+Content-Type: application/json; charset=utf-8
+```
+
+## API URL 구조
+* Caffe Server API URL 구조는 IP:PORT/api/caffe/{상세URL} 이다.
+```
+http://IP:PORT/api/caffe
+```
+
+## API 에러
+* 제공하는 모든 API의 HTTP Status 200이면 성공이다. 
+* API의 Response Http Status가 200이면 각각의 API에서 정의된 응답이 json 형태로 전달된다.
+* Http Status 200을 제외한 3xx, 4xx, 5xx 에러는 아래와 같이 전달된다.
+
+Name  |type  |Description
+------|------|-----------
+code  |int   |Reservd. 확장이 필요하면 사용, 현재는 HTTP STATUS가 전달 
+reason|string|에러 이유
+
+```json
+{
+    "code": 500,
+    "reason": "unknown exception"
+}
+```
+
+## API 목록
+* Caffe(키오스크)에서 필요한 API
+  * [메뉴 목록 조회](https://github.com/dcblock/wiki/wiki/DCCaffeAPI-%EC%A0%95%EC%9D%98#%EB%A9%94%EB%89%B4-%EB%AA%A9%EB%A1%9D-%EC%A1%B0%ED%9A%8C) ![](https://img.shields.io/badge/status-up-brightgreen.svg)
+  * [영수증 번호 요청](https://github.com/dcblock/wiki/wiki/DCCaffeAPI-%EC%A0%95%EC%9D%98#%EC%98%81%EC%88%98%EC%A6%9D-%EB%B2%88%ED%98%B8-%EC%9A%94%EC%B2%AD) ![](https://img.shields.io/badge/status-up-brightgreen.svg)
+  * [구매 요청](https://github.com/dcblock/wiki/wiki/DCCaffeAPI-%EC%A0%95%EC%9D%98#%EA%B5%AC%EB%A7%A4-%EC%9A%94%EC%B2%AD) ![](https://img.shields.io/badge/status-up-brightgreen.svg)
+  * [구매 취소 요청](https://github.com/dcblock/wiki/wiki/DCCaffeAPI-%EC%A0%95%EC%9D%98#%EA%B5%AC%EB%A7%A4-%EC%B7%A8%EC%86%8C-%EC%9A%94%EC%B2%AD) ![](https://img.shields.io/badge/status-up-brightgreen.svg)
+  * [누적 총액 요청](https://github.com/dcblock/wiki/wiki/DCCaffeAPI-정의#누적-총액-요청) ![](https://img.shields.io/badge/status-up-brightgreen.svg)
+  * [일회용 구매목록 URI 생성 요청](https://github.com/dcblock/wiki/wiki/DCCaffeAPI-%EC%A0%95%EC%9D%98#%EC%9D%BC%ED%9A%8C%EC%9A%A9-%EA%B5%AC%EB%A7%A4%EB%AA%A9%EB%A1%9D-uri-%EC%83%9D%EC%84%B1-%EC%9A%94%EC%B2%AD) ![](https://img.shields.io/badge/status-up-brightgreen.svg)
+  * [일회용 구매목록 URI를 이용한 내역 조회](https://github.com/dcblock/wiki/wiki/DCCaffeAPI-%EC%A0%95%EC%9D%98#%EC%9D%BC%ED%9A%8C%EC%9A%A9-%EA%B5%AC%EB%A7%A4%EB%AA%A9%EB%A1%9D-uri%EB%A5%BC-%EC%9D%B4%EC%9A%A9%ED%95%9C-%EB%82%B4%EC%97%AD-%EC%A1%B0%ED%9A%8C) ![](https://img.shields.io/badge/status-up-brightgreen.svg)
+
+
+* 백오피스에서 필요한 Caffe API
+  * [카테고리 조회](https://github.com/dcblock/wiki/wiki/DCCaffeAPI-%EC%A0%95%EC%9D%98#%EC%B9%B4%ED%85%8C%EA%B3%A0%EB%A6%AC-%EB%AA%A9%EB%A1%9D-%EC%A1%B0%ED%9A%8C) ![](https://img.shields.io/badge/status-up-brightgreen.svg)
+  * [카테고리 삭제](https://github.com/dcblock/wiki/wiki/DCCaffeAPI-%EC%A0%95%EC%9D%98#%EC%B9%B4%ED%85%8C%EA%B3%A0%EB%A6%AC-%EC%82%AD%EC%A0%9C) ![](https://img.shields.io/badge/status-up-brightgreen.svg)
+  * [카테고리 추가](https://github.com/dcblock/wiki/wiki/DCCaffeAPI-%EC%A0%95%EC%9D%98#%EC%B9%B4%ED%85%8C%EA%B3%A0%EB%A6%AC-%EC%B6%94%EA%B0%80) ![](https://img.shields.io/badge/status-up-brightgreen.svg)
+  * [카테고리 수정](https://github.com/dcblock/wiki/wiki/DCCaffeAPI-%EC%A0%95%EC%9D%98#%EC%B9%B4%ED%85%8C%EA%B3%A0%EB%A6%AC-%EC%88%98%EC%A0%95) ![](https://img.shields.io/badge/status-up-brightgreen.svg)
+  * [메뉴 삭제](https://github.com/dcblock/wiki/wiki/DCCaffeAPI-%EC%A0%95%EC%9D%98#%EB%A9%94%EB%89%B4-%EC%82%AD%EC%A0%9C) ![](https://img.shields.io/badge/status-up-brightgreen.svg)
+  * [메뉴 추가](https://github.com/dcblock/wiki/wiki/DCCaffeAPI-%EC%A0%95%EC%9D%98#%EB%A9%94%EB%89%B4-%EC%B6%94%EA%B0%80) ![](https://img.shields.io/badge/status-up-brightgreen.svg)
+  * [메뉴 수정](https://github.com/dcblock/wiki/wiki/DCCaffeAPI-%EC%A0%95%EC%9D%98#%EB%A9%94%EB%89%B4-%EC%88%98%EC%A0%95) ![](https://img.shields.io/badge/status-up-brightgreen.svg)
+  * [구매 취소 승인](https://github.com/dcblock/wiki/wiki/DCCaffeAPI-%EC%A0%95%EC%9D%98#%EA%B5%AC%EB%A7%A4-%EC%B7%A8%EC%86%8C-%EC%8A%B9%EC%9D%B8%EB%B0%B1%EC%98%A4%ED%94%BC%EC%8A%A4%EC%97%90%EC%84%9C%EB%A7%8C-%EA%B0%80%EB%8A%A5) ![](https://img.shields.io/badge/status-up-brightgreen.svg)
+  * [구매취소 목록 조회](https://github.com/dcblock/wiki/wiki/DCCaffeAPI-%EC%A0%95%EC%9D%98#%EA%B5%AC%EB%A7%A4%EC%B7%A8%EC%86%8C-%EB%AA%A9%EB%A1%9D-%EC%A1%B0%ED%9A%8C) ![](https://img.shields.io/badge/status-up-brightgreen.svg)
+  * [사용자 구매 목록 조회](https://github.com/dcblock/wiki/wiki/DCCaffeAPI-%EC%A0%95%EC%9D%98#%EC%82%AC%EC%9A%A9%EC%9E%90-%EA%B5%AC%EB%A7%A4-%EB%AA%A9%EB%A1%9D-%EC%A1%B0%ED%9A%8C) ![](https://img.shields.io/badge/status-up-brightgreen.svg)
+  * [정산 목록 조회](https://github.com/dcblock/wiki/wiki/DCCaffeAPI-%EC%A0%95%EC%9D%98#%EC%A0%95%EC%82%B0-%EB%AA%A9%EB%A1%9D-%EC%A1%B0%ED%9A%8C) ![](https://img.shields.io/badge/status-up-brightgreen.svg)
+  * [사용자의 상세 정산 조회](https://github.com/dcblock/wiki/wiki/DCCaffeAPI-%EC%A0%95%EC%9D%98#%EC%82%AC%EC%9A%A9%EC%9E%90%EC%9D%98-%EC%83%81%EC%84%B8-%EC%A0%95%EC%82%B0-%EC%A1%B0%ED%9A%8C)![](https://img.shields.io/badge/status-up-brightgreen.svg)
+  * [손님결제 정산 금액 조회](https://github.com/dcblock/wiki/wiki/DCCaffeAPI-%EC%A0%95%EC%9D%98#%EC%86%90%EB%8B%98%EA%B2%B0%EC%A0%9C-%EC%A0%95%EC%82%B0-%EA%B8%88%EC%95%A1-%EC%A1%B0%ED%9A%8C)![](https://img.shields.io/badge/status-up-brightgreen.svg)
+  * [손님결제 정산 목록 조회](https://github.com/dcblock/wiki/wiki/DCCaffeAPI-%EC%A0%95%EC%9D%98#%EC%86%90%EB%8B%98%EA%B2%B0%EC%A0%9C-%EC%A0%95%EC%82%B0-%EB%AA%A9%EB%A1%9D-%EC%A1%B0%ED%9A%8C)![](https://img.shields.io/badge/status-up-brightgreen.svg)
+* deprecated
+  * ~[사용자 정보 조회](https://github.com/dcblock/wiki/wiki/Restful-API-%EC%A0%95%EC%9D%98#%EC%82%AC%EC%9A%A9%EC%9E%90-%EC%A0%95%EB%B3%B4-%EC%A1%B0%ED%9A%8C)~
+
+***
+### 메뉴 목록 조회
+카페에서 제공하는 모든 메뉴의 목록을 조회한다.
+```http
+GET /menus
+```
+#### Response Example
+
+키      |설명         |타입
+--------|------------|-------
+category|카테고리 코드|integer
+code    |메뉴 코드    |integer
+
+```json
+HTTP/1.1 200 OK
+
+{
+  "Coffee": [
+    {
+      "category": 100,
+      "code": 1,
+      "name_en": "americano",
+      "name_kr": "아메리카노",
+      "price": 2500,
+      "type": "HOT",
+      "size": "REGULAR",
+      "event_name": "",
+      "discounts": {
+        "digicap": 1000,
+        "covision": 0
+      }
+    },
+    {
+      "category": 100,
+      "code": 1,
+      "name_en": "latte",
+      "name_kr": "라떼",
+      "price": 2500,
+      "type": "HOT",
+      "size": "REGULAR",
+      "event_name": "",
+      "discounts": {
+        "digicap": 1000,
+        "covision": 0
+      }      
+    }
+  ],
+  "Tea": [
+    {
+      "category": 100,
+      "code": 1,
+      "name_en": "Green Tea",
+      "name_kr": "녹차",
+      "price": 2500,
+      "type": "HOT",
+      "size": "REGULAR",
+      "event_name": "",
+      "discounts": {}      
+    },
+    {
+      "category": 100,
+      "code": 1,
+      "name_en": "Luisbos",
+      "name_kr": "루이보스",
+      "price": 2500,
+      "type": "HOT",
+      "size": "REGULAR",
+      "event_name": "",
+      "discounts": {}      
+    }
+  ]
+}
+```
+
+***
+### 영수증 번호 요청
+구매를 위한 영수증 번호를 요청한다. 
+
+**RFCard ID값 변환 규칙**
+> ID (Decimal): 
+>3399775588
+>
+> rfid with SHA256 (String): 
+> 665912DA70E7989D466A98AAE10DE30260DD51AB380643026DF25646EB94264B
+
+```http
+POST /purchases/purchase/receipt/id
+```
+#### Request Body
+
+키  |설명                                  |타입
+----|--------------------------------------|-
+rfid|rfid 정수 값을 sha256() 해쉬 코드 문자열|string
+
+```http
+Content-Type: application/json; charset=utf-8
+
+{
+  "rfid": "e8fcbceae80a396147347c3051a6cce0884e457e90929699d4de5713ff287d24"
+}
+```
+#### Response Body
+```http
+HTTP/1.1 200 OK
+
+{
+  "receipt_id": 7,
+  "name": "홍길동",
+  "company": "digicap",
+  "date": "2018-11-12T14:30:20+0900"
+}
+```
+
+***
+### 구매 요청
+ 구매를 요청한다.
+```http
+POST /purchases/purchase/receipt/{receipt_id}
+```
+#### Request Body
+Key          |Type |Description
+-------------|-----|----------------------
+purchase_type|int  |0: ~월말구매~ 급여공제, 1: 손님구매
+
+```http
+Content-Type: application/json; charset=utf-8
+
+{
+  "purchase_type": 0,
+  "purchases": [
+    {
+      "category": 100,
+      "code": 1,
+      "price": 1000,
+      "type": "HOT",
+      "size": "REGULAR",
+      "count": 5
+    },
+    {
+      "category": 200,
+      "code": 8,
+      "price": 1500,
+      "type": "HOT",
+      "size": "REGULAR",
+      "count": 1
+    }
+  ]
+}
+```
+#### Response Body
+```http
+HTTP/1.1 200 OK
+
+{
+  "total_price": 25000,
+  "total_dc_price": 15000,
+  "purchased_date": "2018-11-12T13:12:12+0900"
+}
+```
+***
+### 구매 취소 요청
+요청한 구매에 대해 취소를 요청한다.
+```http
+PATCH /purchases/purchase/receipt/{receipt_id}/cancel
+```
+#### Parameter
+Name       |Type   |Description
+-----------|-------|-----------------------------------
+receipt_id |integer| **필수**. 영수증 id
+#### Request Body
+```http
+Content-Type: application/json; charset=utf-8
+
+{
+  "rfid": "e8fcbceae80a396147347c3051a6cce0884e457e90929699d4de5713ff287d24"
+}
+```
+#### Response Body
+```http
+HTTP/1.1 200 OK
+
+{
+  "receipt_id": 7,
+  "purchased_date": "2018-11-12T13:12:12+0900",
+  "purchase_cancels": [
+    {
+      "category": 100,
+      "code": 1,
+      "price": 1000,
+      "type": "ICED",
+      "size": "SMALL",
+      "count": 5
+    },
+    {
+      "category": 200,
+      "code": 8,
+      "price": 1500,
+      "type": "HOT",
+      "size": "REGULAR",
+      "count": 1
+    }
+  ]
+}
+```
+***
+### 구매 취소 승인(백오피스에서만 가능)
+사용자가 구매 취소를 요청에 대해 승인한다. 
+```http
+PATCH /purchases/purchase/receipt/{receipt_id}/cancel-approval?purchaseDate=1543810399
+```
+#### Parameter
+Name         |Type     |Description
+-------------|---------|-----------------------------------
+receipt_id   |integer  |**필수**. 영수증 id
+purchaseDate |timestamp|**필수**. 구매한 날짜 [Unix Timestam](https://www.epochconverter.com)
+#### Response Body
+```http
+HTTP/1.1 200 OK
+
+{
+  "purchase_canceleds": [
+    {
+      "category": 100,
+      "code": 1,
+      "price": 1000,
+      "type": "HOT",
+      "size": "REGULAR",
+      "count": 5
+    },
+    {
+      "category": 200,
+      "code": 8,
+      "price": 1500,
+      "type": "HOT",
+      "size": "REGULAR",
+      "count": 1
+    }
+  ]
+}
+```
+***
+### 사용자 정보 조회
+사용자의 정보를 조회한다.
+```http
+GET /users
+```
+#### Parameter
+필수 파라미터 중에 한개만 사용.
+
+**Name**|**Type**|**Description**
+--------|--------|---------------
+`rfid`  | string | **필수**. 검색하려는 사용자의 rfid
+`email` | string | **필수**. 검색하려는 사용자의 email
+
+#### Example
+rfid가 `1234567890` 사용자를 조회하는 URL은 다음과 같다.
+```http
+http://IP:PORT/api/caffe/users?rfid=e8fcbceae80a396147347c3051a6cce0884e457e90929699d4de5713ff287d24
+```
+email이 `hong@digicap.com` 사용자를 조회하는 URL은 다음과 같다.
+```http
+http://IP:PORT/api/caffe/users?email=hong@digicap.com
+```
+#### Response Example
+```http
+HTTP/1.1 200 OK
+
+{
+  "index": 7,
+  "name": "홍길동",
+  "email": "hong@digicap.com",
+  "company": "digicap",
+  "leave": false
+}
+```
+
+***
+
+### 카테고리 목록 조회
+카페에서 제공하는 카테고리 목록을 조회한다.
+```http
+GET /categories
+```
+#### Response Example
+```http
+HTTP/1.1 200 OK
+
+[
+    {
+        "name": "Coffee",
+        "order": 0,
+        "code": 100
+    },
+    {
+        "name": "Tea",
+        "order": 1,
+        "code": 200
+    },
+    {
+        "name": "Drink",
+        "order": 2,
+        "code": 300
+    }
+]
+```
+
+***
+
+### 일회용 구매목록 URI 생성 요청
+카페에서 제공하는 카테고리 목록을 조회한다.
+```http
+POST /purchases/temporary
+```
+#### Request Body
+> purchase_before < X < purchase_after
+```http
+Content-Type: application/json; charset=utf-8
+{
+  "rfid": "SHA256(1111122222)",
+  "purchase_before": 1541691917,
+  "purchase_after": 1544037517
+}
+```
+#### Response Body
+```http
+HTTP/1.1 200 OK
+
+{
+  "uri": "http://10.51.6.20:8080/my_order/5a2f82dd-5218-4fb9-8f51-2503314c83b3"
+}
+```
+
+***
+
+### 일회용 구매목록 URI를 이용한 내역 조회
+일회성 키를 이용하여 구매목록을 조회한다.
+```http
+GET /purchases/temporary/{onetime_id}
+예시) GET /purchases/temporary/5a2f82dd-5218-4fb9-8f51-2503314c83b3
+```
+#### Parameter
+```
+```
+
+#### Response Body
+```http
+HTTP/1.1 200 OK
+
+{
+  "name": "홍길동",
+  "total": 6000,
+  "dc_total": 0,
+  "purchases": [
+    {
+      "code": 1,
+      "price": 3300,
+      "dc_price": 0,
+      "type": "HOT",
+      "size": "REGULAR",
+      "count": 5,
+      "menu_name_kr": "카라멜 마끼아또",
+      "purchase_type": 0,
+      "purchase_date": 1546245139,
+      "cancel_date": 0,
+      "canceled_date": 0,
+      "receipt_status": 0
+    },
+    {
+      "code": 8,
+      "price": 3000,
+      "dc_price": 0,
+      "type": "HOT",
+      "size": "REGULAR",
+      "count": 1,
+      "menu_name_kr": "인디안 차이라떼",
+      "purchase_type": 1,
+      "purchase_date": 1546245139,
+      "cancel_date": 0,
+      "canceled_date": 0,
+      "receipt_status": 0
+    }
+  ]
+}
+```
+
+***
+
+### 카테고리 삭제   
+카페에서 카테고리를 삭제한다.
+```http
+DELETE /categories/{code}
+```
+#### Response Body
+```http
+HTTP/1.1 200 OK
+
+{
+  "name": "한글메뉴",
+  "code": 800,
+  "order": 7
+}
+```
+
+***
+
+### 카테고리 추가   
+카테고리를 추가한다.
+```http
+POST /categories
+```
+#### Request Body
+```http
+Content-Type: application/json; charset=utf-8
+
+{
+  "name": "Coffee"
+}
+```
+#### Response Body
+```http
+HTTP/1.1 200 OK
+
+{
+  "name": "Coffee",
+  "code": 24,
+  "order": 9
+}
+```
+
+***
+
+### 메뉴 삭제   
+카페에서 제공하는 메뉴를 삭제한다.
+```http
+DELETE /menus/{category}/{code}
+```
+#### Response Body
+```http
+HTTP/1.1 200 OK
+
+{}
+```
+
+***
+
+### 메뉴 추가   
+카페에서 제공하는 메뉴를 추가한다.
+```http
+POST /menus
+```
+#### Request Body
+```http
+Content-Type: application/json; charset=utf-8
+
+{
+  "category": 100,
+  "name_kr": "에스프레소",
+  "name_en": "espreso",
+  "price": 2500,
+  "type": "HOT",
+  "size": "REGULAR",
+  "event_name": "",
+  "discounts": {
+    "digicap": 2000,
+    "covision": 0
+  }
+}
+```
+#### Response Body
+```http
+HTTP/1.1 200 OK
+
+{
+    "category": 600,
+    "code": 40,
+    "order": 2,
+    "name_en": "taro",
+    "name_kr": "타로",
+    "price": 3300,
+    "dc_digicap": -1,
+    "dc_covision": -1,
+    "opt_size": 0,
+    "opt_type": 1,
+    "event_name": "",
+    "index": 79,
+    "discounts": {
+        "digicap": 2000,
+        "covision": 0
+    }
+}
+```
+
+***
+
+### 카테고리 수정   
+카페에서 제공하는 카테고리를 수정한다. 수정으로 삭제, 추가 기능을 제공하지 않는다. 만약 7개의 카테고리가 있는 상태에서 8개 혹은 6개로 수정은 불가능하다. 수정은 존재하는 카테고리의 "name", "order" 만 수정가능하다. order는 동일한 값을 설정할 수 없다.
+```http
+PATCH /categories
+```
+#### Request Body
+```http
+Content-Type: application/json; charset=utf-8
+
+[
+  {
+    "name": "Coffee",
+    "order": 0,
+    "code": 100
+  },
+  {
+    "name": "Tea",
+    "order": 1,
+    "code": 200
+  },
+  {
+    "name": "Drink",
+    "order": 2,
+    "code": 300
+  }
+]
+```
+#### Response Body
+```httpj
+HTTP/1.1 200 OK
+
+{}
+```
+
+***
+
+### 메뉴 수정   
+> 카페에서 제공하는 메뉴를 수정한다. 수정으로 삭제, 추가 기능을 제공하지 않는다. 
+
+> 특정 카테고리에 속한 모든 메뉴를 한번에 처리한다. 
+
+> 수정 기능은 기존의 메뉴에서 "name_en", "name_kr", "price", "order", "opt_size", "opt_type", "discounts" 만 수정가능하다. 
+
+> order는 동일한 값을 설정할 수 없다. 
+
+> 메뉴의 카테고리 이동 기능도 제공하지 않음.
+```http
+PATCH /menus/{category}
+```
+#### Request Body
+```http
+Content-Type: application/json; charset=utf-8
+
+[
+  {
+    "order": 0,
+    "code": 1,
+    "name_en": "americano",
+    "name_kr": "아메리카노",
+    "price": 2500,
+    "type": "HOT",
+    "size": "REGULAR",
+    "event_name": "",
+    "discounts": {
+      "digicap": 1500,
+      "covision": 0
+    }
+  },
+  {
+    "order": 1,
+    "code": 2,
+    "name_en": "americano latte",
+    "name_kr": "아메리카노 라떼",
+    "price": 3500,
+    "type": "HOT",
+    "size": "REGULAR",
+    "event_name": "",
+    "discounts": {
+      "digicap": 1500,
+      "covision": 0
+    }
+  }
+]
+```
+#### Response Body
+```http
+HTTP/1.1 200 OK
+
+{}
+```
+
+***
+
+### 누적 총액 요청
+> 사용자가 일정 기간 동안 구매한 총액, 할인된 금액 정보를 요청한다.
+
+```http
+GET /purchases/purchase/rfid/e8fcbceae80a396147347c3051a6cce0884e457e90929699d4de5713ff287d24?purchaseBefore=1543372000&purchaseAfter=1543372880
+```
+
+#### Parameter
+> 날짜 조회 적용 예시: purchaseBefore <= reg_date <= purchaseAfter
+
+**Name**        |**Type** |**Description**
+----------------|---------|---------------
+`purchaseBefore`|timestamp|**필수**. Unix Timestamp [https://www.epochconverter.com](https://www.epochconverter.com)
+`purchaseAfter` |timestamp|**필수**. Unix Timestamp [https://www.epochconverter.com](https://www.epochconverter.com)
+
+#### Response Body
+```httpj
+HTTP/1.1 200 OK
+
+{
+  "name": "홍길동",
+  "total_price": 25000,
+  "total_dc_price": 15000
+}
+```
+*** 
+### 구매취소 목록 조회
+> 특정기간(before < X < after) 동안 구매취소요청 목록을 조회한다.
+
+```http
+GET /purchases/purchase/search?before=1545004800&after=1545058800&filter=3&company=digicap&per_page=10&page=1
+```
+
+#### Parameter
+> 날짜 조회 적용 예시: before <= 대상<= after
+
+**Name**  |**Type** |**Description**
+----------|---------|---------------
+`after`   |timestamp|**필수**. Unix Timestamp [https://www.epochconverter.com](https://www.epochconverter.com)
+`before`  |timestamp|**필수**. Unix Timestamp [https://www.epochconverter.com](https://www.epochconverter.com)
+`filter`  |integer  |**필수**. 3:구매취소요청&구매취소완료
+`company` |string   | **옵션** 해당 값이 없다면 모든 회사가 대상 ex) company=digicap / company=covision
+`page`    |integer  |**필수**. 출력하려는 페이지 번호. 1부터 사용 가능
+`per_page`|integer  |**필수**. 한 페이지의 최대 레코드 수(10 ~ 50)
+
+#### Response Body
+```http
+HTTP/1.1 200 OK
+
+{
+  "total_pages": 100,
+  "lists": [
+    {
+      "date": 1544437417,
+      "receipt_id": 7,
+      "name": "슈퍼맨",
+      "menu_name_kr": "에스프레소",
+      "price": 2500,
+      "dc_price": 0,
+      "type": "HOT",
+      "size": "REGULAR",
+      "count": 5,
+      "receipt_status": 1,
+      "purchase_date": 1544437313,
+      "cancel_date": 1544437417,
+      "purchase_type": 0
+    },
+    {
+      "date": 1544437417,
+      "receipt_id": 7,
+      "name": "슈퍼맨",
+      "menu_name_kr": "인디안 차이라떼",
+      "price": 3000,
+      "dc_price": 0,
+      "type": "HOT",
+      "size": "REGULAR",
+      "count": 1,
+      "receipt_status": 1,
+      "purchase_date": 1544437313,
+      "cancel_date": 1544437417,
+      "purchase_type": 1
+    }
+  ]
+}
+```
+***
+
+### 사용자 구매 목록 조회
+> 특정기간(before < x after) 동안 특정 사용자의 구매 목록을 조회한다.
+
+```http
+GET /purchases/purchase/search?before=1545004800&after=1545058800&filter=-1&user_index=28&per_page=10&page=1
+```
+
+#### Parameter
+> 날짜 조회 적용 예시: before <= 검색 대상<= after
+
+**Name**    |**Type** |**Description**
+------------|---------|---------------
+`before`    |timestamp|**필수**. Unix Timestamp [https://www.epochconverter.com](https://www.epochconverter.com)
+`after`     |timestamp|**필수**. Unix Timestamp [https://www.epochconverter.com](https://www.epochconverter.com)
+`filter`    |integer  |**필수**. -1:전체
+`user_index`|integer  |**필수**. 사용자의 Record Index
+`page`      |integer  |**필수**. 출력하려는 페이지 번호. 1부터 사용 가능
+`per_page`  |integer  |**필수**. 한 페이지의 최대 레코드 수(10 ~ 50)
+
+#### Response Body
+```http
+HTTP/1.1 200 OK
+
+{
+  "total_pages": 100,
+  "lists": [
+    {
+      "date": 1544437417,
+      "receipt_id": 7,
+      "name": "슈퍼맨",
+      "menu_name_kr": "에스프레소",
+      "price": 2500,
+      "dc_price": 0,
+      "type": "HOT",
+      "size": "REGULAR",
+      "count": 5,
+      "receipt_status": 1,
+      "purchase_date": 1544437313,
+      "cancel_date": 1544437417,
+      "purchase_type": 0
+    },
+    {
+      "date": 1544437417,
+      "receipt_id": 7,
+      "name": "슈퍼맨",
+      "menu_name_kr": "인디안 차이라떼",
+      "price": 3000,
+      "dc_price": 0,
+      "type": "HOT",
+      "size": "REGULAR",
+      "count": 1,
+      "receipt_status": 1,
+      "purchase_date": 1544437313,
+      "cancel_date": 1544437417,
+      "purchase_type": 1
+    }
+  ]
+}
+```
+***
+###  사용자의 상세 정산 조회
+> 조회기간 동안 특정 사용자의 구매 목록에 대해 정산을 조회한다.
+```http
+GET /settlement/report?before=1543590000&after=1546268399&user_index=12
+```
+
+#### Parameter
+> 날짜 조회 적용 예시: before <= 조회 대상<= after
+
+**Name**    |**Type** |**Description**
+------------|---------|---------------
+`before`    |timestamp|**필수**. Unix Timestamp [https://www.epochconverter.com](https://www.epochconverter.com)
+`after`     |timestamp|**필수**. Unix Timestamp [https://www.epochconverter.com](https://www.epochconverter.com)
+`user_index`|int      |**필수**. 사용자의 Record Index
+`page`      |integer  |**필수**. 출력하려는 페이지 번호. 1부터 사용 가능
+`per_page`  |integer  |**필수**. 한 페이지의 최대 레코드 수(10 ~ 50)
+
+#### Response Body
+```http
+HTTP/1.1 200 OK
+
+{
+    "name": "슈퍼맨",
+    "total_price": 12500,
+    "total_dc_price": 5000,
+    "total_pages": 10,
+    "purchases": [
+        {
+            "date": 1544437417,
+            "receipt_id": 7,
+            "name": "아쿠아맨",
+            "menu_name_kr": "에스프레소",
+            "price": 2500,
+            "dc_price": 1000,
+            "type": "HOT",
+            "size": "REGULAR",
+            "count": 5,
+            "receipt_status": 1,
+            "purchase_date": 1544437313,
+            "cancel_date": 1544437417,
+            "purchase_type": 0
+        }
+    ]
+}
+```
+***
+###  정산 목록 조회
+> 조회기간 동안 특정 사용자의 구매 목록에 대해 정산을 조회한다.
+```http
+GET /settlement/reports?before=1543590000&after=1546268399&company=digicap
+```
+
+#### Parameter
+> 날짜 조회 적용 예시: before <= 조회 대상<= after
+
+**Name**  |**Type** |**Description**
+----------|---------|---------------
+`before`  |timestamp|**필수**. Unix Timestamp [https://www.epochconverter.com](https://www.epochconverter.com)
+`after`   |timestamp|**필수**. Unix Timestamp [https://www.epochconverter.com](https://www.epochconverter.com)
+`company` |string   | **옵션** 해당 값이 없다면 모든 회사가 대상 ex) company=digicap / company=covision
+
+#### Response Body
+```http
+HTTP/1.1 200 OK
+
+[
+  {
+    "name": "서상호",
+    "company": "digicap",
+    "email": "shseo@digicaps.com",
+    "total_price": 12500,
+    "total_dc_price": 5000,
+    "billing_amount": 7500,
+    "user_record_index": 12
+  },
+  {
+    "name": "슈퍼맨",
+    "company": "digicap",
+    "email": "superman@digicaps.com",
+    "total_price": 10000,
+    "total_dc_price": 5000,
+    "billing_amount": 5000,
+    "user_record_index": 28
+  }
+]
+```
+
+***
+###  손님결제 정산 금액 조회
+
+> 조회기간 동안 손님결제에 대한 정산을 금액을 조회한다. 손님결제 기능은 디지캡 직원만 사용 가능한 기능이다.
+
+```http
+GET /settlement/guests/amount?before=1543590000&after=1546268399&user_index=12
+```
+
+#### Parameter
+> 날짜 조회 적용 예시: before <= 조회 대상<= after
+
+**Name**    |**Type** |**Description**
+------------|---------|---------------
+`before`    |timestamp|**필수**. Unix Timestamp [https://www.epochconverter.com](https://www.epochconverter.com)
+`after`     |timestamp|**필수**. Unix Timestamp [https://www.epochconverter.com](https://www.epochconverter.com)
+`user_index`|integer  |**옵션**. 조회대상의 user_record_index
+
+#### Response Body
+```http
+HTTP/1.1 200 OK
+Content-Type: application/json;charset=UTF-8
+
+{
+  "name": "서상호", // user_index를 사용하지 않았다면 빈값("")
+  "email": "shseo@digicaps.com", // user_index를 사용하지 않았다면 빈값("")
+  "total_price": 100000, // 손님결재된 총금액
+  "total_purchase_price": 90000, // 손님결재에서 구매된 금액
+  "total_cancel_price": 5000, // 손님결재에서 구매취소 요청된 금액
+  "total_canceled_price": 5000, // 손님결재에서 구매취소된 금액
+  "total_count": 132, // 손님결재된 총껀수
+  "total_purchase_count": 100, // 손님결재에서 구매된 껀수
+  "total_cancel_count": 30, // 손님결재에서 구매취소 요청된 껀수
+  "total_canceled_count": 2 // 손님결재에서 구매취소된 껀수
+}
+```
+
+***
+###  손님결제 정산 목록 조회
+
+> 조회기간 동안 손님결제에 대한 정산 목록을 조회한다. 손님결제 기능은 디지캡 직원만 사용 가능한 기능이다.
+
+```http
+GET /settlement/guests?before=1543590000&after=1546268399&page=1&per_page=10&user_index=10
+```
+
+#### Parameter
+> 날짜 조회 적용 예시: before <= 조회 대상<= after
+
+**Name**    |**Type** |**Description**
+------------|---------|---------------
+`before`    |timestamp|**필수**. Unix Timestamp [https://www.epochconverter.com](https://www.epochconverter.com)
+`after`     |timestamp|**필수**. Unix Timestamp [https://www.epochconverter.com](https://www.epochconverter.com)
+`page`      |integer  |**필수**. 출력하려는 페이지 번호. 1부터 사용 가능
+`per_page`  |integer  |**필수**. 한 페이지의 최대 레코드 수(10 ~ 50)
+`user_index`|integer  |**옵션**. 조회대상의 user_record_index
+
+#### Response Body
+```http
+HTTP/1.1 200 OK
+Content-Type: application/json;charset=UTF-8
+
+{
+  "total_pages": 100,
+  "lists": [
+    {
+      "date": 1544437417,
+      "receipt_id": 7,
+      "name": "아쿠아맨",
+      "menu_name_kr": "에스프레소",
+      "price": 2500,
+      "dc_price": 1000,
+      "type": "HOT",
+      "size": "REGULAR",
+      "count": 5,
+      "receipt_status": 1,
+      "purchase_date": 1544437313,
+      "cancel_date": 1544437417,
+      "purchase_type": 1
+    }
+  ]
+}
+```
