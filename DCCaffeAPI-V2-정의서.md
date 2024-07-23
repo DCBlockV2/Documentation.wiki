@@ -35,7 +35,11 @@ reason|string|에러 이유
 }
 ```
 
-## Sequence Diagram
+## 시나리오1. 음료 주문
+### 변경 사항
+* 영수증 번호 요청 API 수정
+* SecuFace 얼굴 인증 API 추가
+
 ```mermaid
 sequenceDiagram
     participant Emploee as 직원
