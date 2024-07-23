@@ -128,15 +128,21 @@ sequenceDiagram
 ### 대기 전자 영수증 전달
 Kitchen Display로 대기 전자 영수증을 전달 한다.
 ```WSS KitchenDisplay
-GET /menus
+GET /wss/kitchen
+[Headers]
+Upgrade: websocket
+Connection: Upgrade
+...
 ```
+
+#### Parameter
+> 영수증 목록
+
+**Name**  |**Type** |**Description**
+----------|---------|---------------
+`type`|string|**옵션**. append, all
+
 #### Response Example
-
-키      |설명         |타입
---------|------------|-------
-category||integer
-code    ||integer
-
 ```json
 {
   "receipts": [
