@@ -66,7 +66,7 @@ sequenceDiagram
 
     Note over Emploee: TO-BE 음료 주문 시나오
     Emploee->>+SecuFaceAPI: (인증 방식 선택 화면) RFID 태그 또는 얼굴 인식 선택
-    SecuFaceAPI-->-Kiosk: 사용자 정보 응답
+    SecuFaceAPI-->>-Kiosk: 사용자 정보 응답
 
     activate DCCaffeAPI
     Kiosk->>+DCCaffeAPI: 영수증 번호 요청 (RFID 정보)
