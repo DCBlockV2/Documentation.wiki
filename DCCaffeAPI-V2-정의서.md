@@ -200,6 +200,39 @@ HTTP/1.1 200 OK
 }
 ```
 
+
+
+***
+### SecuFace 얼굴 인증 (V2)
+단말에서 인식한 얼굴 사진을 
+DreamSecurity의 Secuface 얼굴 인증 API로 전송하고,
+인증된 신원정보를 응답한다.
+
+```http
+POST /미정/협의예정
+```
+#### Request Body
+DreamSecurity와 협의 필요
+
+```http
+Content-Type: application/json; charset=utf-8
+
+{
+  
+}
+```
+#### Response Body
+```http
+HTTP/1.1 200 OK
+
+{
+  
+}
+```
+
+
+
+
 ***
 ### 영수증 번호 요청
 구매를 위한 영수증 번호를 요청한다. 
