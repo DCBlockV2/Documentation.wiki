@@ -37,10 +37,16 @@ reason|string|에러 이유
 
 ## Sequence Diagram
 ```mermaid
-음료 주문 흐름
-    actor Emploee
-    Emploee->>+Kiosk: RFID 태그
+sequenceDiagram
+    participant Emploee as 직원
+    participant Kiosk as 키오스크
+    participant DCCaffeAPI as 까페API   
+    participant SecuFaceAPI as 얼굴인증API
     
+    Note over Emploee: AS-IS 음료 주문 시나리오
+    actor Emploee
+    Emploee->>+Kiosk: RFID 태그    
+
     activate DCCaffeAPI
     Kiosk->>+DCCaffeAPI: 영수증 번호 요청 (RFID 정보)
     DCCaffeAPI-->>-Kiosk: 메뉴 목록 응답 (사용자 정보와 영수증 번호)
@@ -52,6 +58,29 @@ reason|string|에러 이유
     Kiosk->>+DCCaffeAPI: 구매요청 (주문내역)
     DCCaffeAPI-->>-Kiosk: 구매요청응답 (총결제 금액)
 
+
+
+
+
+
+
+    Note over Emploee: TO-BE 음료 주문 시나오
+    Emploee->>+SecuFaceAPI: (인증 방식 선택 화면) RFID 태그 또는 얼굴 인식 선택
+    SecuFaceAPI-->-Kiosk: 사용자 정보 응답
+
+    activate DCCaffeAPI
+    Kiosk->>+DCCaffeAPI: 영수증 번호 요청 (RFID 정보)
+    DCCaffeAPI-->>-Kiosk: 메뉴 목록 응답 (사용자 정보와 영수증 번호)
+
+
+
+    Kiosk->>+DCCaffeAPI: 메뉴 목록 조회
+    DCCaffeAPI-->>-Kiosk: 메뉴 목록 응답
+    deactivate DCCaffeAPI
+
+    Emploee->>+Kiosk: 메뉴선택
+    Kiosk->>+DCCaffeAPI: 구매요청 (주문내역)
+    DCCaffeAPI-->>-Kiosk: 구매요청응답 (총결제 금액)
 ```
 
 ## API 목록
