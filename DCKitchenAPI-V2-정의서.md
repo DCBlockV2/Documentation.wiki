@@ -20,9 +20,9 @@ Content-Type: application/json; charset=utf-8
 ```
 
 ## API URL 구조
-* Caffe Server API URL 구조는 IP:PORT/api/caffe/{상세URL} 이다.
+* Kitchen Server API URL 구조는 IP:PORT/api/Kitchen/{상세URL} 이다.
 ```
-http://IP:PORT/api/caffe
+http://IP:PORT/api/Kitchen
 ```
 
 ## API 에러
