@@ -35,6 +35,14 @@ reason|string|에러 이유
 }
 ```
 
+## Sequence Diagram
+```mermaid
+sequenceDiagram
+    actor Emploee
+    Emploee->>+Kiosk: RFID 태그
+    Kiosk->>+DCCaffeAPI: 메뉴 목록 조회
+```
+
 ## API 목록
 * Caffe(키오스크)에서 필요한 API
   * [메뉴 목록 조회](https://github.com/dcblock/wiki/wiki/DCCaffeAPI-%EC%A0%95%EC%9D%98#%EB%A9%94%EB%89%B4-%EB%AA%A9%EB%A1%9D-%EC%A1%B0%ED%9A%8C) ![](https://img.shields.io/badge/status-up-brightgreen.svg)
