@@ -41,7 +41,13 @@ reason|string|에러 이유
     "reason": "unknown exception"
 }
 ```
+***
+## WSS
+### STOMP
+## WSS STOMP Version
+* 1.2
 
+***
 ## Sequence Diagram
 ```mermaid
 sequenceDiagram
@@ -111,13 +117,24 @@ sequenceDiagram
     Barista->>Emploee: 음료 전달
     deactivate Barista
 ```
+## WSS IF 규격 정의
+### Request Path
+```http
+GET /wss/kitchen 하위 경로
+```
+### STOMP
+### Message 규격
+```json
+{
+
+}
+```
 
 ## API 목록
 * Kitchen Display(주방)에서 필요한 API
   * [대기 전자 영수증 전달(WSS://)](https://github.com/DCBlockV2/Documentation/wiki/DCKitchenAPI-V2-%EC%A0%95%EC%9D%98%EC%84%9C#%EB%A9%94%EB%89%B4-%EB%AA%A9%EB%A1%9D-%EC%A1%B0%ED%9A%8C)
   * [제조 완료](https://github.com/DCBlockV2/Documentation/wiki/DCKitchenAPI-V2-%EC%A0%95%EC%9D%98%EC%84%9C#%EB%A9%94%EB%89%B4-%EB%AA%A9%EB%A1%9D-%EC%A1%B0%ED%9A%8C)
 
-## API 목록
 * DCCaffeAPI Server에서 필요한 기능(내용 이관 예정)
   * [전자 영수증 발행](https://github.com/DCBlockV2/Documentation/wiki/DCKitchenAPI-V2-%EC%A0%95%EC%9D%98%EC%84%9C#%EB%A9%94%EB%89%B4-%EB%AA%A9%EB%A1%9D-%EC%A1%B0%ED%9A%8C)
 
