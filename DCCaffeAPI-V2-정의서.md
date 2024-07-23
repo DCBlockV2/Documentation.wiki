@@ -36,7 +36,7 @@ reason|string|에러 이유
 ```
 
 ## 시나리오1. 음료 주문
-### [V2 변경 내역]
+** V2 변경 내역 **
 * 영수증 번호 요청 API 수정
 * SecuFace 얼굴 인증 API 추가
 
@@ -235,6 +235,59 @@ HTTP/1.1 200 OK
   "date": "2018-11-12T14:30:20+0900"
 }
 ```
+
+
+
+
+
+
+***
+### 영수증 번호 요청 (V2)
+RFID 인증 방식과 얼굴 인증 방식에 따라서 요청이 다르다.
+- RFID 인증 방식은 V1 API 참고
+- 얼굴 인증 방식은 V2 API 참고
+
+```http
+POST /purchases/purchase/receipt/id
+```
+#### Request Body
+얼굴 인증의 경우에는 다음의 값을 고정으로 사용한다.
+SHA256(999999999999999999999999999999) = af164103b451017dd35433726ee3ca788ca453bed1db1e5095937462b85fe5f2
+Secuface로부터 받은 사용자 정보 {name, company} 속성을 추가한다.
+키  |설명                                  |타입
+----|--------------------------------------|-
+rfid|af164103b451017dd35433726ee3ca788ca453bed1db1e5095937462b85fe5f2 |string
+name| secuface에서 확인한 사용자 이름 | string
+company| secuface에서 확인한 사용자의 소속 | string
+
+```http
+Content-Type: application/json; charset=utf-8
+
+{
+  "rfid": "af164103b451017dd35433726ee3ca788ca453bed1db1e5095937462b85fe5f2",
+  "name": "손흥민",
+  "company": "DreamSecurity or DigiCaps or Etc",
+}
+```
+#### Response Body
+```http
+HTTP/1.1 200 OK
+
+{
+  "receipt_id": 7,
+  "name": "손흥민",
+  "company": "DreamSecurity or DigiCaps or Etc",
+  "date": "2018-11-12T14:30:20+0900"
+}
+```
+
+
+
+
+
+
+
+
 
 ***
 ### 구매 요청
