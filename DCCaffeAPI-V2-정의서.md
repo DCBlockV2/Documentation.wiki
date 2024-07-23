@@ -35,6 +35,7 @@ reason|string|에러 이유
 }
 ```
 
+
 ## 시나리오1. 음료 주문
 ** V2 변경 내역 **
 * 영수증 번호 요청 API 수정
@@ -93,6 +94,7 @@ sequenceDiagram
     Kiosk->>+DCCaffeAPI: 구매요청 (주문내역)
     DCCaffeAPI-->>-Kiosk: 구매요청응답 (총결제 금액)
 ```
+
 
 ## API 목록
 * Caffe(키오스크)에서 필요한 API
