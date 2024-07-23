@@ -37,7 +37,7 @@ reason|string|에러 이유
 
 ## Sequence Diagram
 ```mermaid
-sequenceDiagram
+음료 주문 흐름
     actor Emploee
     Emploee->>+Kiosk: RFID 태그
     
