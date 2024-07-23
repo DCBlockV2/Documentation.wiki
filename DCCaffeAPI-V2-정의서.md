@@ -37,9 +37,9 @@ reason|string|에러 이유
 
 
 ## 시나리오1. 음료 주문
-**V2 변경 내역**
-*영수증 번호 요청 API 수정
-*SecuFace 얼굴 인증 API 추가
+** V2 변경 내역
+* 영수증 번호 요청 API 수정
+* SecuFace 얼굴 인증 API 추가
 
 ```mermaid
 sequenceDiagram
