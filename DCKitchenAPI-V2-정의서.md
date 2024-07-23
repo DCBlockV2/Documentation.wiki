@@ -1,8 +1,8 @@
 ## Revision
 |날짜|내용|작성자|
 |-|-|-
-|2024-07-23|- DCKitche<br>- 영수증 번호 요청 V2 API<br>- 얼굴인증 V2 API 추가|정병옥|
-|2024-07-xx|- Admin용 APIs 검토 |   TODO   |
+|2024-07-23|- DCKitchenAPI 초안 작성<br>- 시나리오 작성|권남훈|
+|2024-07-xx|- API 설계 및 작성 |   TODO   |
 
 
 ## API Version 
