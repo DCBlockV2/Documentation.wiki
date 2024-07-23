@@ -48,8 +48,8 @@ sequenceDiagram
     Emploee->>+Kiosk: RFID 태그    
 
     activate DCCaffeAPI
-    Kiosk->>+DCCaffeAPI: 영수증 번호 요청 (RFID 정보)
-    DCCaffeAPI-->>-Kiosk: 메뉴 목록 응답 (사용자 정보와 영수증 번호)
+    Kiosk->>+DCCaffeAPI: 영수증 번호 요청 {rfid}
+    DCCaffeAPI-->>-Kiosk: 영수증 번호 응답 {receipt_id, name, company, date}
     Kiosk->>+DCCaffeAPI: 메뉴 목록 조회
     DCCaffeAPI-->>-Kiosk: 메뉴 목록 응답
     deactivate DCCaffeAPI
@@ -65,14 +65,21 @@ sequenceDiagram
 
 
     Note over Emploee: TO-BE 음료 주문 시나오
-    Emploee->>+SecuFaceAPI: (인증 방식 선택 화면) RFID 태그 또는 얼굴 인식 선택
-    SecuFaceAPI-->>-Kiosk: 사용자 정보 응답
+    
+    activate Kiosk
+    Emploee->>+Kiosk: (인증 방식 선택 화면) 얼굴 인증 방식 선택
+    deactivate Kiosk
 
+    alt is 얼굴인증
     activate DCCaffeAPI
-    Kiosk->>+DCCaffeAPI: 영수증 번호 요청 (RFID 정보)
-    DCCaffeAPI-->>-Kiosk: 메뉴 목록 응답 (사용자 정보와 영수증 번호)
-
-
+    Kiosk->>+SecuFaceAPI: 얼굴 인식 사진 전송
+    SecuFaceAPI-->>-Kiosk: 얼굴 인증 사용자 정보 응답 {company, name}    
+    Kiosk->>+DCCaffeAPI: 영수증 번호 요청 {name, company}
+    DCCaffeAPI-->>-Kiosk: 영수증 번호 응답 {receipt_id, name, company}
+    else is RFID 인증
+    Kiosk->>+DCCaffeAPI: 영수증 번호 요청 {rfid}
+    DCCaffeAPI-->>-Kiosk: 영수증 번호 응답 {receipt_id, name, company, date}    
+    end
 
     Kiosk->>+DCCaffeAPI: 메뉴 목록 조회
     DCCaffeAPI-->>-Kiosk: 메뉴 목록 응답
