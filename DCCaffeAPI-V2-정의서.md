@@ -119,20 +119,20 @@ sequenceDiagram
 
 
 * 백오피스에서 필요한 Caffe API
-  * [카테고리 조회](https://github.com/DCBlockV2/Documentation/wiki/DCCaffeAPI-V2-%EC%A0%95%EC%9D%98%EC%84%9C#%EC%B9%B4%ED%85%8C%EA%B3%A0%EB%A6%AC-%EB%AA%A9%EB%A1%9D-%EC%A1%B0%ED%9A%8C) ![](https://img.shields.io/badge/status-up-brightgreen.svg)
+  * [카테고리 목록 조회](https://github.com/DCBlockV2/Documentation/wiki/DCCaffeAPI-V2-%EC%A0%95%EC%9D%98%EC%84%9C#%EC%B9%B4%ED%85%8C%EA%B3%A0%EB%A6%AC-%EB%AA%A9%EB%A1%9D-%EC%A1%B0%ED%9A%8C) ![](https://img.shields.io/badge/status-up-brightgreen.svg)
   * [카테고리 삭제](https://github.com/DCBlockV2/Documentation/wiki/DCCaffeAPI-V2-%EC%A0%95%EC%9D%98%EC%84%9C#%EC%B9%B4%ED%85%8C%EA%B3%A0%EB%A6%AC-%EC%82%AD%EC%A0%9C) ![](https://img.shields.io/badge/status-up-brightgreen.svg)
   * [카테고리 추가](https://github.com/DCBlockV2/Documentation/wiki/DCCaffeAPI-V2-%EC%A0%95%EC%9D%98%EC%84%9C#%EC%B9%B4%ED%85%8C%EA%B3%A0%EB%A6%AC-%EC%B6%94%EA%B0%80) ![](https://img.shields.io/badge/status-up-brightgreen.svg)
   * [카테고리 수정](https://github.com/DCBlockV2/Documentation/wiki/DCCaffeAPI-V2-%EC%A0%95%EC%9D%98%EC%84%9C#%EC%B9%B4%ED%85%8C%EA%B3%A0%EB%A6%AC-%EC%88%98%EC%A0%95) ![](https://img.shields.io/badge/status-up-brightgreen.svg)
   * [메뉴 삭제](https://github.com/DCBlockV2/Documentation/wiki/DCCaffeAPI-V2-%EC%A0%95%EC%9D%98%EC%84%9C#%EB%A9%94%EB%89%B4-%EC%82%AD%EC%A0%9C) ![](https://img.shields.io/badge/status-up-brightgreen.svg)
   * [메뉴 추가](https://github.com/DCBlockV2/Documentation/wiki/DCCaffeAPI-V2-%EC%A0%95%EC%9D%98%EC%84%9C#%EB%A9%94%EB%89%B4-%EC%B6%94%EA%B0%80) ![](https://img.shields.io/badge/status-up-brightgreen.svg)
   * [메뉴 수정](https://github.com/DCBlockV2/Documentation/wiki/DCCaffeAPI-V2-%EC%A0%95%EC%9D%98%EC%84%9C#%EB%A9%94%EB%89%B4-%EC%88%98%EC%A0%95) ![](https://img.shields.io/badge/status-up-brightgreen.svg)
-  * [구매 취소 승인](https://github.com/DCBlockV2/Documentation/wiki/DCCaffeAPI-V2-%EC%A0%95%EC%9D%98%EC%84%9C#%EA%B5%AC%EB%A7%A4-%EC%B7%A8%EC%86%8C-%EC%8A%B9%EC%9D%B8%EB%B0%B1%EC%98%A4%ED%94%BC%EC%8A%A4%EC%97%90%EC%84%9C%EB%A7%8C-%EA%B0%80%EB%8A%A5) ![](https://img.shields.io/badge/status-up-brightgreen.svg)
   * [구매 취소 목록 조회](https://github.com/DCBlockV2/Documentation/wiki/DCCaffeAPI-V2-%EC%A0%95%EC%9D%98%EC%84%9C#%EA%B5%AC%EB%A7%A4-%EC%B7%A8%EC%86%8C-%EB%AA%A9%EB%A1%9D-%EC%A1%B0%ED%9A%8C) ![](https://img.shields.io/badge/status-up-brightgreen.svg)
   * [사용자 구매 목록 조회](https://github.com/DCBlockV2/Documentation/wiki/DCCaffeAPI-V2-%EC%A0%95%EC%9D%98%EC%84%9C#%EC%82%AC%EC%9A%A9%EC%9E%90-%EA%B5%AC%EB%A7%A4-%EB%AA%A9%EB%A1%9D-%EC%A1%B0%ED%9A%8C) ![](https://img.shields.io/badge/status-up-brightgreen.svg)
   * [정산 목록 조회](https://github.com/DCBlockV2/Documentation/wiki/DCCaffeAPI-V2-%EC%A0%95%EC%9D%98%EC%84%9C#%EC%A0%95%EC%82%B0-%EB%AA%A9%EB%A1%9D-%EC%A1%B0%ED%9A%8C) ![](https://img.shields.io/badge/status-up-brightgreen.svg)
   * [사용자의 상세 정산 조회](https://github.com/DCBlockV2/Documentation/wiki/DCCaffeAPI-V2-%EC%A0%95%EC%9D%98%EC%84%9C#%EC%82%AC%EC%9A%A9%EC%9E%90%EC%9D%98-%EC%83%81%EC%84%B8-%EC%A0%95%EC%82%B0-%EC%A1%B0%ED%9A%8C)![](https://img.shields.io/badge/status-up-brightgreen.svg)
   * [손님결제 정산 금액 조회](https://github.com/DCBlockV2/Documentation/wiki/DCCaffeAPI-V2-%EC%A0%95%EC%9D%98%EC%84%9C#%EC%86%90%EB%8B%98%EA%B2%B0%EC%A0%9C-%EC%A0%95%EC%82%B0-%EA%B8%88%EC%95%A1-%EC%A1%B0%ED%9A%8C)![](https://img.shields.io/badge/status-up-brightgreen.svg)
   * [손님결제 정산 목록 조회](https://github.com/DCBlockV2/Documentation/wiki/DCCaffeAPI-V2-%EC%A0%95%EC%9D%98%EC%84%9C#%EC%86%90%EB%8B%98%EA%B2%B0%EC%A0%9C-%EC%A0%95%EC%82%B0-%EB%AA%A9%EB%A1%9D-%EC%A1%B0%ED%9A%8C)![](https://img.shields.io/badge/status-up-brightgreen.svg)
+  * [구매 취소 승인](https://github.com/DCBlockV2/Documentation/wiki/DCCaffeAPI-V2-%EC%A0%95%EC%9D%98%EC%84%9C#%EA%B5%AC%EB%A7%A4-%EC%B7%A8%EC%86%8C-%EC%8A%B9%EC%9D%B8%EB%B0%B1%EC%98%A4%ED%94%BC%EC%8A%A4%EC%97%90%EC%84%9C%EB%A7%8C-%EA%B0%80%EB%8A%A5) ![](https://img.shields.io/badge/status-up-brightgreen.svg) - 현재 사용중이지 않으나, 기능 자체는 유지해야한다고 생각.
 * deprecated
   * ~[사용자 정보 조회](https://github.com/DCBlockV2/Documentation/wiki/DCCaffeAPI-V2-%EC%A0%95%EC%9D%98%EC%84%9C#%EC%82%AC%EC%9A%A9%EC%9E%90-%EC%A0%95%EB%B3%B4-%EC%A1%B0%ED%9A%8C-deprecated)~
 
