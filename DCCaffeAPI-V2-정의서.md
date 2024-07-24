@@ -45,13 +45,13 @@ reason|string|에러 이유
 
 ## 시나리오1. 음료 주문
 **V2 변경 내역**
-* 영수증 번호 요청 API 수정
-* SecuFace 얼굴 인증 API 추가
+* 얼굴 인증 추가로 인한 변경되는 API 없음.
+
 ```
-* RFCardID와 직원ID는 Decimal-String Format 이다.
-* 직원ID 길이는 5 이다.
-* 서버로 전달될 때는 SHA256(ID)로 올리기 때문에 20byte로 동일하고, 관리자 페이지에서도 20byte 해쉬문자열로 보이게 된다.
-* 직원 번호를 Admin에서 등록할때도 UI에서 사용자명, 5자리 ID를 입력하고 저장될 때는 SHA256(ID)로 저장되어야 한다.
+- RFCardID와 직원ID는 Decimal-String Format 이다.
+- 직원ID 길이는 5 이다.
+- 서버로 전달될 때는 SHA256(ID)로 올리기 때문에 20byte로 동일하고, 관리자 페이지에서도 20byte 해쉬문자열로 보이게 된다.
+- 직원 번호를 Admin에서 등록할때도 UI에서 사용자명, 5자리 ID를 입력하고 저장될 때는 SHA256(ID)로 저장되어야 한다.
 ```
 
 ```mermaid
@@ -121,9 +121,7 @@ sequenceDiagram
 ## API 목록
 * Caffe(키오스크)에서 필요한 API
   * [메뉴 목록 조회](https://github.com/DCBlockV2/Documentation/wiki/DCCaffeAPI-V2-%EC%A0%95%EC%9D%98%EC%84%9C#%EB%A9%94%EB%89%B4-%EB%AA%A9%EB%A1%9D-%EC%A1%B0%ED%9A%8C) ![](https://img.shields.io/badge/status-up-brightgreen.svg)
-  * [SecuFace 얼굴인증 V2 - NEW](https://github.com/DCBlockV2/Documentation/wiki/DCCaffeAPI-V2-%EC%A0%95%EC%9D%98%EC%84%9C#secuface-%EC%96%BC%EA%B5%B4-%EC%9D%B8%EC%A6%9D-v2) ![]()
   * [영수증 번호 요청](https://github.com/DCBlockV2/Documentation/wiki/DCCaffeAPI-V2-%EC%A0%95%EC%9D%98%EC%84%9C#%EC%98%81%EC%88%98%EC%A6%9D-%EB%B2%88%ED%98%B8-%EC%9A%94%EC%B2%AD) ![](https://img.shields.io/badge/status-up-brightgreen.svg)
-  * [영수증 번호 요청 V2 - NEW](https://github.com/DCBlockV2/Documentation/wiki/DCCaffeAPI-V2-%EC%A0%95%EC%9D%98%EC%84%9C#%EC%98%81%EC%88%98%EC%A6%9D-%EB%B2%88%ED%98%B8-%EC%9A%94%EC%B2%AD-v2) ![]()
   * [구매 요청](https://github.com/DCBlockV2/Documentation/wiki/DCCaffeAPI-V2-%EC%A0%95%EC%9D%98%EC%84%9C#%EA%B5%AC%EB%A7%A4-%EC%9A%94%EC%B2%AD) ![](https://img.shields.io/badge/status-up-brightgreen.svg)
   * [구매 취소 요청](https://github.com/DCBlockV2/Documentation/wiki/DCCaffeAPI-V2-%EC%A0%95%EC%9D%98%EC%84%9C#%EA%B5%AC%EB%A7%A4-%EC%B7%A8%EC%86%8C-%EC%9A%94%EC%B2%AD) ![](https://img.shields.io/badge/status-up-brightgreen.svg)
   * [누적 총액 요청](https://github.com/DCBlockV2/Documentation/wiki/DCCaffeAPI-V2-%EC%A0%95%EC%9D%98%EC%84%9C#%EB%88%84%EC%A0%81-%EC%B4%9D%EC%95%A1-%EC%9A%94%EC%B2%AD) ![](https://img.shields.io/badge/status-up-brightgreen.svg)
@@ -232,37 +230,6 @@ HTTP/1.1 200 OK
 
 
 ***
-### SecuFace 얼굴 인증 (V2)
-단말에서 인식한 얼굴 사진을 
-DreamSecurity의 Secuface 얼굴 인증 API로 전송하고,
-인증된 신원정보를 응답한다.
-
-```http
-POST /미정/협의예정
-```
-#### Request Body
-DreamSecurity와 협의 필요
-
-```http
-Content-Type: application/json; charset=utf-8
-
-{
-  
-}
-```
-#### Response Body
-```http
-HTTP/1.1 200 OK
-
-{
-  
-}
-```
-
-
-
-
-***
 ### 영수증 번호 요청
 구매를 위한 영수증 번호를 요청한다. 
 
@@ -300,55 +267,6 @@ HTTP/1.1 200 OK
   "date": "2018-11-12T14:30:20+0900"
 }
 ```
-
-
-
-
-
-
-***
-### 영수증 번호 요청 (V2)
-RFID 인증 방식과 얼굴 인증 방식에 따라서 요청이 다르다.
-- RFID 인증 방식은 V1 API 참고
-- 얼굴 인증 방식은 V2 API 참고
-
-```http
-POST /purchases/purchase/receipt/id
-```
-#### Request Body
-얼굴 인증의 경우에는 다음의 값을 고정으로 사용한다.
-SHA256(999999999999999999999999999999) = af164103b451017dd35433726ee3ca788ca453bed1db1e5095937462b85fe5f2
-Secuface로부터 받은 사용자 정보 {name, company} 속성을 추가한다.
-키  |설명                                  |타입
-----|--------------------------------------|-
-rfid|af164103b451017dd35433726ee3ca788ca453bed1db1e5095937462b85fe5f2 |string
-name| secuface에서 확인한 사용자 이름 | string
-company| secuface에서 확인한 사용자의 소속 | string
-
-```http
-Content-Type: application/json; charset=utf-8
-
-{
-  "rfid": "af164103b451017dd35433726ee3ca788ca453bed1db1e5095937462b85fe5f2",
-  "name": "손흥민",
-  "company": "DreamSecurity or DigiCaps or Etc",
-}
-```
-#### Response Body
-```http
-HTTP/1.1 200 OK
-
-{
-  "receipt_id": 7,
-  "name": "손흥민",
-  "company": "DreamSecurity or DigiCaps or Etc",
-  "date": "2018-11-12T14:30:20+0900"
-}
-```
-
-
-
-
 
 
 
