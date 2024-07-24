@@ -48,10 +48,10 @@ reason|string|에러 이유
 * 영수증 번호 요청 API 수정
 * SecuFace 얼굴 인증 API 추가
 ```
-RFCard ID 직원ID는 동일하게 Decimal-String 이다.
-직원ID 길이는 5 이다.
-서버로 올라갈때는 SHA256(ID)로 올리기 때문에 20byte로 동일하고, 관리자 페이지에서도 해쉬된 값으로 보이게 된다.
-직원 번호를 Admin에서 등록할때, 5자리 ID를 입력하고 저장될 때는 SHA256(ID)로 저장되어야 한다.
+* RFCardID와 직원ID는 Decimal-String Format 이다.
+* 직원ID 길이는 5 이다.
+* 서버로 전달될 때는 SHA256(ID)로 올리기 때문에 20byte로 동일하고, 관리자 페이지에서도 20byte 해쉬문자열로 보이게 된다.
+* 직원 번호를 Admin에서 등록할때도 UI에서 사용자명, 5자리 ID를 입력하고 저장될 때는 SHA256(ID)로 저장되어야 한다.
 ```
 
 ```mermaid
