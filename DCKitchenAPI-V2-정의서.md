@@ -48,12 +48,16 @@ reason|string|에러 이유
 ### STOMP Version
 * The Simple Text Oriented Messaging Protocol([STOMP 1.2](https://stomp.github.io/))
 * [스프링 프레임워크 브로커 구현](https://docs.spring.io/spring-framework/reference/web/websocket/stomp.html)
-### WSS URL 구조
+### URL 구조
 * Kitchen Server API URL 구조는 IP:PORT/wss/Kitchen/{상세URL} 이다.
+```http
+1. Base
+http://IP:PORT/wss
+2. Reciepts
+http://IP:PORT/wss/kitchen/reciepts
+//-> 기타 하위 경로별 용도 정의
 ```
-http://IP:PORT/wss/Kitchen
-```
-## WSS Header
+### Header
 * Initial handshake 과정에서만 HTTP로 동작하고 커넥션이 만들어지면 text message나 binary 형식으로도 사용 된다.
 ```
 'Content-Type': 'text/plain'
@@ -61,6 +65,12 @@ http://IP:PORT/wss/Kitchen
 'Content-Type': 'application/json; charset=utf-8'
 'Content-Type': 'application/octet-stream'
 etc...
+```
+### Body
+```json
+{
+  // 각 IF의 DTO 정의
+}
 ```
 
 ***
@@ -136,13 +146,14 @@ sequenceDiagram
 ## WSS IF 규격 정의
 ### Request Path
 ```http
-GET /wss/kitchen 하위 경로
+/wss 하위 경로
+-> TODO: 하위 경로별 용도 정의
 ```
 ### STOMP
-### Message 규격
+### Message 공통 규격
 ```json
 {
-
+  // 각 IF의 DTO 정의
 }
 ```
 
