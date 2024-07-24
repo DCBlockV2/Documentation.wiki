@@ -2,7 +2,7 @@
 |날짜|내용|작성자|
 |-|-|-
 |2024-07-23|- DCKitchenAPI 초안 작성<br>- 시나리오 작성|권남훈|
-|2024-07-xx|- API 설계 및 작성 |   TODO   |
+|2024-07-24|- API 설계 및 작성<br>- 웹소켓 기술 정보 작성|권남훈|
 
 
 ## API Version 
@@ -42,10 +42,26 @@ reason|string|에러 이유
 }
 ```
 ***
-## WSS
-### STOMP
-## WSS STOMP Version
-* 1.2
+## WS, WSS
+* WebSocket, WebSocket Secure
+* [MDN WEB DOCS(브라우저호환성)](https://developer.mozilla.org/ko/docs/Web/API/WebSockets_API), [RFC 6455 - 웹 소켓 프로토콜](https://datatracker.ietf.org/doc/html/rfc6455), [웹 소켓 API 규격](https://websockets.spec.whatwg.org)
+### STOMP Version
+* The Simple Text Oriented Messaging Protocol([STOMP 1.2](https://stomp.github.io/))
+* [스프링 프레임워크 브로커 구현](https://docs.spring.io/spring-framework/reference/web/websocket/stomp.html)
+### WSS URL 구조
+* Kitchen Server API URL 구조는 IP:PORT/wss/Kitchen/{상세URL} 이다.
+```
+http://IP:PORT/wss/Kitchen
+```
+## WSS Header
+* Initial handshake 과정에서만 HTTP로 동작하고 커넥션이 만들어지면 text message나 binary 형식으로도 사용 된다.
+```
+'Content-Type': 'text/plain'
+'Content-Type': 'application/json'
+'Content-Type': 'application/json; charset=utf-8'
+'Content-Type': 'application/octet-stream'
+etc...
+```
 
 ***
 ## Sequence Diagram
@@ -136,10 +152,10 @@ GET /wss/kitchen 하위 경로
   * [제조 완료](https://github.com/DCBlockV2/Documentation/wiki/DCKitchenAPI-V2-%EC%A0%95%EC%9D%98%EC%84%9C#%EB%A9%94%EB%89%B4-%EB%AA%A9%EB%A1%9D-%EC%A1%B0%ED%9A%8C)
 
 * DCCaffeAPI Server에서 필요한 기능(내용 이관 예정)
-  * [전자 영수증 발행](https://github.com/DCBlockV2/Documentation/wiki/DCKitchenAPI-V2-%EC%A0%95%EC%9D%98%EC%84%9C#%EB%A9%94%EB%89%B4-%EB%AA%A9%EB%A1%9D-%EC%A1%B0%ED%9A%8C)
+  * [구매요청 내부 로직 변경(영수증 프린트 -> 전자 영수증 발행)](https://github.com/DCBlockV2/Documentation/wiki/DCCaffeAPI-V2-%EC%A0%95%EC%9D%98%EC%84%9C#%EA%B5%AC%EB%A7%A4-%EC%9A%94%EC%B2%AD)
 
 * 백오피스에서 필요한 Ktichen API
-  * 없음.
+  * 없음(SQS monitoring or management 기능 필요시 추후 고려).
 
 ***
 ### 대기 전자 영수증 전달
