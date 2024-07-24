@@ -50,14 +50,18 @@ reason|string|에러 이유
 
 ```mermaid
 sequenceDiagram
-    participant Emploee as 직원
+    actor Emploee as 직원
     participant Kiosk as 키오스크
-    participant DCCaffeAPI as 까페API   
-    participant SecuFaceAPI as 얼굴인증API
+    participant RFReader as RF리더기 (USB)
+    participant Device as SecuFace-Device (USB)
+    participant DCCaffeAPI as 까페API
+
     
-    Note over Emploee: AS-IS 음료 주문 시나리오
-    actor Emploee
-    Emploee->>+Kiosk: RFID 태그    
+
+    Note over Emploee: AS-IS 음료 주문 시나리오   
+    Emploee->>+RFReader: RFCard 터치
+    RFReader-->>-Kiosk: RFID 전송 (USB)
+    Kiosk->>Kiosk: RFID 데이터 수신 (Decimal-String)
 
     activate DCCaffeAPI
     Kiosk->>+DCCaffeAPI: 영수증 번호 요청 {rfid}
@@ -72,29 +76,34 @@ sequenceDiagram
 
 
 
-
-
-
-
     Note over Emploee: TO-BE 음료 주문 시나오
     
     activate Kiosk
     Emploee->>+Kiosk: (인증 방식 선택 화면) 얼굴 인증 방식 선택
     deactivate Kiosk
 
-    alt is 얼굴인증
-    activate DCCaffeAPI
-    Kiosk->>+SecuFaceAPI: 얼굴 인식 사진 전송
-    SecuFaceAPI-->>-Kiosk: 얼굴 인증 사용자 정보 응답 {company, name}    
-    Kiosk->>+DCCaffeAPI: 영수증 번호 요청 {name, company}
-    DCCaffeAPI-->>-Kiosk: 영수증 번호 응답 {receipt_id, name, company}
-    else is RFID 인증
-    Kiosk->>+DCCaffeAPI: 영수증 번호 요청 {rfid}
-    DCCaffeAPI-->>-Kiosk: 영수증 번호 응답 {receipt_id, name, company, date}    
-    end
 
-    Kiosk->>+DCCaffeAPI: 메뉴 목록 조회
-    DCCaffeAPI-->>-Kiosk: 메뉴 목록 응답
+
+    activate DCCaffeAPI
+        alt is 얼굴인증
+            rect rgb(191, 223, 255) 
+                Emploee->>+Device: 얼굴 인식            
+                Device->>Device: 얼굴 인증 처리 (사전에 서버랑 데이터 동기화 완료)
+                Device-->>-Kiosk: 직원 ID 전달 (USB 인터페이스)
+            end
+
+        else is RFID 인증
+            rect rgb(255, 236, 161)
+                Emploee->>+RFReader: RFCard 터치
+                RFReader-->>-Kiosk: RFID 전송 (USB 인터페이스)
+                Kiosk->>Kiosk: RFID 데이터 수신 (Decimal-String)
+            end
+        end
+
+        Kiosk->>+DCCaffeAPI: 영수증 번호 요청 {rfid}
+        DCCaffeAPI-->>-Kiosk: 영수증 번호 응답 {receipt_id, name, company, date}    
+        Kiosk->>+DCCaffeAPI: 메뉴 목록 조회
+        DCCaffeAPI-->>-Kiosk: 메뉴 목록 응답
     deactivate DCCaffeAPI
 
     Emploee->>+Kiosk: 메뉴선택
