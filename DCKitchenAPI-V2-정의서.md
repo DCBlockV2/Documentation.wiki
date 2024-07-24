@@ -50,12 +50,13 @@ reason|string|에러 이유
 * [스프링 프레임워크 브로커 구현](https://docs.spring.io/spring-framework/reference/web/websocket/stomp.html)
 ### URL 구조
 * Kitchen Server API URL 구조는 IP:PORT/wss/Kitchen/{상세URL} 이다.
-```http
+```
 1. Base
 http://IP:PORT/wss
-2. Reciepts
-http://IP:PORT/wss/kitchen/reciepts
-//-> 기타 하위 경로별 용도 정의
+2. 주방(kitchen)
+http://IP:PORT/wss/kitchen
+
+// TODO: 3. 기타 하위 경로별 용도 정의
 ```
 ### Header
 * Initial handshake 과정에서만 HTTP로 동작하고 커넥션이 만들어지면 text message나 binary 형식으로도 사용 된다.
@@ -72,6 +73,8 @@ etc...
   // 각 IF의 DTO 정의
 }
 ```
+### Error
+* [API 에러](https://github.com/DCBlockV2/Documentation/wiki/DCKitchenAPI-V2-%EC%A0%95%EC%9D%98%EC%84%9C) 규격 사용
 
 ***
 ## Sequence Diagram
@@ -143,23 +146,10 @@ sequenceDiagram
     Barista->>Emploee: 음료 전달
     deactivate Barista
 ```
-## WSS IF 규격 정의
-### Request Path
-```http
-/wss 하위 경로
--> TODO: 하위 경로별 용도 정의
-```
-### STOMP
-### Message 공통 규격
-```json
-{
-  // 각 IF의 DTO 정의
-}
-```
 
 ## API 목록
 * Kitchen Display(주방)에서 필요한 API
-  * [대기 전자 영수증 전달(WSS://)](https://github.com/DCBlockV2/Documentation/wiki/DCKitchenAPI-V2-%EC%A0%95%EC%9D%98%EC%84%9C#%EB%A9%94%EB%89%B4-%EB%AA%A9%EB%A1%9D-%EC%A1%B0%ED%9A%8C)
+  * [대기 전자 영수증 전달(WSS://)](https://github.com/DCBlockV2/Documentation/wiki/DCKitchenAPI-V2-%EC%A0%95%EC%9D%98%EC%84%9C)
   * [제조 완료](https://github.com/DCBlockV2/Documentation/wiki/DCKitchenAPI-V2-%EC%A0%95%EC%9D%98%EC%84%9C#%EB%A9%94%EB%89%B4-%EB%AA%A9%EB%A1%9D-%EC%A1%B0%ED%9A%8C)
 
 * DCCaffeAPI Server에서 필요한 기능(내용 이관 예정)
@@ -171,12 +161,8 @@ sequenceDiagram
 ***
 ### 대기 전자 영수증 전달
 Kitchen Display로 대기 전자 영수증을 전달 한다.
-```WSS KitchenDisplay
-GET /wss/kitchen
-[Headers]
-Upgrade: websocket
-Connection: Upgrade
-...
+```http
+/wss/kitchen/receipts
 ```
 
 #### Parameter
@@ -184,11 +170,13 @@ Connection: Upgrade
 
 **Name**  |**Type** |**Description**
 ----------|---------|---------------
-`type`|string|**옵션**. append, all
+`type`    |string   |**필수**. append:추가 영수증(기본값), all:전체 목록
+`receipts`|list     |**필수**. 구매 내역이 포함된 영수증 목록
 
 #### Response Example
 ```json
 {
+  "type": "append",
   "receipts": [
     {
       "receipt_id": 7,
@@ -233,6 +221,45 @@ Connection: Upgrade
           "count": 1
         }
       ]
+    }
+  ]
+}
+```
+
+***
+### 완료 요청
+전달 받은 영수증의 완료 요청을 한다.
+```http
+WSS /wss/kitchen/receipt/{receipt_id}/complete
+```
+
+#### Parameter
+> 
+
+**Name**  |**Type** |**Description**
+----------|---------|---------------
+`receipt_id`|integer|**옵션**. append, all
+
+#### Response Example
+```json
+{
+  "completed_date": "2024-07-24T13:13:13+0900",
+  "purchase_complete": [
+    {
+      "category": 100,
+      "code": 1,
+      "price": 1000,
+      "type": "HOT",
+      "size": "REGULAR",
+      "count": 5
+    },
+    {
+      "category": 200,
+      "code": 8,
+      "price": 1500,
+      "type": "HOT",
+      "size": "REGULAR",
+      "count": 1
     }
   ]
 }
