@@ -55,6 +55,11 @@ reason|string|에러 이유
 - 직원 번호를 Admin에서 등록할때도 UI에서 사용자명, 5자리 ID를 입력하고 저장될 때는 SHA256(ID)로 저장되어야 한다.
 ```
 
+* 영수증 프린터에서 Kitchen Display System으로 변경시 신규 API 있음.
+```
+- TODO
+```
+
 ```mermaid
 sequenceDiagram
     actor Emploee as 직원
