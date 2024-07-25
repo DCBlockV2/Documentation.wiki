@@ -164,7 +164,9 @@ sequenceDiagram
     activate Kiosk
     Emploee->>Kiosk: 직원 인증
     Kiosk->>+DCCaffeAPI: 영수증 번호 요청
+    DCCaffeAPI->>+Database: 구매를 위한 영수증 ID 발급
     note right of Database: receipt_status<br>영수증 상태를 나타냄<br>-3 : Application Default<br>-2 : ALL<br>-1 : READY<br>0 : DB Default<br>1 : 취소 승인 대기중<br>2 : 취소 승인 완료
+    Database->>-DCCaffeAPI: 영수증 ID 응답
     DCCaffeAPI->-Kiosk: 영수증 번호 응답
     Kiosk->>+DCCaffeAPI: 메뉴 목록 조회
     DCCaffeAPI->-Kiosk: 메뉴 목록 응답
