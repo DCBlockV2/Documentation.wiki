@@ -80,6 +80,11 @@ etc...
 ***
 ## AWS SQS
   * [Amazon Simple Queue Service](https://docs.aws.amazon.com/ko_kr/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-getting-started.html)
+### 사용 목적
+  * 발행 되는 전자 주문(영수증)이 전달 되는 장소
+  * 추후 다른 용도로 확장 가능
+  * [사내 서비스에 여유로운 프리티어 한도(언제나 무료)](https://aws.amazon.com/ko/free/?all-free-tier.sort-by=item.additionalFields.SortRank&all-free-tier.sort-order=asc&awsf.Free%20Tier%20Types=tier%23always-free&awsf.Free%20Tier%20Categories=*all&all-free-tier.q=sqs&all-free-tier.q_operator=AND)
+    * 모든 고객이 매달 1백만 건의 Amazon SQS 요청을 무료로 이용할 수 있습니다.
 ### 주요 사용 기능
   * Publisher:
     * [메시지 발행하기 (SendMessage)](https://docs.aws.amazon.com/ko_kr/AWSSimpleQueueService/latest/APIReference/API_SendMessage.html)
@@ -131,7 +136,8 @@ Value  |Type  |Description
 0|integer|pending
 1|integer|processing
 2|integer|complete
-    * 또는 receipt_status 값 확장 : 3, 4, 5
+
+> 또는 receipt_status 값 확장 : 3, 4, 5
 
 ***
 ## Sequence Diagram
