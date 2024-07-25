@@ -78,12 +78,58 @@ etc...
 
 ***
 ## 주문 상태 정의
-### Pending Order
+기존 구매 후 영수증 상태(receipt_status)는 구매/취소 승인 대기중/취소 승인 완료 주문 상태이다.
+
+주문 대기 상태 등록&주문 완료 처리(AWS SQS)와 관리 위해서는 주문 상태 세분화가 필요하다고 판단 된다.
+
+  * 영수증 상태 (receipt_status)
+    * -1(초깃값) / 0(구매) / 1(구매취소대기) / 2(취소완료)
+
+Value  |Type  |Description
+------|------|-----------
+-3|integer|Application Default
+-2|integer|ALL
+-1|integer|READY
+0|integer|DB Default
+1|integer|취소 승인 대기중
+2|integer|취소 승인 완료
+
+  * 구매 타입 (purchase_type)
+    * 0(월말결재) / 1(손님결재) / 2(이월)
+
+Value  |Type  |Description
+------|------|-----------
+-2|integer|Application, PURCHASE_TYPE_DEFAULT
+-1|integer|PURCHASE_TYPE_ALL
+0|integer|급여공제, PURCHASE_TYPE_MONTH
+1|integer|손님구매, PURCHASE_TYPE_GUEST
+2|integer|-
+
+### Pending (Pending Order or Ordered)
 "인증->메뉴 선택->주문 완료" 까지 처리 상태
-### Processing Order
-주방까지 주문이 들어간 상태(Kitchen Display에 표시)
-### Complete Order
-주방에서 주문 처리를 완료를 한 상태(Kitchen Display에서 완료 처리 -> Kitchen Display에서 삭제)
+### Processing (Processing Order)
+주방까지 주문이 들어간 상태(Kitchen Display에 표시되 상태)
+### Complete (Complete Order)
+주방에서 주문 처리(제조)를 완료를 한 상태(Kitchen Display에서 완료 처리 -> Kitchen Display에서 삭제 -> ...)
+### 신규 필드
+pending->processing->complete
+Value  |Type  |Description
+------|------|-----------
+0|integer|pending
+1|integer|processing
+2|integer|complete
+
+***
+## AWS SQS
+  * [Amazon Simple Queue Service](https://docs.aws.amazon.com/ko_kr/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-getting-started.html)
+### 주요 사용 기능
+  * Publisher:
+    * [메시지 발행하기 (SendMessage)](https://docs.aws.amazon.com/ko_kr/AWSSimpleQueueService/latest/APIReference/API_SendMessage.html)
+  * Consumer:
+    * [메시지 가져오기 (ReceiveMessage)](https://docs.aws.amazon.com/ko_kr/AWSSimpleQueueService/latest/APIReference/API_ReceiveMessage.html)
+    * [메시지 삭제하기 (DeleteMessage)](https://docs.aws.amazon.com/ko_kr/AWSSimpleQueueService/latest/APIReference/API_DeleteMessage.html)
+    * [메시지 가져오기 취소 (ChangeMessageVisibility)](https://docs.aws.amazon.com/ko_kr/AWSSimpleQueueService/latest/APIReference/API_ChangeMessageVisibility.html)
+([모든 기능 보기](https://docs.aws.amazon.com/ko_kr/AWSSimpleQueueService/latest/APIReference/API_Operations.html))
 
 ***
 ## Sequence Diagram
@@ -187,25 +233,26 @@ sequenceDiagram
 
 ## API 목록
 * Kitchen Display(주방)에서 필요한 API
-  * [대기 주문 구독](https://github.com/DCBlockV2/Documentation/wiki/DCKitchenAPI-V2-%EC%A0%95%EC%9D%98%EC%84%9C#대기-전자-영수증-전달)
-  * [전체 대기 주문 요청](https://github.com/DCBlockV2/Documentation/wiki/DCKitchenAPI-V2-%EC%A0%95%EC%9D%98%EC%84%9C#전체 대기 주문 요청)
-  * [주문 처리 완료](https://github.com/DCBlockV2/Documentation/wiki/DCKitchenAPI-V2-%EC%A0%95%EC%9D%98%EC%84%9C#주문 처리 완료)
+주방 디스플레이에서 사용되는 API는 WSS STOMP를 기반으로 합니다.
+  * [대기 주문 구독](https://github.com/DCBlockV2/Documentation/wiki/DCKitchenAPI-V2-%EC%A0%95%EC%9D%98%EC%84%9C#%EB%8C%80%EA%B8%B0-%EC%A3%BC%EB%AC%B8-%EA%B5%AC%EB%8F%85)
+  * [전체 대기 주문 요청](https://github.com/DCBlockV2/Documentation/wiki/DCKitchenAPI-V2-%EC%A0%95%EC%9D%98%EC%84%9C#%EC%A0%84%EC%B2%B4-%EB%8C%80%EA%B8%B0-%EC%A3%BC%EB%AC%B8-%EC%9A%94%EC%B2%AD)
+  * [주문 처리 완료](https://github.com/DCBlockV2/Documentation/wiki/DCKitchenAPI-V2-%EC%A0%95%EC%9D%98%EC%84%9C#%EC%A3%BC%EB%AC%B8-%EC%B2%98%EB%A6%AC-%EC%99%84%EB%A3%8C)
 
 * DCCaffeAPI Server에서 필요한 기능(내용 이관 예정)
-  * [구매요청 내부 로직 변경(영수증 프린트 -> 전자 영수증 발행)](https://github.com/DCBlockV2/Documentation/wiki/DCCaffeAPI-V2-%EC%A0%95%EC%9D%98%EC%84%9C#%EA%B5%AC%EB%A7%A4-%EC%9A%94%EC%B2%AD)
+  * [구매요청 내부 로직 변경(영수증 프린트&제출(교환) -> 전자 주문)](https://github.com/DCBlockV2/Documentation/wiki/DCCaffeAPI-V2-%EC%A0%95%EC%9D%98%EC%84%9C#%EA%B5%AC%EB%A7%A4-%EC%9A%94%EC%B2%AD)
 
 * 백오피스에서 필요한 Ktichen API
   * 없음(SQS monitoring or management 기능 필요시 추후 고려).
 
 ***
 ### 대기 주문 구독
-Kitchen Display로 대기 주문을 전달 받기 위한 구독
+Kitchen Display로 대기 주문을 전달 받기 위한 구독.
 ```http
-GET /orders/pending
+/orders/pending
 ```
 
-#### Parameter
-> 영수증 목록
+#### Response Parameter
+> 처리 방법, 리스트
 
 **Name**  |**Type** |**Description**
 ----------|---------|---------------
@@ -216,49 +263,79 @@ GET /orders/pending
 ```json
 {
   "type": "append",
-  "receipts": [
+  "orders": [
     {
       "receipt_id": 7,
+      "name": "바이든",
+      "total": 6000,
+      "dc_total": 0,
       "purchased_date": "2018-11-12T13:12:12+0900",
       "purchases": [
-        {
-          "category": 100,
-          "code": 1,
-          "price": 1000,
-          "type": "ICED",
-          "size": "SMALL",
-          "count": 5
-        },
-        {
-          "category": 200,
-          "code": 8,
-          "price": 1500,
-          "type": "HOT",
-          "size": "REGULAR",
-          "count": 1
-        }
+            {
+              "code": 1,
+              "price": 3300,
+              "dc_price": 0,
+              "type": "HOT",
+              "size": "REGULAR",
+              "count": 5,
+              "menu_name_kr": "카라멜 마끼아또",
+              "purchase_type": 0,
+              "purchase_date": 1546245139,
+              "cancel_date": 0,
+              "canceled_date": 0,
+              "receipt_status": 0
+            },
+            {
+              "code": 8,
+              "price": 3000,
+              "dc_price": 0,
+              "type": "HOT",
+              "size": "REGULAR",
+              "count": 1,
+              "menu_name_kr": "인디안 차이라떼",
+              "purchase_type": 1,
+              "purchase_date": 1546245139,
+              "cancel_date": 0,
+              "canceled_date": 0,
+              "receipt_status": 0
+            }
       ]
     },
     {
       "receipt_id": 8,
+      "name": "트럼프",
+      "total": 6000,
+      "dc_total": 0,
       "purchased_date": "2018-11-12T13:12:12+0900",
       "purchases": [
-        {
-          "category": 100,
-          "code": 1,
-          "price": 1000,
-          "type": "ICED",
-          "size": "SMALL",
-          "count": 5
-        },
-        {
-          "category": 200,
-          "code": 8,
-          "price": 1500,
-          "type": "HOT",
-          "size": "REGULAR",
-          "count": 1
-        }
+            {
+              "code": 1,
+              "price": 3300,
+              "dc_price": 0,
+              "type": "HOT",
+              "size": "REGULAR",
+              "count": 5,
+              "menu_name_kr": "카라멜 마끼아또",
+              "purchase_type": 0,
+              "purchase_date": 1546245139,
+              "cancel_date": 0,
+              "canceled_date": 0,
+              "receipt_status": 0
+            },
+            {
+              "code": 8,
+              "price": 3000,
+              "dc_price": 0,
+              "type": "HOT",
+              "size": "REGULAR",
+              "count": 1,
+              "menu_name_kr": "인디안 차이라떼",
+              "purchase_type": 1,
+              "purchase_date": 1546245139,
+              "cancel_date": 0,
+              "canceled_date": 0,
+              "receipt_status": 0
+            }
       ]
     }
   ]
@@ -267,69 +344,23 @@ GET /orders/pending
 
 ***
 ### 전체 대기 주문 요청
-대기 주문 구독을 통해 정합 된 전체 대기 주문을 보내도록 트리거링 한다.
+대기 주문 구독을 통해 전체 대기 주문을 다시 보내도록 트리거링 한다.
 ```http
-GET /orders/pending
+/orders/reload/{type}
 ```
 
 #### Parameter
-> 영수증 목록
+> reload 방식 설정
 
 **Name**  |**Type** |**Description**
 ----------|---------|---------------
-`type`    |string   |**필수**. append:추가 영수증(기본값), all:전체 목록
-`receipts`|list     |**필수**. 구매 내역이 포함된 영수증 목록
+`type`    |string   |**옵션**. 없음(기본값): 대기열에서 전체 주문 내역만 다시 읽음, force: DB와 매칭 후 정합 된 주문 내역을 로드하고 전달
 
 #### Response Example
+비동기로 reload 작업을 호출하며 호출 성공 시 아래와 같이 응답.
 ```json
 {
-  "type": "append",
-  "receipts": [
-    {
-      "receipt_id": 7,
-      "purchased_date": "2018-11-12T13:12:12+0900",
-      "purchases": [
-        {
-          "category": 100,
-          "code": 1,
-          "price": 1000,
-          "type": "ICED",
-          "size": "SMALL",
-          "count": 5
-        },
-        {
-          "category": 200,
-          "code": 8,
-          "price": 1500,
-          "type": "HOT",
-          "size": "REGULAR",
-          "count": 1
-        }
-      ]
-    },
-    {
-      "receipt_id": 8,
-      "purchased_date": "2018-11-12T13:12:12+0900",
-      "purchases": [
-        {
-          "category": 100,
-          "code": 1,
-          "price": 1000,
-          "type": "ICED",
-          "size": "SMALL",
-          "count": 5
-        },
-        {
-          "category": 200,
-          "code": 8,
-          "price": 1500,
-          "type": "HOT",
-          "size": "REGULAR",
-          "count": 1
-        }
-      ]
-    }
-  ]
+  "result": "processing"
 }
 ```
 
@@ -340,7 +371,7 @@ GET /orders/pending
 /orders/complete/{receipt_id}
 ```
 
-#### Parameter
+#### Request Parameter
 > 
 
 **Name**  |**Type** |**Description**
@@ -348,10 +379,12 @@ GET /orders/pending
 `receipt_id`|integer|**옵션**. append, all
 
 #### Response Example
+> purchase_complete
 ```json
 {
+  "receipt_id": 
   "completed_date": "2024-07-24T13:13:13+0900",
-  "purchase_complete": [
+  "completed_purchase": [
     {
       "category": 100,
       "code": 1,
