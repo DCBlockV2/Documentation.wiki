@@ -59,9 +59,11 @@ reason|string|에러 이유
 sequenceDiagram
     actor Emploee as 직원
     participant Kiosk as 키오스크
+    participant Printer as 영수증 프린터
     participant RFReader as RF리더기 (USB)
     participant Device as SecuFace-Device (USB)
     participant DCCaffeAPI as 까페API
+
 
     
 
@@ -92,14 +94,14 @@ sequenceDiagram
 
 
     activate DCCaffeAPI
-        alt is 얼굴인증
+        alt is V2 얼굴인증
             rect rgb(191, 223, 255) 
                 Emploee->>+Device: 얼굴 인식            
                 Device->>Device: 얼굴 인증 처리 (사전에 서버랑 데이터 동기화 완료)
                 Device-->>-Kiosk: 직원 ID 전달 (USB 인터페이스)
             end
 
-        else is RFID 인증
+        else is V1 RFID 인증
             rect rgb(255, 236, 161)
                 Emploee->>+RFReader: RFCard 터치
                 RFReader-->>-Kiosk: RFID 전송 (USB 인터페이스)
@@ -112,10 +114,14 @@ sequenceDiagram
         Kiosk->>+DCCaffeAPI: 메뉴 목록 조회
         DCCaffeAPI-->>-Kiosk: 메뉴 목록 응답
     deactivate DCCaffeAPI
-
+    
     Emploee->>+Kiosk: 메뉴선택
-    Kiosk->>+DCCaffeAPI: 구매요청 (주문내역)
-    DCCaffeAPI-->>-Kiosk: 구매요청응답 (총결제 금액)
+    rect rgb(255, 236, 161)
+        Note over Kiosk: V1 영수증 출력 방식
+        Kiosk->>+DCCaffeAPI: 구매요청 (주문내역)
+        DCCaffeAPI-->>-Kiosk: 구매요청응답 (총결제 금액)    
+        Kiosk ->>+Printer: 영수증 출력
+    end
 ```
 
 
