@@ -78,6 +78,18 @@ etc...
 * [API 에러](https://github.com/DCBlockV2/Documentation/wiki/DCKitchenAPI-V2-%EC%A0%95%EC%9D%98%EC%84%9C#api-%EC%97%90%EB%9F%AC) 규격 사용
 
 ***
+## AWS SQS
+  * [Amazon Simple Queue Service](https://docs.aws.amazon.com/ko_kr/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-getting-started.html)
+### 주요 사용 기능
+  * Publisher:
+    * [메시지 발행하기 (SendMessage)](https://docs.aws.amazon.com/ko_kr/AWSSimpleQueueService/latest/APIReference/API_SendMessage.html)
+  * Consumer:
+    * [메시지 가져오기 (ReceiveMessage)](https://docs.aws.amazon.com/ko_kr/AWSSimpleQueueService/latest/APIReference/API_ReceiveMessage.html)
+    * [메시지 삭제하기 (DeleteMessage)](https://docs.aws.amazon.com/ko_kr/AWSSimpleQueueService/latest/APIReference/API_DeleteMessage.html)
+    * [메시지 가져오기 취소 (ChangeMessageVisibility)](https://docs.aws.amazon.com/ko_kr/AWSSimpleQueueService/latest/APIReference/API_ChangeMessageVisibility.html)
+([모든 기능 보기](https://docs.aws.amazon.com/ko_kr/AWSSimpleQueueService/latest/APIReference/API_Operations.html))
+
+***
 ## 주문 상태 정의
 기존 구매 후 영수증 상태(receipt_status)는 구매/취소 승인 대기중/취소 승인 완료 주문 상태이다.
 
@@ -119,18 +131,7 @@ Value  |Type  |Description
 0|integer|pending
 1|integer|processing
 2|integer|complete
-
-***
-## AWS SQS
-  * [Amazon Simple Queue Service](https://docs.aws.amazon.com/ko_kr/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-getting-started.html)
-### 주요 사용 기능
-  * Publisher:
-    * [메시지 발행하기 (SendMessage)](https://docs.aws.amazon.com/ko_kr/AWSSimpleQueueService/latest/APIReference/API_SendMessage.html)
-  * Consumer:
-    * [메시지 가져오기 (ReceiveMessage)](https://docs.aws.amazon.com/ko_kr/AWSSimpleQueueService/latest/APIReference/API_ReceiveMessage.html)
-    * [메시지 삭제하기 (DeleteMessage)](https://docs.aws.amazon.com/ko_kr/AWSSimpleQueueService/latest/APIReference/API_DeleteMessage.html)
-    * [메시지 가져오기 취소 (ChangeMessageVisibility)](https://docs.aws.amazon.com/ko_kr/AWSSimpleQueueService/latest/APIReference/API_ChangeMessageVisibility.html)
-([모든 기능 보기](https://docs.aws.amazon.com/ko_kr/AWSSimpleQueueService/latest/APIReference/API_Operations.html))
+    * 또는 receipt_status 값 확장 : 3, 4, 5
 
 ***
 ## Sequence Diagram
