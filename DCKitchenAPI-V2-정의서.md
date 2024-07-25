@@ -100,8 +100,11 @@ etc...
 
 주문 대기 상태 등록&주문 완료 처리(AWS SQS)와 관리 위해서는 주문 상태 세분화가 필요하다고 판단 된다.
 
+[V1 데이터베이스 정의](https://github.com/DCBlock/Documentation/wiki/%EB%8D%B0%EC%9D%B4%ED%83%80%EB%B2%A0%EC%9D%B4%EC%8A%A4-%EC%A0%95%EC%9D%98#purchases-table)
+
   * 영수증 상태 (receipt_status)
     * -1(초깃값) / 0(구매) / 1(구매취소대기) / 2(취소완료)
+  * Code Table
 
 Value  |Type  |Description
 ------|------|-----------
@@ -114,6 +117,7 @@ Value  |Type  |Description
 
   * 구매 타입 (purchase_type)
     * 0(월말결재) / 1(손님결재) / 2(이월)
+  * Code Table
 
 Value  |Type  |Description
 ------|------|-----------
