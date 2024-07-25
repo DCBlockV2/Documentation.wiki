@@ -128,9 +128,9 @@ Value  |Type  |Description
 2|integer|-
 
 ### Pending (Pending Order or Ordered)
-"인증->메뉴 선택->주문 완료" 까지 처리 상태
+"인증->메뉴 선택->주문 완료" 까지 처리 상태(대기열에 로드 되지 않음)
 ### Processing (Processing Order)
-주방까지 주문이 들어간 상태(Kitchen Display에 표시되 상태)
+주문 대기열에 로드된 상태(자동프로세스:대기열->DCKitchenAPI->Kitchen Display에 표시)
 ### Complete (Complete Order)
 주방에서 주문 처리(제조)를 완료를 한 상태(Kitchen Display에서 완료 처리 -> Kitchen Display에서 삭제 -> ...)
 ### 신규 필드
