@@ -846,7 +846,7 @@ HTTP/1.1 200 OK
 ***
 
 ### 사용자 구매 목록 조회
-> 특정기간(before < x after) 동안 특정 사용자의 구매 목록을 조회한다.
+> 특정기간(before < x after) 동안 특정 사용자의 구매 목록(내역)을 조회한다.
 
 ```http
 GET /purchases/purchase/search?before=1545004800&after=1545058800&filter=-1&user_index=28&per_page=10&page=1
