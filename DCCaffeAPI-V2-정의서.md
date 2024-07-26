@@ -319,6 +319,7 @@ POST /purchases/purchase/receipt/id
 키  |설명                                  |타입
 ----|--------------------------------------|-
 rfid|rfid 정수 값을 sha256() 해쉬 코드 문자열|string
+employeeid|employeeid정수 값을 sha256() 해쉬 코드 문자열|string
 
 ```http
 Content-Type: application/json; charset=utf-8
@@ -326,7 +327,7 @@ Content-Type: application/json; charset=utf-8
 {
   "rfid": "e8fcbceae80a396147347c3051a6cce0884e457e90929699d4de5713ff287d24",
      or
-  "employeeid": "e8fcbceae80a396147347c3051a6cce0884e457e90929699d4de5713ff287d24",
+  "employeeid": "5994471abb01112afcc18159f6cc74b4f511b99806da59b3caf5a9c173cacfc5",
 }
 ```
 #### Response Body
