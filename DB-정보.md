@@ -10,5 +10,16 @@
 `psql (PostgreSQL) 10.23 (Ubuntu 10.23-3.pgdg20.04+1)`
 
 ## ERD
+### Admin
+---
+![image](https://github.com/user-attachments/assets/9fa65542-eb4a-4348-95f6-27341abf08c1)
 
-## Create 정보
+### Secuface 도입에 따른 사번 / RFID 동시 사용을 위해 변경된 내용 (V1 -> V2)
+![image](https://github.com/user-attachments/assets/aaea152e-b8b5-404f-812c-6658cf13fbde)
+
+> 변경1. 기존 email + rfid 복합키로 사용하던 PK 를 Autoincrement 를 이용한 index 를 사용하도록 변경  
+> 변경2. 사번 필드 (uid) 추가  
+> 변경2. Nullable 한 필드 변경 (uid, rfid) => 디지캡도 추후 secuface 도입예정. 전사인원 전부 도입하기 전 RFID + 사번 둘 다 사용 가능하도록 없는부분 추가  
+---
+
+### Cafe
