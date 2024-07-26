@@ -338,6 +338,10 @@ HTTP/1.1 200 OK
  <br>-> 구매 정보가 Kitchen Display로 전달되고,
  <br>-> Kitchen Display에서 주문 정보를 완료 클릭하면 Kitchen Display에서 CaffeAPI로 'POST /purchases/purchase/receipt/{receipt_id}' 호출되고 완료됨.
 
+![](https://github.com/DCBlock/Documentation/blob/master/images/receipt.png?raw=true){: width="70%" height="70%"}
+
+
+
 ```http
 POST /purchases/purchase/register/{receipt_id}
 ```
