@@ -4,6 +4,7 @@
 |2024-07-23|- DCKitchenAPI 초안 작성<br>- 시나리오 작성|권남훈|
 |2024-07-24|- API 설계 및 작성<br>- 웹소켓 기술 정보 작성|권남훈|
 |2024-07-25|- API 설계 수정 및 보완<br>- AWS SQS 기술 정보 작성<br>- 주문 상태 관리 값 설계|권남훈|
+|2024-07-26|- 시나리오와 API 설계 수정 및 보완<br>- 주문 상태 관리 미사용|권남훈|
 
 
 ## API Version 
@@ -98,7 +99,9 @@ etc...
 ## 주문 상태 정의
 기존 구매 후 영수증 상태(receipt_status)는 구매/취소 승인 대기중/취소 승인 완료 주문 상태이다.
 
-주문 대기 상태 등록&주문 완료 처리(AWS SQS)와 관리 위해서는 주문 상태 세분화가 필요하다고 판단 된다.
+~주문 대기 상태 등록&주문 완료 처리(AWS SQS)와 관리 위해서는 주문 상태 세분화가 필요하다고 판단 된다.~
+
+  * 변경 설계 포인트 : 키오스크 구매 -> (V2 API)주문 대기열에 등록, DB 로직 X -> 주방 전달, 완료 처리 -> 주문 대기열 삭제 -> (V1 API)구매 완료,DB 로직 O
 
 [V1 데이터베이스 정의](https://github.com/DCBlock/Documentation/wiki/%EB%8D%B0%EC%9D%B4%ED%83%80%EB%B2%A0%EC%9D%B4%EC%8A%A4-%EC%A0%95%EC%9D%98#purchases-table)
 
@@ -127,21 +130,21 @@ Value  |Type  |Description
 1|integer|손님구매, PURCHASE_TYPE_GUEST
 2|integer|-
 
-### Pending (Pending Order or Ordered)
-"인증->메뉴 선택->주문 완료" 까지 처리 상태(대기열에 로드 되지 않음)
-### Processing (Processing Order)
-주문 대기열에 로드된 상태(자동프로세스:대기열->DCKitchenAPI->Kitchen Display에 표시)
-### Complete (Complete Order)
-주방에서 주문 처리(제조)를 완료를 한 상태(Kitchen Display에서 완료 처리 -> Kitchen Display에서 삭제 -> ...)
-### 신규 필드
-pending->processing->complete
-Value  |Type  |Description
-------|------|-----------
-0|integer|pending
-1|integer|processing
-2|integer|complete
+~### Pending (Pending Order or Ordered)~
+~"인증->메뉴 선택->주문 완료" 까지 처리 상태(대기열에 로드 되지 않음)~
+~### Processing (Processing Order)~
+~주문 대기열에 로드된 상태(자동프로세스:대기열->DCKitchenAPI->Kitchen Display에 표시)~
+~### Complete (Complete Order)~
+~주방에서 주문 처리(제조)를 완료를 한 상태(Kitchen Display에서 완료 처리 -> Kitchen Display에서 삭제 -> ...)~
+~### 신규 필드~
+~pending->processing->complete~
+~Value  |Type  |Description~
+~------|------|-----------~
+~0|integer|pending~
+~1|integer|processing~
+~2|integer|complete~
 
-> 또는 receipt_status 값 확장 : 3, 4, 5
+~> 또는 receipt_status 값 확장 : 3, 4, 5~
 
 ***
 ## Sequence Diagram
@@ -173,30 +176,30 @@ sequenceDiagram
     Emploee->>Kiosk: 메뉴 선택
     Emploee->>Kiosk: 구매 결정
 
-    Note over Kiosk: V2 API
+    Note over Kiosk: V2 API - 구매 등록
     Kiosk->>+DCCaffeAPI: 주문 요청
 
     DCCaffeAPI->>+AWSSQS: 전자 주문서 발행
     AWSSQS->>-DCCaffeAPI: 발행 성공 응답
-    DCCaffeAPI->>+Database: 주문 내역 저장(구매 상태X)
-    note right of Database: purchase_type<br>-2 : Application, PURCHASE_TYPE_DEFAULT<br>-1 : PURCHASE_TYPE_ALL<br>0 : 급여공제, PURCHASE_TYPE_MONTH<br>1 : 손님구매, PURCHASE_TYPE_GUEST<br>2 : -
-    Database->>-DCCaffeAPI: 저장 성공
+    %% DCCaffeAPI->>+Database: 주문 내역 저장(구매 상태X)
+    %% note right of Database: purchase_type<br>-2 : Application, PURCHASE_TYPE_DEFAULT<br>-1 : PURCHASE_TYPE_ALL<br>0 : 급여공제, PURCHASE_TYPE_MONTH<br>1 : 손님구매, PURCHASE_TYPE_GUEST<br>2 : -
+    %% Database->>-DCCaffeAPI: 저장 성공
 
     DCCaffeAPI->>-Kiosk: 주문 요청 응답
     Kiosk->>Emploee: 주문 완료
     deactivate Kiosk
 
-    critical 웹소켓 최초 연결
+    critical 전체 주문 리로드
         activate DCKitchenAPI
-        KitchenDisplay->>+DCKitchenAPI: WSS 연결 요청
-        DCKitchenAPI->>-KitchenDisplay: WSS 연결 성공
+        KitchenDisplay->>DCKitchenAPI: 전체 리로드 트리거 요청<br>- 수동 요청<br>- WebSocket Initialize
+        DCKitchenAPI->>KitchenDisplay: 성공
         DCKitchenAPI->>+AWSSQS: 전체 대기 주문 조회
         AWSSQS->>-DCKitchenAPI: 전체 대기 주문 응답(type:all)
         DCKitchenAPI->>+KitchenDisplay: 주문 전달<br>(WSS://)
         KitchenDisplay->>-KitchenDisplay: 주문 표시
         deactivate DCKitchenAPI
     option 운영중
-        loop 새 주문 추가
+        loop 신규 주문 전달
             activate DCKitchenAPI
             DCKitchenAPI->>+AWSSQS: 대기 주문 조회
             AWSSQS->>-DCKitchenAPI: 대기 주문 응답(type:append)
@@ -204,15 +207,6 @@ sequenceDiagram
             KitchenDisplay->>-KitchenDisplay: 주문 표시
             deactivate DCKitchenAPI
         end
-    option 전체 주문 리로드
-        activate DCKitchenAPI
-        KitchenDisplay->>DCKitchenAPI: 전체 리로드 트리거 요청
-        DCKitchenAPI->>KitchenDisplay: 성공
-        DCKitchenAPI->>+AWSSQS: 전체 대기 주문 조회
-        AWSSQS->>-DCKitchenAPI: 전체 대기 주문 응답(type:all)
-        DCKitchenAPI->>+KitchenDisplay: 주문 전달<br>(WSS://)
-        KitchenDisplay->>-KitchenDisplay: 주문 표시
-        deactivate DCKitchenAPI
     end
 
     activate Barista
@@ -221,20 +215,30 @@ sequenceDiagram
     activate Barista
     note right of Barista: 음료 제조
 
-    critical 최종 구매 상태
+    critical 최종 구매 완료
         Barista->>+KitchenDisplay: 완료 선택
         deactivate Barista
 
         KitchenDisplay->>+DCKitchenAPI: 주문 완료 요청
-        alt 직접 상태 변경
-            DCKitchenAPI->>+Database: 상태 업데이트
-            Database->>-DCKitchenAPI: 업데이트 성공
-        else DCCaffeAPI 호출
-            DCKitchenAPI->>+DCCaffeAPI: 상태 변경 요청
-            DCCaffeAPI->>-DCKitchenAPI: 상태 변경 응답
-        end
+        %% alt 직접 상태 변경
+        %%     DCKitchenAPI->>+Database: 상태 업데이트
+        %%     Database->>-DCKitchenAPI: 업데이트 성공
+        %% else DCCaffeAPI 호출
+        %%     DCKitchenAPI->>+DCCaffeAPI: 구매 완료 요청
+        %%     DCCaffeAPI->>-DCKitchenAPI: 구매 완료 응답
+        %% end
+        DCKitchenAPI->>+DCCaffeAPI: 구매 완료 요청
+        note over DCCaffeAPI: V1 API - 구매요청
+        DCCaffeAPI->>+Database: 구매 내역 저장
+        Database->>-DCCaffeAPI: 저장 성공
+        DCCaffeAPI->>-DCKitchenAPI: 구매 완료 응답
         DCKitchenAPI->>+AWSSQS: 대기 주문 삭제
         AWSSQS->>-DCKitchenAPI: 삭제 성공
+        alt: 옵션, 별도의 완료 대기열
+            DCKitchenAPI->>+AWSSQS: 완료 대기열에 저장
+            note left of AWSSQS: 일정 시간 저장, 취소나 모니터링 용도
+            AWSSQS->>-DCKitchenAPI: 완료 대기열에 저장
+        end
         DCKitchenAPI->>-KitchenDisplay: 주문 완료 응답
         KitchenDisplay->>-Barista: 주문 사라짐
     end
