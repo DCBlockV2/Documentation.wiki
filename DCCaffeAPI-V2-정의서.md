@@ -44,7 +44,7 @@ reason|string|에러 이유
 ```
 
 
-## 시나리오1. 음료 주문
+## 시나리오1. 음료 주문 / 영수증 프린터 방식
 **V2 변경 내역**
 * 얼굴 인증 추가로 인한 변경되는 API 없음
 * 얼굴 인증 결과를 디바이스의 USB 통신으로 사번(5)을 수신함
@@ -125,11 +125,12 @@ sequenceDiagram
         Kiosk->>+DCCaffeAPI: 구매요청 (주문내역)
         DCCaffeAPI-->>-Kiosk: 구매요청응답 (총결제 금액)    
         Kiosk ->>+Printer: 영수증 출력
+        Note over Printer: 끝.
     end
 ```
 
 
-## 시나리오2. CAffeAPI부터 KitchenDisplay까지 연동 시나리오
+## 시나리오2. 음료 주문 / Kitchen Display 방식
 **V2 변경 내역**
 * 주문 등록 V2 - CaffeAPI /purchases/purchase/register/{receipt_id}
 * 주문 처리 완료 V2 - KitchenAPI /orders/complete/{receipt_id}
