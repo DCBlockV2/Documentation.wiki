@@ -95,6 +95,9 @@ etc...
     * [메시지 가져오기 취소 (ChangeMessageVisibility)](https://docs.aws.amazon.com/ko_kr/AWSSimpleQueueService/latest/APIReference/API_ChangeMessageVisibility.html)
 ([모든 기능 보기](https://docs.aws.amazon.com/ko_kr/AWSSimpleQueueService/latest/APIReference/API_Operations.html))
 
+### 주문서 메시지 포멧
+[DCCaffeAPI-V2-정의서#메세지-큐에-저장하는-주문-데이터-포멧](https://github.com/DCBlockV2/Documentation/wiki/DCCaffeAPI-V2-%EC%A0%95%EC%9D%98%EC%84%9C#%EB%A9%94%EC%84%B8%EC%A7%80-%ED%81%90%EC%97%90-%EC%A0%80%EC%9E%A5%ED%95%98%EB%8A%94-%EC%A3%BC%EB%AC%B8-%EB%8D%B0%EC%9D%B4%ED%84%B0-%ED%8F%AC%EB%A9%A7)
+
 ***
 ## 주문 상태 정의
 기존 구매 후 영수증 상태(receipt_status)는 구매/취소 승인 대기중/취소 승인 완료 주문 상태이다.
