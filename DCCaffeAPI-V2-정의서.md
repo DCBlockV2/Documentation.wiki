@@ -165,9 +165,9 @@ sequenceDiagram
     Customer->>+Kiosk: 메뉴선택/완료 클릭
     rect rgb(255, 236, 161)        
     Note over Kiosk,DCCaffeAPI: (주문 등록V2) = 구매요청 api request/response 동일
-    Kiosk->>+DCCaffeAPI: (주문 등록V2) /purchases/purchase/register/{receipt_id}
+    Kiosk->>+DCCaffeAPI: (구매 등록V2) /purchases/purchase/register/{receipt_id}
     DCCaffeAPI->>+SQS: 메시지큐에 주문 저장 {이름,품목정보,receipt_id}
-    DCCaffeAPI-->>-Kiosk: (주문 등록V2) 응답 -> 화면에 구매 정보 출력 (손님 할일 끝.)
+    DCCaffeAPI-->>-Kiosk: (구매 등록V2) 응답 -> 화면에 구매 정보 출력 (손님 할일 끝.)
     end
     
     SQS->>+kitchenAPI: 주문 수신
