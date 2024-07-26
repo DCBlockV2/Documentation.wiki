@@ -3,7 +3,8 @@
 |-|-|-
 |2024-07-23|- Kiosk 시나리오 추가<br>- 영수증 번호 요청 V2 API<br>- 얼굴인증 V2 API 추가|정병옥|
 |2024-07-24|- Secuface USB 연동 방식 결정<br>- Kiosk 시나리오 반영<br>- 수정/신규API 없음|정병옥|
-|2024-07-xx|- Admin용 APIs 검토 결과 수정 또는 추가할 API 없음 | 정병옥 |
+|2024-07-25|- Admin용 APIs 검토 결과 수정 또는 추가할 API 없음 | 정병옥 |
+|2024-07-26|- 영수증 번호 요청 api 수정 (employeeid 추가) | 정병옥 |
 
 
 ## API Version 
@@ -184,7 +185,7 @@ sequenceDiagram
 ## API 목록
 * Caffe(키오스크)에서 필요한 API
   * [메뉴 목록 조회](https://github.com/DCBlockV2/Documentation/wiki/DCCaffeAPI-V2-%EC%A0%95%EC%9D%98%EC%84%9C#%EB%A9%94%EB%89%B4-%EB%AA%A9%EB%A1%9D-%EC%A1%B0%ED%9A%8C) ![](https://img.shields.io/badge/status-up-brightgreen.svg)
-  * [영수증 번호 요청](https://github.com/DCBlockV2/Documentation/wiki/DCCaffeAPI-V2-%EC%A0%95%EC%9D%98%EC%84%9C#%EC%98%81%EC%88%98%EC%A6%9D-%EB%B2%88%ED%98%B8-%EC%9A%94%EC%B2%AD) ![](https://img.shields.io/badge/status-up-brightgreen.svg)
+  * [영수증 번호 요청 (업데이트)](https://github.com/DCBlockV2/Documentation/wiki/DCCaffeAPI-V2-%EC%A0%95%EC%9D%98%EC%84%9C#%EC%98%81%EC%88%98%EC%A6%9D-%EB%B2%88%ED%98%B8-%EC%9A%94%EC%B2%AD) ![](https://img.shields.io/badge/status-up-brightgreen.svg)
   * [구매 요청](https://github.com/DCBlockV2/Documentation/wiki/DCCaffeAPI-V2-%EC%A0%95%EC%9D%98%EC%84%9C#%EA%B5%AC%EB%A7%A4-%EC%9A%94%EC%B2%AD) ![](https://img.shields.io/badge/status-up-brightgreen.svg)
   * [구매 취소 요청](https://github.com/DCBlockV2/Documentation/wiki/DCCaffeAPI-V2-%EC%A0%95%EC%9D%98%EC%84%9C#%EA%B5%AC%EB%A7%A4-%EC%B7%A8%EC%86%8C-%EC%9A%94%EC%B2%AD) ![](https://img.shields.io/badge/status-up-brightgreen.svg)
   * [누적 총액 요청](https://github.com/DCBlockV2/Documentation/wiki/DCCaffeAPI-V2-%EC%A0%95%EC%9D%98%EC%84%9C#%EB%88%84%EC%A0%81-%EC%B4%9D%EC%95%A1-%EC%9A%94%EC%B2%AD) ![](https://img.shields.io/badge/status-up-brightgreen.svg)
