@@ -286,7 +286,7 @@ HTTP/1.1 200 OK
 
 ***
 ### 구매 요청
- 구매를 요청한다.
+ 구매를 요청한다. (구매가 바로 완료 처리됨) -> 영수증 프린터에서 영수증 출력이 성공하면 구매 절차가 완료됨.
 ```http
 POST /purchases/purchase/receipt/{receipt_id}
 ```
@@ -330,6 +330,95 @@ HTTP/1.1 200 OK
   "purchased_date": "2018-11-12T13:12:12+0900"
 }
 ```
+
+
+***
+### 구매 등록 V2
+ 구매를 등록한다. (구매가 완료된 상태가 아님) 
+ -> 구매 정보가 Kitchen Display로 전달되고,
+ -> Kitchen Display에서 주문 정보를 완료 클릭하면 Kitchen Display에서 CaffeAPI로 'POST /purchases/purchase/receipt/{receipt_id}' 호출되고 완료됨.
+
+```http
+POST /purchases/purchase/register/{receipt_id}
+```
+#### Request Body
+Key          |Type |Description
+-------------|-----|----------------------
+purchase_type|int  |0: ~월말구매~ 급여공제, 1: 손님구매
+
+```http
+Content-Type: application/json; charset=utf-8
+
+{
+  "purchase_type": 0,
+  "purchases": [
+    {
+      "category": 100,
+      "code": 1,
+      "price": 1000,
+      "type": "HOT",
+      "size": "REGULAR",
+      "count": 5
+    },
+    {
+      "category": 200,
+      "code": 8,
+      "price": 1500,
+      "type": "HOT",
+      "size": "REGULAR",
+      "count": 1
+    }
+  ]
+}
+```
+#### Response Body
+```http
+HTTP/1.1 200 OK
+
+{
+  "total_price": 25000,
+  "total_dc_price": 15000,
+  "purchased_date": "2018-11-12T13:12:12+0900"
+}
+```
+
+
+***
+### 메세지 큐에 저장하는 주문 데이터 포멧
+DCCaffeAPI는 주문 정보를 SQS 메시지큐에 삽입한다.
+아래 메시지가 정보가 DCCaffeAPI -> SQS -> KitchenAPI -> KitchenDisplay -> 기존 영수증과 동일하게 UI로 화면에 출력
+
+```json
+{
+---v1 영수증 번호 요청 응답 정보와 동일--------
+   "receipt_id":7,
+   "name":"홍길동",
+   "company":"digicap",
+   "date":"2018-11-12T14:30:20+0900",
+---v1 구매 요청 응답 정보와 동일 --------------
+   "purchases_type":0,
+   "purchases":[
+      {
+         "category":100,
+         "code":1,
+         "price":1000,
+         "type":"HOT",
+         "size":"REGULAR",
+         "count":5
+      },
+      {
+         "category":200,
+         "code":8,
+         "price":1500,
+         "type":"HOT",
+         "size":"REGULAR",
+         "count":1
+      }
+   ]
+}
+```
+
+
 ***
 ### 구매 취소 요청
 요청한 구매에 대해 취소를 요청한다.
