@@ -485,7 +485,7 @@ DCCaffeAPI는 주문 정보를 SQS 메시지큐에 삽입한다.<br>
 
 
 ***
-### 구매 취소 요청
+### 구매 취소 요청 (업데이트)
 요청한 구매에 대해 취소를 요청한다.
 ```http
 PATCH /purchases/purchase/receipt/{receipt_id}/cancel
@@ -500,6 +500,8 @@ Content-Type: application/json; charset=utf-8
 
 {
   "rfid": "e8fcbceae80a396147347c3051a6cce0884e457e90929699d4de5713ff287d24"
+    or
+  "employeeid": "5994471abb01112afcc18159f6cc74b4f511b99806da59b3caf5a9c173cacfc5"
 }
 ```
 #### Response Body
@@ -633,7 +635,7 @@ HTTP/1.1 200 OK
 
 ***
 
-### 일회용 구매목록 URI 생성 요청
+### 일회용 구매목록 URI 생성 요청 (업데이트)
 사용자가 본인의 구매목록을 확인하기 위한 일회용 URI 를 생성한다
 ```http
 POST /purchases/temporary
@@ -643,7 +645,7 @@ POST /purchases/temporary
 ```http
 Content-Type: application/json; charset=utf-8
 {
-  "rfid": "SHA256(1111122222)",
+  "rfid": "SHA256(1111122222)" or "employeeid": "5994471abb01112afcc18159f6cc74b4f511b99806da59b3caf5a9c173cacfc5",
   "purchase_before": 1541691917,
   "purchase_after": 1544037517
 }
@@ -912,11 +914,15 @@ HTTP/1.1 200 OK
 
 ***
 
-### 누적 총액 요청
+### 누적 총액 요청 (업데이트)
 > 사용자가 일정 기간 동안 구매한 총액, 할인된 금액 정보를 요청한다.
 
 ```http
 GET /purchases/purchase/rfid/e8fcbceae80a396147347c3051a6cce0884e457e90929699d4de5713ff287d24?purchaseBefore=1543372000&purchaseAfter=1543372880
+```
+
+```http
+GET /purchases/purchase/employeeid/5994471abb01112afcc18159f6cc74b4f511b99806da59b3caf5a9c173cacfc5?purchaseBefore=1543372000&purchaseAfter=1543372880
 ```
 
 #### Parameter
