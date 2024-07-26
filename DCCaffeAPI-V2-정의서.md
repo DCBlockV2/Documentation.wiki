@@ -338,10 +338,6 @@ HTTP/1.1 200 OK
  <br>-> 구매 정보가 Kitchen Display로 전달되고,
  <br>-> Kitchen Display에서 주문 정보를 완료 클릭하면 Kitchen Display에서 CaffeAPI로 'POST /purchases/purchase/receipt/{receipt_id}' 호출되고 완료됨.
 
-![](https://github.com/DCBlock/Documentation/blob/master/images/receipt.png?raw=true){: width="70%" height="70%"}
-
-
-
 ```http
 POST /purchases/purchase/register/{receipt_id}
 ```
@@ -391,6 +387,8 @@ HTTP/1.1 200 OK
 ### 메세지 큐에 저장하는 주문 데이터 포멧
 DCCaffeAPI는 주문 정보를 SQS 메시지큐에 삽입한다.<br>
 아래 메시지가 정보가 DCCaffeAPI -> SQS -> KitchenAPI -> KitchenDisplay -> 기존 영수증과 동일하게 UI로 화면에 출력
+
+![](https://github.com/DCBlock/Documentation/blob/master/images/receipt.png?raw=true)
 
 ```json
 {
