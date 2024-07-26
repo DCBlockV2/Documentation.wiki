@@ -130,6 +130,57 @@ sequenceDiagram
 ```
 
 
+## 시나리오2. CAffeAPI부터 KitchenDisplay까지 연동 시나리오
+**V2 변경 내역**
+* 주문 등록 V2 - CaffeAPI /purchases/purchase/register/{receipt_id}
+* 주문 처리 완료 V2 - KitchenAPI /orders/complete/{receipt_id}
+
+```mermaid
+sequenceDiagram
+    actor Customer as 손님
+    participant Kiosk as 키오스크
+    participant DCCaffeAPI as 까페API
+    participant SQS as 메시지큐
+    participant kitchenAPI as 주방API
+    participant kitchenDisplay as 주방 디스플레이
+    
+    
+
+
+    
+
+
+
+
+    Note over Customer: AS-IS 음료 주문 시나리오   
+
+    activate DCCaffeAPI
+    Kiosk->>+DCCaffeAPI: 영수증 번호 요청 {rfid}
+    DCCaffeAPI-->>-Kiosk: 영수증 번호 응답 {receipt_id, name, company, date}
+    Kiosk->>+DCCaffeAPI: 메뉴 목록 조회
+    DCCaffeAPI-->>-Kiosk: 메뉴 목록 응답
+    deactivate DCCaffeAPI
+
+    Customer->>+Kiosk: 메뉴선택/완료 클릭
+    rect rgb(255, 236, 161)        
+    Note over Kiosk,DCCaffeAPI: (주문 등록V2) = 구매요청 api request/response 동일
+    Kiosk->>+DCCaffeAPI: (주문 등록V2) /purchases/purchase/register/{receipt_id}
+    DCCaffeAPI->>+SQS: 메시지큐에 주문 저장 {이름,품목정보,receipt_id}
+    DCCaffeAPI-->>-Kiosk: (주문 등록V2) 응답 -> 화면에 구매 정보 출력 (손님 할일 끝.)
+    end
+    
+    SQS->>+kitchenAPI: 주문 수신
+    kitchenAPI->>+kitchenDisplay: WSS로 주문정보 전
+    
+    rect rgb(255, 236, 161)    
+    kitchenDisplay-->>-kitchenAPI: 주문 처리 완료, /orders/complete/{receipt_id}
+    end
+
+    kitchenAPI -->>- DCCaffeAPI: (구매 요청V1), /purchases/purchase/receipt/{receipt_id}
+    DCCaffeAPI->>+ kitchenAPI: (구매요청응답V1)
+    Note over kitchenAPI: 끝.
+```
+
 ## API 목록
 * Caffe(키오스크)에서 필요한 API
   * [메뉴 목록 조회](https://github.com/DCBlockV2/Documentation/wiki/DCCaffeAPI-V2-%EC%A0%95%EC%9D%98%EC%84%9C#%EB%A9%94%EB%89%B4-%EB%AA%A9%EB%A1%9D-%EC%A1%B0%ED%9A%8C) ![](https://img.shields.io/badge/status-up-brightgreen.svg)
