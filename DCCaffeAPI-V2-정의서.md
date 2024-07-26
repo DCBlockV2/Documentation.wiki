@@ -49,16 +49,14 @@ reason|string|에러 이유
 * 얼굴 인증 추가로 인한 변경되는 API 없음.
 
 ```
-- RFCardID와 직원ID는 Decimal-String Format 이다.
-- 직원ID 길이는 5 이다.
-- 서버로 전달될 때는 SHA256(ID)로 올리기 때문에 20byte로 동일하고, 관리자 페이지에서도 20byte 해쉬문자열로 보이게 된다.
-- 직원 번호를 Admin에서 등록할때도 UI에서 사용자명, 5자리 ID를 입력하고 저장될 때는 SHA256(ID)로 저장되어야 한다.
+- RFCardID와 직원ID 2개를 사용
+- ID는 Decimal-String Format
+- 직원ID Lenth = 5
+- 서버에서는 SHA256(ID) 20byte로 사용함
+- 관리자 페이지에서도 20byte 해쉬문자열 표시됨
+- WebAdmin에서 등록할때도 UI에서 사용자명, 5자리 ID를 입력하고 저장될 때는 SHA256(ID)로 저장됨
 ```
 
-* 영수증 프린터에서 Kitchen Display System으로 변경시 신규 API 있음.
-```
-- TODO
-```
 
 ```mermaid
 sequenceDiagram
