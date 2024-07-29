@@ -15,7 +15,7 @@
 ![image](https://github.com/user-attachments/assets/9fa65542-eb4a-4348-95f6-27341abf08c1)
 
 ### Secuface 도입에 따른 사번 / RFID 동시 사용을 위해 변경된 내용 (V1 -> V2)
-![image](https://github.com/user-attachments/assets/aaea152e-b8b5-404f-812c-6658cf13fbde)
+![image](https://github.com/user-attachments/assets/6a4a2fd5-2662-4276-96c3-1621c7eff1b3)
 
 > 변경1. 기존 email + rfid 복합키로 사용하던 PK 를 Autoincrement 를 이용한 index 를 사용하도록 변경  
 > 변경2. 사번 필드 (uid) 추가  
