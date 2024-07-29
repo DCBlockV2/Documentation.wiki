@@ -18,8 +18,8 @@
 ![image](https://github.com/user-attachments/assets/6a4a2fd5-2662-4276-96c3-1621c7eff1b3)
 
 > 변경1. 기존 email + rfid 복합키로 사용하던 PK 를 Autoincrement 를 이용한 index 를 사용하도록 변경  
-> 변경2. 사번 필드 (uid) 추가  
-> 변경2. Nullable 한 필드 변경 (uid, rfid) => 디지캡도 추후 secuface 도입예정. 전사인원 전부 도입하기 전 RFID + 사번 둘 다 사용 가능하도록 없는부분 추가  
+> 변경2. 사번 필드 (employeeid) 추가  
+> 변경2. Nullable 한 필드 변경 (employeeid, rfid) => 디지캡도 추후 secuface 도입예정. 전사인원 전부 도입하기 전 RFID + 사번 둘 다 사용 가능하도록 없는부분 추가  
 ---
 
 ### Cafe
