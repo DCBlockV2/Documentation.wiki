@@ -266,12 +266,12 @@ sequenceDiagram
     deactivate Barista
 ```
 
-## API 목록
+## STOMP API 목록
 * Kitchen Display(주방)에서 필요한 API
 주방 디스플레이에서 사용되는 API는 WSS STOMP를 기반으로 합니다.
-  * [주문 대기 목록](https://github.com/DCBlockV2/Documentation/wiki/DCKitchenAPI-V2-%EC%A0%95%EC%9D%98%EC%84%9C#%EB%8C%80%EA%B8%B0-%EC%A3%BC%EB%AC%B8-%EA%B5%AC%EB%8F%85)
-  * [전체 대기 주문 전달 요청](https://github.com/DCBlockV2/Documentation/wiki/DCKitchenAPI-V2-%EC%A0%95%EC%9D%98%EC%84%9C#%EC%A0%84%EC%B2%B4-%EB%8C%80%EA%B8%B0-%EC%A3%BC%EB%AC%B8-%EC%9A%94%EC%B2%AD)
-  * [주문 준비 완료](https://github.com/DCBlockV2/Documentation/wiki/DCKitchenAPI-V2-%EC%A0%95%EC%9D%98%EC%84%9C#%EC%A3%BC%EB%AC%B8-%EC%B2%98%EB%A6%AC-%EC%99%84%EB%A3%8C)
+  * [주문 대기 목록(Server->Display)](https://github.com/DCBlockV2/Documentation/wiki/DCKitchenAPI-V2-%EC%A0%95%EC%9D%98%EC%84%9C#%EB%8C%80%EA%B8%B0-%EC%A3%BC%EB%AC%B8-%EA%B5%AC%EB%8F%85)
+  * [전체 대기 주문 전달 요청(Display->Server)](https://github.com/DCBlockV2/Documentation/wiki/DCKitchenAPI-V2-%EC%A0%95%EC%9D%98%EC%84%9C#%EC%A0%84%EC%B2%B4-%EB%8C%80%EA%B8%B0-%EC%A3%BC%EB%AC%B8-%EC%9A%94%EC%B2%AD)
+  * [주문 준비 완료(Display->Server)](https://github.com/DCBlockV2/Documentation/wiki/DCKitchenAPI-V2-%EC%A0%95%EC%9D%98%EC%84%9C#%EC%A3%BC%EB%AC%B8-%EC%B2%98%EB%A6%AC-%EC%99%84%EB%A3%8C)
 
 * 백오피스에서 필요한 Ktichen API
   * 없음(SQS monitoring or management 기능 필요시 추후 고려).
@@ -280,7 +280,7 @@ sequenceDiagram
 ~  * [완료 주문 목록 /orders/completed]()~
 
 ***
-### 주문 대기 목록
+### 주문 대기 목록(Server->Display)
 구독(WSS-STOMP) 중인 Kitchen Display로 대기 주문 전달.
 ```http
 /orders/pending
@@ -358,14 +358,15 @@ sequenceDiagram
 ```
 
 ***
-### 전체 대기 주문 전달 요청
-대기 주문 구독을 통해 전체 대기 주문을 다시 보내도록 트리거링 한다.
+### 전체 대기 주문 전달 요청(Display->Server)
+대기 주문 구독을 통해 전체 대기 주문을 다시 보내도록 트리거링 한다.<br>
+비동기로 reload 작업을 호출하며 호출 성공 시 아래와 같이 응답.<br>
+완료 결과는 "주문 대기 목록"을 통해 응답 됨.
 ```http
 /orders/reload
 ```
 
 #### Response Example
-비동기로 reload 작업을 호출하며 호출 성공 시 아래와 같이 응답.
 ```json
 {
   "result": "processing"
@@ -373,7 +374,7 @@ sequenceDiagram
 ```
 
 ***
-### 주문 준비 완료
+### 주문 준비 완료(Display->Server)
 **최종 구매 상태**(주문 처리 완료 상태)로 만들기 위해 사용. 즉, 주문한 음료나 음식이 처리되었음. 이후 고객에게 전달 필요.
 ```http
 /orders/ready/{receipt_id}
