@@ -57,7 +57,7 @@ reason|string|에러 이유
 1. 주방
 http://IP:PORT/wss/kitchen/{Publish/Subscribe URL}
   1.1. 주문
-  http://IP:PORT/wss/kitchen/orders
+  http://IP:PORT/wss/kitchen/order
 // TODO: 기타 하위 경로별 용도 정의
 // Ex. Notification, http://IP:PORT/wss/kitchen/noti/{user_id}/{order_id} ?
 ```
@@ -277,13 +277,13 @@ sequenceDiagram
   * 없음(SQS monitoring or management 기능 필요시 추후 고려).
 
 ~* 기타~
-~  * [완료 주문 목록 /orders/completed]()~
+~  * [완료 주문 목록 /order/completed]()~
 
 ***
-### 주문 대기 목록(Server->Display)
+### 주문 대기 목록(Server->Client)
 구독(WSS-STOMP) 중인 Kitchen Display로 대기 주문 전달.
 ```http
-/orders/pending
+/order/pending
 ```
 
 #### Response Parameter
@@ -358,12 +358,12 @@ sequenceDiagram
 ```
 
 ***
-### 전체 대기 주문 전달 요청(Display->Server)
+### 전체 대기 주문 전달 요청(Client->Server)
 대기 주문 구독을 통해 전체 대기 주문을 다시 보내도록 트리거링 한다.<br>
 비동기로 reload 작업을 호출하며 호출 성공 시 아래와 같이 응답.<br>
 완료 결과는 "주문 대기 목록"을 통해 응답 됨.
 ```http
-/orders/reload
+/order/pending/reload
 ```
 
 #### Response Example
@@ -374,10 +374,10 @@ sequenceDiagram
 ```
 
 ***
-### 주문 준비 완료(Display->Server)
+### 주문 준비 완료(Client->Server)
 **최종 구매 상태**(주문 처리 완료 상태)로 만들기 위해 사용. 즉, 주문한 음료나 음식이 처리되었음. 이후 고객에게 전달 필요.
 ```http
-/orders/ready/{receipt_id}
+/order/ready/{receipt_id}
 ```
 
 #### Request Parameter
