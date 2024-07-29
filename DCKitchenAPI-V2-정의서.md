@@ -5,6 +5,7 @@
 |2024-07-24|- API 설계 및 작성<br>- 웹소켓 기술 정보 작성|권남훈|
 |2024-07-25|- API 설계 수정 및 보완<br>- AWS SQS 기술 정보 작성<br>- 주문 상태 관리 값 설계|권남훈|
 |2024-07-26|- 시나리오와 API 설계 수정 및 보완<br>- 주문 상태 관리 미사용|권남훈|
+|2024-07-29|- 시퀀스 다이어그램 축약<br>- 개발 시작을 위한 API 검수, 보완, 확정|권남훈|
 
 
 ## API Version 
@@ -153,6 +154,8 @@ Value  |Type  |Description
 ## Sequence Diagram
 ```mermaid
 sequenceDiagram
+    %% autonumber
+
     actor Emploee as 직원
     participant Kiosk as 키오스크
     participant DCCaffeAPI as 카페API
@@ -163,6 +166,11 @@ sequenceDiagram
         participant KitchenDisplay as 주방<br/>디스플레이
     end
     actor Barista as 바리스타
+
+    link DCCaffeAPI: Doc-Wiki @ https://github.com/DCBlockV2/Documentation/wiki/DCCaffeAPI-V2-%EC%A0%95%EC%9D%98%EC%84%9C
+    link DCKitchenAPI: Doc-Wiki @ https://github.com/DCBlockV2/Documentation/wiki/DCKitchenAPI-V2-%EC%A0%95%EC%9D%98%EC%84%9C
+    link Database: Doc-Wiki @ https://github.com/DCBlockV2/Documentation/wiki/DCCaffeAPI-V2-%EC%A0%95%EC%9D%98%EC%84%9C
+    link Database: DCDatabase @ https://github.com/DCBlockV2/DCDatabase
     
     Note over Emploee: TO-BE 주문 시나리오
     activate AWSSQS
@@ -192,23 +200,27 @@ sequenceDiagram
     Kiosk->>Emploee: 주문 완료
     deactivate Kiosk
 
-    critical 전체 주문 리로드
+    rect white
+        KitchenDisplay-->DCKitchenAPI: 통신간 웹소켓 기반
+    end
+
+    rect rgb(240, 255, 240)
+        critical 
         activate DCKitchenAPI
-        KitchenDisplay->>DCKitchenAPI: 전체 리로드 트리거 요청<br>- 수동 요청<br>- WebSocket Initialize
-        DCKitchenAPI->>KitchenDisplay: 성공
-        DCKitchenAPI->>+AWSSQS: 전체 대기 주문 조회
-        AWSSQS->>-DCKitchenAPI: 전체 대기 주문 응답(type:all)
-        DCKitchenAPI->>+KitchenDisplay: 주문 전달<br>(WSS://)
-        KitchenDisplay->>-KitchenDisplay: 주문 표시
+        KitchenDisplay->>DCKitchenAPI: 대기 주문 구독<br>(WSS://)
+        DCKitchenAPI->>KitchenDisplay: 구독 성공
+        alt Trigger
+            KitchenDisplay-)+DCKitchenAPI: 전체 대기 주문 전달 요청<br>(WSS://)<br>- 수동 요청<br>- WebSocket Initialize
+            DCKitchenAPI-)-KitchenDisplay: 성공
+        end
+            loop 주문 목록 전달
+                DCKitchenAPI->>+AWSSQS: 주문 대기 목록 조회
+                AWSSQS->>-DCKitchenAPI: 주문 대기 목록 응답(type:append)
+                DCKitchenAPI->>+KitchenDisplay: 주문 목록 전달<br>(WSS://)
+                KitchenDisplay->>-KitchenDisplay: 주문 표시
+                
+            end
         deactivate DCKitchenAPI
-    option 운영중
-        loop 신규 주문 전달
-            activate DCKitchenAPI
-            DCKitchenAPI->>+AWSSQS: 대기 주문 조회
-            AWSSQS->>-DCKitchenAPI: 대기 주문 응답(type:append)
-            DCKitchenAPI->>+KitchenDisplay: 주문 전달<br>(WSS://)
-            KitchenDisplay->>-KitchenDisplay: 주문 표시
-            deactivate DCKitchenAPI
         end
     end
 
@@ -222,7 +234,7 @@ sequenceDiagram
         Barista->>+KitchenDisplay: 완료 선택
         deactivate Barista
 
-        KitchenDisplay->>+DCKitchenAPI: 주문 완료 요청
+        KitchenDisplay->>+DCKitchenAPI: 주문 완료 요청<br>(WSS://)
         %% alt 직접 상태 변경
         %%     DCKitchenAPI->>+Database: 상태 업데이트
         %%     Database->>-DCKitchenAPI: 업데이트 성공
@@ -230,16 +242,18 @@ sequenceDiagram
         %%     DCKitchenAPI->>+DCCaffeAPI: 구매 완료 요청
         %%     DCCaffeAPI->>-DCKitchenAPI: 구매 완료 응답
         %% end
-        DCKitchenAPI->>+DCCaffeAPI: 구매 완료 요청
-        note over DCCaffeAPI: V1 API - 구매요청
-        DCCaffeAPI->>+Database: 구매 내역 저장
-        Database->>-DCCaffeAPI: 저장 성공
-        DCCaffeAPI->>-DCKitchenAPI: 구매 완료 응답
+        rect rgb(244, 244, 244)
+            DCKitchenAPI->>+DCCaffeAPI: 구매 완료 요청
+            note over DCCaffeAPI: V1 API - 구매요청
+            DCCaffeAPI->>+Database: 구매 내역 저장
+            Database->>-DCCaffeAPI: 저장 성공
+            DCCaffeAPI->>-DCKitchenAPI: 구매 완료 응답
+        end
         DCKitchenAPI->>+AWSSQS: 대기 주문 삭제
         AWSSQS->>-DCKitchenAPI: 삭제 성공
-        alt: 옵션, 별도의 완료 대기열
+        alt (옵션)<br>별도의 완료 대기열 관리
             DCKitchenAPI->>+AWSSQS: 완료 대기열에 저장
-            note left of AWSSQS: 일정 시간 저장, 취소나 모니터링 용도
+            note left of AWSSQS: 일정 시간 저장,<br>취소or완료 모니터링
             AWSSQS->>-DCKitchenAPI: 완료 대기열에 저장
         end
         DCKitchenAPI->>-KitchenDisplay: 주문 완료 응답
@@ -255,19 +269,19 @@ sequenceDiagram
 ## API 목록
 * Kitchen Display(주방)에서 필요한 API
 주방 디스플레이에서 사용되는 API는 WSS STOMP를 기반으로 합니다.
-  * [대기 주문 구독](https://github.com/DCBlockV2/Documentation/wiki/DCKitchenAPI-V2-%EC%A0%95%EC%9D%98%EC%84%9C#%EB%8C%80%EA%B8%B0-%EC%A3%BC%EB%AC%B8-%EA%B5%AC%EB%8F%85)
-  * [전체 대기 주문 요청](https://github.com/DCBlockV2/Documentation/wiki/DCKitchenAPI-V2-%EC%A0%95%EC%9D%98%EC%84%9C#%EC%A0%84%EC%B2%B4-%EB%8C%80%EA%B8%B0-%EC%A3%BC%EB%AC%B8-%EC%9A%94%EC%B2%AD)
-  * [주문 처리 완료](https://github.com/DCBlockV2/Documentation/wiki/DCKitchenAPI-V2-%EC%A0%95%EC%9D%98%EC%84%9C#%EC%A3%BC%EB%AC%B8-%EC%B2%98%EB%A6%AC-%EC%99%84%EB%A3%8C)
-
-* DCCaffeAPI Server에서 필요한 기능(내용 이관 예정)
-  * [구매요청 내부 로직 변경(영수증 프린트&제출(교환) -> 전자 주문)](https://github.com/DCBlockV2/Documentation/wiki/DCCaffeAPI-V2-%EC%A0%95%EC%9D%98%EC%84%9C#%EA%B5%AC%EB%A7%A4-%EC%9A%94%EC%B2%AD)
+  * [주문 대기 목록](https://github.com/DCBlockV2/Documentation/wiki/DCKitchenAPI-V2-%EC%A0%95%EC%9D%98%EC%84%9C#%EB%8C%80%EA%B8%B0-%EC%A3%BC%EB%AC%B8-%EA%B5%AC%EB%8F%85)
+  * [전체 대기 주문 전달 요청](https://github.com/DCBlockV2/Documentation/wiki/DCKitchenAPI-V2-%EC%A0%95%EC%9D%98%EC%84%9C#%EC%A0%84%EC%B2%B4-%EB%8C%80%EA%B8%B0-%EC%A3%BC%EB%AC%B8-%EC%9A%94%EC%B2%AD)
+  * [주문 준비 완료](https://github.com/DCBlockV2/Documentation/wiki/DCKitchenAPI-V2-%EC%A0%95%EC%9D%98%EC%84%9C#%EC%A3%BC%EB%AC%B8-%EC%B2%98%EB%A6%AC-%EC%99%84%EB%A3%8C)
 
 * 백오피스에서 필요한 Ktichen API
   * 없음(SQS monitoring or management 기능 필요시 추후 고려).
 
+~* 기타~
+~  * [완료 주문 목록 /orders/completed]()~
+
 ***
-### 대기 주문 구독
-Kitchen Display로 대기 주문을 전달 받기 위한 구독.
+### 주문 대기 목록
+구독(WSS-STOMP) 중인 Kitchen Display로 대기 주문 전달.
 ```http
 /orders/pending
 ```
@@ -277,105 +291,78 @@ Kitchen Display로 대기 주문을 전달 받기 위한 구독.
 
 **Name**  |**Type** |**Description**
 ----------|---------|---------------
-`type`    |string   |**필수**. append:추가된 주문 정보(기본값), all:전체 주문 정보
-`receipts`|list     |**필수**. 구매 내역이 포함된 영수증 목록
+`type`    |string   |**필수**. append:추가된 신규 주문 목록(기본값), reload:전체 주문 목록
+`pending_orders`|list     |**필수**. 대기 주문 목록
 
 #### Response Example
 ```json
 {
-  "type": "append",
-  "orders": [
-    {
-      "receipt_id": 7,
-      "name": "바이든",
-      "total": 6000,
-      "dc_total": 0,
-      "purchased_date": "2018-11-12T13:12:12+0900",
-      "purchases": [
-            {
-              "code": 1,
-              "price": 3300,
-              "dc_price": 0,
-              "type": "HOT",
-              "size": "REGULAR",
-              "count": 5,
-              "menu_name_kr": "카라멜 마끼아또",
-              "purchase_type": 0,
-              "purchase_date": 1546245139,
-              "cancel_date": 0,
-              "canceled_date": 0,
-              "receipt_status": 0
-            },
-            {
-              "code": 8,
-              "price": 3000,
-              "dc_price": 0,
-              "type": "HOT",
-              "size": "REGULAR",
-              "count": 1,
-              "menu_name_kr": "인디안 차이라떼",
-              "purchase_type": 1,
-              "purchase_date": 1546245139,
-              "cancel_date": 0,
-              "canceled_date": 0,
-              "receipt_status": 0
-            }
-      ]
-    },
-    {
-      "receipt_id": 8,
-      "name": "트럼프",
-      "total": 6000,
-      "dc_total": 0,
-      "purchased_date": "2018-11-12T13:12:12+0900",
-      "purchases": [
-            {
-              "code": 1,
-              "price": 3300,
-              "dc_price": 0,
-              "type": "HOT",
-              "size": "REGULAR",
-              "count": 5,
-              "menu_name_kr": "카라멜 마끼아또",
-              "purchase_type": 0,
-              "purchase_date": 1546245139,
-              "cancel_date": 0,
-              "canceled_date": 0,
-              "receipt_status": 0
-            },
-            {
-              "code": 8,
-              "price": 3000,
-              "dc_price": 0,
-              "type": "HOT",
-              "size": "REGULAR",
-              "count": 1,
-              "menu_name_kr": "인디안 차이라떼",
-              "purchase_type": 1,
-              "purchase_date": 1546245139,
-              "cancel_date": 0,
-              "canceled_date": 0,
-              "receipt_status": 0
-            }
-      ]
-    }
-  ]
+    "type": "append",
+    "pending_orders": [
+        {
+            //---v1 영수증 번호 요청 응답 정보와 동일--------
+            "receipt_id": 7,
+            "name": "홍길동",
+            "company": "digicap",
+            "date": "2024-07-29T14:30:20+0900",
+            //---v1 구매 요청 응답 정보와 동일 --------------
+            "purchases_type": 0,
+            "purchases": [
+                {
+                    "category": 100,
+                    "code": 1,
+                    "price": 1000,
+                    "type": "HOT",
+                    "size": "REGULAR",
+                    "count": 5
+                },
+                {
+                    "category": 200,
+                    "code": 8,
+                    "price": 1500,
+                    "type": "HOT",
+                    "size": "REGULAR",
+                    "count": 1
+                }
+            ]
+        },
+        {
+            //---v1 영수증 번호 요청 응답 정보와 동일--------
+            "receipt_id": 8,
+            "name": "임꺽정",
+            "company": "digicap",
+            "date": "2024-07-29T15:30:20+0900",
+            //---v1 구매 요청 응답 정보와 동일 --------------
+            "purchases_type": 0,
+            "purchases": [
+                {
+                    "category": 100,
+                    "code": 1,
+                    "price": 1000,
+                    "type": "HOT",
+                    "size": "REGULAR",
+                    "count": 1
+                },
+                {
+                    "category": 200,
+                    "code": 8,
+                    "price": 1500,
+                    "type": "HOT",
+                    "size": "REGULAR",
+                    "count": 1
+                }
+            ]
+        },
+    ]
 }
 ```
 
 ***
-### 전체 대기 주문 요청
+### 전체 대기 주문 전달 요청
 대기 주문 구독을 통해 전체 대기 주문을 다시 보내도록 트리거링 한다.
 ```http
-/orders/reload/{type}
+/orders/reload
 ```
-
-#### Parameter
-> reload 방식 설정
-
-**Name**  |**Type** |**Description**
-----------|---------|---------------
-`type`    |string   |**옵션**. 없음(기본값): 대기열에서 전체 주문 내역만 다시 읽음, force: DB와 매칭 후 정합 된 주문 내역을 로드하고 전달
 
 #### Response Example
 비동기로 reload 작업을 호출하며 호출 성공 시 아래와 같이 응답.
@@ -386,10 +373,10 @@ Kitchen Display로 대기 주문을 전달 받기 위한 구독.
 ```
 
 ***
-### 주문 처리 완료
-전달 받은 주문 처리 완료 처리를 한다.
+### 주문 준비 완료
+**최종 구매 상태**(주문 처리 완료 상태)로 만들기 위해 사용. 즉, 주문한 음료나 음식이 처리되었음. 이후 고객에게 전달 필요.
 ```http
-/orders/complete/{receipt_id}
+/orders/ready/{receipt_id}
 ```
 
 #### Request Parameter
@@ -397,14 +384,14 @@ Kitchen Display로 대기 주문을 전달 받기 위한 구독.
 
 **Name**  |**Type** |**Description**
 ----------|---------|---------------
-`receipt_id`|integer|**옵션**. append, all
+`receipt_id`|integer|**필수**.
 
 #### Response Example
-> purchase_complete
+> 완료 결과 전달, 기존 구매 요청 API(V1) 응답을 그대로 전달
 ```json
 {
-  "receipt_id": 
-  "completed_date": "2024-07-24T13:13:13+0900",
+  "receipt_id": 7
+  "completion_date": "2024-07-24T13:13:13+0900",
   "completed_purchase": [
     {
       "category": 100,
