@@ -21,7 +21,7 @@ Content-Type: application/json; charset=utf-8
 ```
 
 ## API URL 구조
-* Caffe Server API URL 구조는 IP:PORT/api/{상세URL} 이다.
+* Admin API URL 구조는 IP:PORT/api/{상세URL} 이다.
 ```
 http://IP:PORT/api/admin
 http://IP:PORT/api/login
