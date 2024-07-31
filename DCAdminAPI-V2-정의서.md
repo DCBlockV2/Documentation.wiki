@@ -3,6 +3,7 @@
 ## Revision
 |날자|내용|작성자|
 |-|-|-
+|2024-07-31| |명성|
 |2024-07-30| Admin API v2 init|명성|
 
 ## API Version 
