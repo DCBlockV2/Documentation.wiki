@@ -19,7 +19,8 @@
 
 > 변경1. 기존 email + rfid 복합키로 사용하던 PK 를 Autoincrement 를 이용한 index 를 사용하도록 변경  
 > 변경2. 사번 필드 (employeeid) 추가  
-> 변경2. Nullable 한 필드 변경 (employeeid, rfid) => 디지캡도 추후 secuface 도입예정. 전사인원 전부 도입하기 전 RFID + 사번 둘 다 사용 가능하도록 없는부분 추가  
+> 변경3. Nullable 한 필드 변경 (employeeid, rfid) => 디지캡도 추후 secuface 도입예정. 전사인원 전부 도입하기 전 RFID + 사번 둘 다 사용 가능하도록 없는부분 추가  
+> 변경4. employeeid 필드의 uniq 제거 => RFID Card 분실 시 동일한 사번을 가진 사용자 중복 등록 필요(정산) 이후 제거하기 때문에 UNIQ 에 대한 이슈 있을 수 있음 (2024.07.31)
 ---
 
 ### Cafe
