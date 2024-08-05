@@ -1,8 +1,7 @@
-## 수정중
-
 ## Revision
 |날자|내용|작성자|
 |-|-|-
+|2024-08-05| Admin API 정리|명성|
 |2024-08-01| Admin API 정리 및 수정범위 작성|명성|
 |2024-07-30| Admin API v2 init|명성|
 
@@ -150,7 +149,6 @@ DELETE /api/users/{index}
 |-|-|-
 index|사용자의 PK인 index 값|string
 
-```
 
 ***
 ###  사용자의 상세 정산 조회
