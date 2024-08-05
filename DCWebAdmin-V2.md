@@ -43,3 +43,15 @@ reason|string|에러 이유
 
 
 ![image](https://github.com/user-attachments/assets/68bdfb21-5c50-4268-9c0a-5043936c2222)
+
+## 시나리오2. 카테고리/메뉴 조회/등록/수정/삭제
+
+<img width="514" alt="image" src="https://github.com/user-attachments/assets/61fbde77-55dc-42fc-836a-52f5682dc392">
+
+<img width="672" alt="image" src="https://github.com/user-attachments/assets/f6f43884-70fd-49cd-b57d-85fe0ba123d5">
+
+## 시나리오3. 정산목록 조회 / 사용자 개별 정산 조회
+
+<img width="517" alt="image" src="https://github.com/user-attachments/assets/d6fa3bac-65aa-4f0f-8e46-8191d8bc0d75">
+
+<img width="521" alt="image" src="https://github.com/user-attachments/assets/8369ee71-57c9-420d-b7ce-ed2b1fdce5bc">
