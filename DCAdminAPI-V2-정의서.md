@@ -74,8 +74,10 @@ reason|string|에러 이유
   * [사용자 등록](https://github.com/DCBlockV2/Documentation/wiki/DCAdminAPI-V2-%EC%A0%95%EC%9D%98%EC%84%9C/_edit#%EC%82%AC%EC%9A%A9%EC%9E%90-%EB%93%B1%EB%A1%9D)
   * [사용자 수정](https://github.com/DCBlockV2/Documentation/wiki/DCAdminAPI-V2-%EC%A0%95%EC%9D%98%EC%84%9C/_edit#%EC%82%AC%EC%9A%A9%EC%9E%90-%EC%88%98%EC%A0%95)
   * [사용자 삭제](https://github.com/DCBlockV2/Documentation/wiki/DCCaffeAPI-V2-%EC%A0%95%EC%9D%98%EC%84%9C#%EA%B5%AC%EB%A7%A4-%EC%9A%94%EC%B2%AD)
-  * [월말공제정산 조회](https://github.com/DCBlockV2/Documentation/wiki/DCCaffeAPI-V2-%EC%A0%95%EC%9D%98%EC%84%9C#%EA%B5%AC%EB%A7%A4-%EB%93%B1%EB%A1%9D-v2)
-  * [손님결제정산 조회](https://github.com/DCBlockV2/Documentation/wiki/DCCaffeAPI-V2-%EC%A0%95%EC%9D%98%EC%84%9C#%EC%9D%BC%ED%9A%8C%EC%9A%A9-%EA%B5%AC%EB%A7%A4%EB%AA%A9%EB%A1%9D-uri%EB%A5%BC-%EC%9D%B4%EC%9A%A9%ED%95%9C-%EB%82%B4%EC%97%AD-%EC%A1%B0%ED%9A%8C)
+  * [사용자의 상세 정산 조회](https://github.com/DCBlockV2/Documentation/wiki/DCCaffeAPI-V2-%EC%A0%95%EC%9D%98%EC%84%9C#%EA%B5%AC%EB%A7%A4-%EB%93%B1%EB%A1%9D-v2)
+  * [월말 정산 목록 조회](https://github.com/DCBlockV2/Documentation/wiki/DCCaffeAPI-V2-%EC%A0%95%EC%9D%98%EC%84%9C#%EA%B5%AC%EB%A7%A4-%EB%93%B1%EB%A1%9D-v2)
+  * [손님결제 정산 금액 조회](https://github.com/DCBlockV2/Documentation/wiki/DCCaffeAPI-V2-%EC%A0%95%EC%9D%98%EC%84%9C#%EA%B5%AC%EB%A7%A4-%EB%93%B1%EB%A1%9D-v2)
+  * [손님결제 정산 목록 조회](https://github.com/DCBlockV2/Documentation/wiki/DCCaffeAPI-V2-%EC%A0%95%EC%9D%98%EC%84%9C#%EC%9D%BC%ED%9A%8C%EC%9A%A9-%EA%B5%AC%EB%A7%A4%EB%AA%A9%EB%A1%9D-uri%EB%A5%BC-%EC%9D%B4%EC%9A%A9%ED%95%9C-%EB%82%B4%EC%97%AD-%EC%A1%B0%ED%9A%8C)
 
 
 ***
@@ -135,8 +137,20 @@ index|사용자의 PK인 index 값|string
 }
 ```
 
-수정중
---- 
+***
+### 사용자 삭제
+특정 사용자를 삭제한다
+
+```http
+DELETE /api/users/{index}
+```
+
+#### Request Parameter
+키|설명|타입
+|-|-|-
+index|사용자의 PK인 index 값|string
+
+```
 
 ***
 ###  사용자의 상세 정산 조회
