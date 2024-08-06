@@ -221,7 +221,7 @@ sequenceDiagram
 
 
 * 주방 디스플레이에서 필요한 Caffe API
-  * [제조 대기 중 취소 API(신규)](https://github.com/DCBlockV2/Documentation/wiki/DCCaffeAPI-V2-%EC%A0%95%EC%9D%98%EC%84%9C#%EC%B9%B4%ED%85%8C%EA%B3%A0%EB%A6%AC-%EB%AA%A9%EB%A1%9D-%EC%A1%B0%ED%9A%8C)
+  * [제조 대기 중 취소 API(신규)](https://github.com/DCBlockV2/Documentation/wiki/DCCaffeAPI-V2-%EC%A0%95%EC%9D%98%EC%84%9C#%EC%A0%9C%EC%A1%B0-%EB%8C%80%EA%B8%B0-%EC%A4%91-%EC%B7%A8%EC%86%8C)
 
 
 
@@ -1245,7 +1245,7 @@ Content-Type: application/json;charset=UTF-8
 
 ***
 ### 제조 대기 중 취소
-> 메뉴에 대한 제조 대기 중 취소를 요청한다
+> 메뉴에 대한 제조 대기 중 취소를 요청한다   
 > 구매 취소와 Request Body 및 Response 는 동일하다.
 ```http
 PATCH /purchases/purchase/make_request/{receipt_id}/cancel
