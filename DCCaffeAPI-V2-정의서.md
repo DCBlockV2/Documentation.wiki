@@ -8,6 +8,7 @@
 |2024-07-26|- 구매 취소 요청 API 업데이트 (employeeid 추가) | 정병옥 |
 |2024-07-26|- 누적 총액 요청 API 업데이트 (employeeid 추가) | 정병옥 |
 |2024-07-26|- 일회용 구매목록 URI 생성 요청 API 업데이트 (employeeid 추가) | 정병옥 |
+|2024-08-06|- 신규 API 추가 <br>- 제조 대기 중 취소<br>- 제조 접수 시 Queue 적재 | 명성 |
 
 
 ## API Version 
@@ -195,7 +196,7 @@ sequenceDiagram
   * [누적 총액 요청 (업데이트)](https://github.com/DCBlockV2/Documentation/wiki/DCCaffeAPI-V2-%EC%A0%95%EC%9D%98%EC%84%9C#%EB%88%84%EC%A0%81-%EC%B4%9D%EC%95%A1-%EC%9A%94%EC%B2%AD-%EC%97%85%EB%8D%B0%EC%9D%B4%ED%8A%B8) ![](https://img.shields.io/badge/status-up-brightgreen.svg)
   * [일회용 구매목록 URI 생성 요청 (업데이트)](https://github.com/DCBlockV2/Documentation/wiki/DCCaffeAPI-V2-%EC%A0%95%EC%9D%98%EC%84%9C#%EC%9D%BC%ED%9A%8C%EC%9A%A9-%EA%B5%AC%EB%A7%A4%EB%AA%A9%EB%A1%9D-uri-%EC%83%9D%EC%84%B1-%EC%9A%94%EC%B2%AD-%EC%97%85%EB%8D%B0%EC%9D%B4%ED%8A%B8) ![](https://img.shields.io/badge/status-up-brightgreen.svg)
   * [일회용 구매목록 URI를 이용한 내역 조회](https://github.com/DCBlockV2/Documentation/wiki/DCCaffeAPI-V2-%EC%A0%95%EC%9D%98%EC%84%9C#%EC%9D%BC%ED%9A%8C%EC%9A%A9-%EA%B5%AC%EB%A7%A4%EB%AA%A9%EB%A1%9D-uri%EB%A5%BC-%EC%9D%B4%EC%9A%A9%ED%95%9C-%EB%82%B4%EC%97%AD-%EC%A1%B0%ED%9A%8C) ![](https://img.shields.io/badge/status-up-brightgreen.svg)
-
+  * [제조 접수 시 Queue 에 적재(신규)](https://github.com/DCBlockV2/Documentation/wiki/DCCaffeAPI-V2-%EC%A0%95%EC%9D%98%EC%84%9C#%EC%9D%BC%ED%9A%8C%EC%9A%A9-%EA%B5%AC%EB%A7%A4%EB%AA%A9%EB%A1%9D-uri%EB%A5%BC-%EC%9D%B4%EC%9A%A9%ED%95%9C-%EB%82%B4%EC%97%AD-%EC%A1%B0%ED%9A%8C)
 
 
 
@@ -218,6 +219,10 @@ sequenceDiagram
   * ~[사용자 정보 조회](https://github.com/DCBlockV2/Documentation/wiki/DCCaffeAPI-V2-%EC%A0%95%EC%9D%98%EC%84%9C#%EC%82%AC%EC%9A%A9%EC%9E%90-%EC%A0%95%EB%B3%B4-%EC%A1%B0%ED%9A%8C-deprecated)~
 
 
+
+
+* 주방 디스플레이에서 필요한 Caffe API
+  * [제조 대기 중 취소 API(신규)](https://github.com/DCBlockV2/Documentation/wiki/DCCaffeAPI-V2-%EC%A0%95%EC%9D%98%EC%84%9C#%EC%B9%B4%ED%85%8C%EA%B3%A0%EB%A6%AC-%EB%AA%A9%EB%A1%9D-%EC%A1%B0%ED%9A%8C)
 
 
 
