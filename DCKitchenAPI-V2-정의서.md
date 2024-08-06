@@ -60,10 +60,12 @@ reason|string|에러 이유
 ### URL 구조
 * WSS URL 구조는 http://IP:PORT/wss/{system} 이다.
 ```
-1. 주방
-http://IP:PORT/wss/kitchen/{Publish/Subscribe URL}
-  1.1. 주문
-  http://IP:PORT/wss/kitchen/order
+1. Kitchen API Server WebSocket end-point
+http://IP:PORT/wss/kitchen/{Pub/Sub_URL}
+  1.1. 주문 확인(Subscribe)
+  http://IP:PORT/wss/kitchen/order/{channel}
+  1.2. 주문 요청(Publish)
+  http://IP:PORT/wss/kitchen/api/{request}/**
 // TODO: 기타 하위 경로별 용도 정의
 // Ex. Notification, http://IP:PORT/wss/kitchen/noti/{user_id}/{order_id} ?
 ```
@@ -72,14 +74,13 @@ http://IP:PORT/wss/kitchen/{Publish/Subscribe URL}
 ```
 'Content-Type': 'text/plain'
 'Content-Type': 'application/json'
-'Content-Type': 'application/json; charset=utf-8'
 'Content-Type': 'application/octet-stream'
 etc...
 ```
 ### Body
 ```json
 {
-  // 각 IF의 DTO 정의
+  // 각 IF에 요청, 응답 정의
 }
 ```
 ### Error
@@ -274,22 +275,20 @@ sequenceDiagram
 
 ## STOMP API 목록
 * Kitchen Display(주방)에서 필요한 API
-주방 디스플레이에서 사용되는 API는 WSS STOMP를 기반으로 합니다.
+주방 디스플레이에서 사용되는 API는 WebSocket STOMP를 기반으로 합니다.
   * [주문 대기 목록(Server->Display)](https://github.com/DCBlockV2/Documentation/wiki/DCKitchenAPI-V2-%EC%A0%95%EC%9D%98%EC%84%9C#%EB%8C%80%EA%B8%B0-%EC%A3%BC%EB%AC%B8-%EA%B5%AC%EB%8F%85)
   * [전체 대기 주문 전달 요청(Display->Server)](https://github.com/DCBlockV2/Documentation/wiki/DCKitchenAPI-V2-%EC%A0%95%EC%9D%98%EC%84%9C#%EC%A0%84%EC%B2%B4-%EB%8C%80%EA%B8%B0-%EC%A3%BC%EB%AC%B8-%EC%9A%94%EC%B2%AD)
   * [주문 준비 완료(Display->Server)](https://github.com/DCBlockV2/Documentation/wiki/DCKitchenAPI-V2-%EC%A0%95%EC%9D%98%EC%84%9C#%EC%A3%BC%EB%AC%B8-%EC%B2%98%EB%A6%AC-%EC%99%84%EB%A3%8C)
+  * [주문 완료 목록(Server->Display)](https://github.com/DCBlockV2/Documentation/wiki/DCKitchenAPI-V2-%EC%A0%95%EC%9D%98%EC%84%9C-%EB%AA%A9%EB%A1%9Dserver-client)
 
 * 백오피스에서 필요한 Ktichen API
   * 없음(SQS monitoring or management 기능 필요시 추후 고려).
 
-~* 기타~
-~  * [완료 주문 목록 /order/completed]()~
-
 ***
 ### 주문 대기 목록(Server->Client)
-구독(WSS-STOMP) 중인 Kitchen Display로 대기 주문 전달.
+구독 중인 채널로 대기 주문 전달.
 ```http
-/order/pending
+ws /order/pending
 ```
 
 #### Response Parameter
@@ -369,7 +368,7 @@ sequenceDiagram
 비동기로 reload 작업을 호출하며 호출 성공 시 아래와 같이 응답.<br>
 완료 결과는 "주문 대기 목록"을 통해 응답 됨.
 ```http
-/order/pending/reload
+ws /api/reload/orders
 ```
 
 #### Response Example
@@ -383,7 +382,7 @@ sequenceDiagram
 ### 주문 준비 완료(Client->Server)
 **최종 구매 상태**(주문 처리 완료 상태)로 만들기 위해 사용. 즉, 주문한 음료나 음식이 처리되었음. 이후 고객에게 전달 필요.
 ```http
-/order/ready/{receipt_id}
+ws /api/complete/order/{receipt_id}
 ```
 
 #### Request Parameter
@@ -391,7 +390,8 @@ sequenceDiagram
 
 **Name**  |**Type** |**Description**
 ----------|---------|---------------
-`receipt_id`|integer|**필수**.
+`receipt_id`|integer|**필수**. url에 설정
+`(Body)`|[pending_order](https://github.com/DCBlockV2/Documentation/wiki/DCKitchenAPI-V2-%EC%A0%95%EC%9D%98%EC%84%9C#response-example)|**필수**. 이전에 전달 받은 완료를 하려는 주문 내용을 그대로 전달
 
 #### Response Example
 > 완료 결과 전달, 기존 구매 요청 API(V1) 응답을 그대로 전달
@@ -421,3 +421,79 @@ sequenceDiagram
 ```
 
 ***
+### 주문 완료 목록(Server->Client)
+구독 중인 채널로 완료 주문 전달.
+```http
+ws /order/complete
+```
+
+#### Response Parameter
+> 처리 방법, 리스트
+
+**Name**  |**Type** |**Description**
+----------|---------|---------------
+`type`    |string   |**필수**. append:추가된 신규 주문 목록(기본값), reload:전체 주문 목록
+`complete_orders`|list     |**필수**. 완료 주문 목록
+
+#### Response Example
+```json
+{
+    "type": "append",
+    "complete_orders": [
+        {
+            //---v1 영수증 번호 요청 응답 정보와 동일--------
+            "receipt_id": 7,
+            "name": "홍길동",
+            "company": "digicap",
+            "date": "2024-07-29T14:30:20+0900",
+            //---v1 구매 요청 응답 정보와 동일 --------------
+            "purchases_type": 0,
+            "purchases": [
+                {
+                    "category": 100,
+                    "code": 1,
+                    "price": 1000,
+                    "type": "HOT",
+                    "size": "REGULAR",
+                    "count": 5
+                },
+                {
+                    "category": 200,
+                    "code": 8,
+                    "price": 1500,
+                    "type": "HOT",
+                    "size": "REGULAR",
+                    "count": 1
+                }
+            ]
+        },
+        {
+            //---v1 영수증 번호 요청 응답 정보와 동일--------
+            "receipt_id": 8,
+            "name": "임꺽정",
+            "company": "digicap",
+            "date": "2024-07-29T15:30:20+0900",
+            //---v1 구매 요청 응답 정보와 동일 --------------
+            "purchases_type": 0,
+            "purchases": [
+                {
+                    "category": 100,
+                    "code": 1,
+                    "price": 1000,
+                    "type": "HOT",
+                    "size": "REGULAR",
+                    "count": 1
+                },
+                {
+                    "category": 200,
+                    "code": 8,
+                    "price": 1500,
+                    "type": "HOT",
+                    "size": "REGULAR",
+                    "count": 1
+                }
+            ]
+        },
+    ]
+}
+```
