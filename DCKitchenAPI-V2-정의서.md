@@ -12,6 +12,7 @@ API v2 = 주방 Display 를 이용해 주문관련 작업을 수행하는 분기
 |2024-07-25|- API 설계 수정 및 보완<br>- AWS SQS 기술 정보 작성<br>- 주문 상태 관리 값 설계|권남훈|
 |2024-07-26|- 시나리오와 API 설계 수정 및 보완<br>- 주문 상태 관리 미사용|권남훈|
 |2024-07-29|- 시퀀스 다이어그램 축약<br>- 개발 시작을 위한 API 검수, 보완, 확정|권남훈|
+|2024-08-06|- API용 WebSocket publish url 수정<br>- 주문 완료 목록 API 추가|권남훈|
 
 
 ## API Version 
@@ -279,7 +280,7 @@ sequenceDiagram
   * [주문 대기 목록(Server->Display)](https://github.com/DCBlockV2/Documentation/wiki/DCKitchenAPI-V2-%EC%A0%95%EC%9D%98%EC%84%9C#%EB%8C%80%EA%B8%B0-%EC%A3%BC%EB%AC%B8-%EA%B5%AC%EB%8F%85)
   * [전체 대기 주문 전달 요청(Display->Server)](https://github.com/DCBlockV2/Documentation/wiki/DCKitchenAPI-V2-%EC%A0%95%EC%9D%98%EC%84%9C#%EC%A0%84%EC%B2%B4-%EB%8C%80%EA%B8%B0-%EC%A3%BC%EB%AC%B8-%EC%9A%94%EC%B2%AD)
   * [주문 준비 완료(Display->Server)](https://github.com/DCBlockV2/Documentation/wiki/DCKitchenAPI-V2-%EC%A0%95%EC%9D%98%EC%84%9C#%EC%A3%BC%EB%AC%B8-%EC%B2%98%EB%A6%AC-%EC%99%84%EB%A3%8C)
-  * [주문 완료 목록(Server->Display)](https://github.com/DCBlockV2/Documentation/wiki/DCKitchenAPI-V2-%EC%A0%95%EC%9D%98%EC%84%9C-%EB%AA%A9%EB%A1%9Dserver-client)
+  * [주문 완료 목록(Server->Display)](https://github.com/DCBlockV2/Documentation/wiki/DCKitchenAPI-V2-%EC%A0%95%EC%9D%98%EC%84%9C#%EC%A3%BC%EB%AC%B8-%EC%99%84%EB%A3%8C-%EB%AA%A9%EB%A1%9Dserver-client)
 
 * 백오피스에서 필요한 Ktichen API
   * 없음(SQS monitoring or management 기능 필요시 추후 고려).
