@@ -277,9 +277,9 @@ sequenceDiagram
 ## STOMP API 목록
 * Kitchen Display(주방)에서 필요한 API
 주방 디스플레이에서 사용되는 API는 WebSocket STOMP를 기반으로 합니다.
-  * [주문 대기 목록(Server->Display)](https://github.com/DCBlockV2/Documentation/wiki/DCKitchenAPI-V2-%EC%A0%95%EC%9D%98%EC%84%9C#%EB%8C%80%EA%B8%B0-%EC%A3%BC%EB%AC%B8-%EA%B5%AC%EB%8F%85)
-  * [대기 주문 리로드 요청(Display->Server)](https://github.com/DCBlockV2/Documentation/wiki/DCKitchenAPI-V2-%EC%A0%95%EC%9D%98%EC%84%9C#%EC%A0%84%EC%B2%B4-%EB%8C%80%EA%B8%B0%20%EC%A3%BC%EB%AC%B8%20%EB%A6%AC%EB%A1%9C%EB%93%9C%20%EC%9A%94%EC%B2%AD)
-  * [주문 준비 완료(Display->Server)](https://github.com/DCBlockV2/Documentation/wiki/DCKitchenAPI-V2-%EC%A0%95%EC%9D%98%EC%84%9C#%EC%A3%BC%EB%AC%B8-%EC%B2%98%EB%A6%AC-%EC%99%84%EB%A3%8C)
+  * [주문 대기 목록(Server->Display)](https://github.com/DCBlockV2/Documentation/wiki/DCKitchenAPI-V2-%EC%A0%95%EC%9D%98%EC%84%9C#%EC%A3%BC%EB%AC%B8-%EB%8C%80%EA%B8%B0-%EB%AA%A9%EB%A1%9Dserver-client)
+  * [대기 주문 리로드 요청(Display->Server)](https://github.com/DCBlockV2/Documentation/wiki/DCKitchenAPI-V2-%EC%A0%95%EC%9D%98%EC%84%9C#%EB%8C%80%EA%B8%B0-%EC%A3%BC%EB%AC%B8-%EB%A6%AC%EB%A1%9C%EB%93%9C-%EC%9A%94%EC%B2%ADclient-server)
+  * [주문 준비 완료(Display->Server)](https://github.com/DCBlockV2/Documentation/wiki/DCKitchenAPI-V2-%EC%A0%95%EC%9D%98%EC%84%9C#%EC%A3%BC%EB%AC%B8-%EC%A4%80%EB%B9%84-%EC%99%84%EB%A3%8Cclient-server)
   * [주문 완료 목록(Server->Display)](https://github.com/DCBlockV2/Documentation/wiki/DCKitchenAPI-V2-%EC%A0%95%EC%9D%98%EC%84%9C#%EC%A3%BC%EB%AC%B8-%EC%99%84%EB%A3%8C-%EB%AA%A9%EB%A1%9Dserver-client)
 
 * 백오피스에서 필요한 Ktichen API
