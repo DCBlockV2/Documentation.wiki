@@ -196,7 +196,6 @@ sequenceDiagram
   * [누적 총액 요청 (업데이트)](https://github.com/DCBlockV2/Documentation/wiki/DCCaffeAPI-V2-%EC%A0%95%EC%9D%98%EC%84%9C#%EB%88%84%EC%A0%81-%EC%B4%9D%EC%95%A1-%EC%9A%94%EC%B2%AD-%EC%97%85%EB%8D%B0%EC%9D%B4%ED%8A%B8) ![](https://img.shields.io/badge/status-up-brightgreen.svg)
   * [일회용 구매목록 URI 생성 요청 (업데이트)](https://github.com/DCBlockV2/Documentation/wiki/DCCaffeAPI-V2-%EC%A0%95%EC%9D%98%EC%84%9C#%EC%9D%BC%ED%9A%8C%EC%9A%A9-%EA%B5%AC%EB%A7%A4%EB%AA%A9%EB%A1%9D-uri-%EC%83%9D%EC%84%B1-%EC%9A%94%EC%B2%AD-%EC%97%85%EB%8D%B0%EC%9D%B4%ED%8A%B8) ![](https://img.shields.io/badge/status-up-brightgreen.svg)
   * [일회용 구매목록 URI를 이용한 내역 조회](https://github.com/DCBlockV2/Documentation/wiki/DCCaffeAPI-V2-%EC%A0%95%EC%9D%98%EC%84%9C#%EC%9D%BC%ED%9A%8C%EC%9A%A9-%EA%B5%AC%EB%A7%A4%EB%AA%A9%EB%A1%9D-uri%EB%A5%BC-%EC%9D%B4%EC%9A%A9%ED%95%9C-%EB%82%B4%EC%97%AD-%EC%A1%B0%ED%9A%8C) ![](https://img.shields.io/badge/status-up-brightgreen.svg)
-  * [제조 접수 시 Queue 에 적재(신규)](https://github.com/DCBlockV2/Documentation/wiki/DCCaffeAPI-V2-%EC%A0%95%EC%9D%98%EC%84%9C#%EC%9D%BC%ED%9A%8C%EC%9A%A9-%EA%B5%AC%EB%A7%A4%EB%AA%A9%EB%A1%9D-uri%EB%A5%BC-%EC%9D%B4%EC%9A%A9%ED%95%9C-%EB%82%B4%EC%97%AD-%EC%A1%B0%ED%9A%8C)
 
 
 
@@ -1239,6 +1238,55 @@ Content-Type: application/json;charset=UTF-8
       "purchase_date": 1544437313,
       "cancel_date": 1544437417,
       "purchase_type": 1
+    }
+  ]
+}
+```
+
+***
+### 제조 대기 중 취소
+> 메뉴에 대한 제조 대기 중 취소를 요청한다
+> 구매 취소와 Request Body 및 Response 는 동일하다.
+```http
+PATCH /purchases/purchase/make_request/{receipt_id}/cancel
+```
+#### Parameter
+Name       |Type   |Description
+-----------|-------|-----------------------------------
+receipt_id |integer| **필수**. 영수증 id
+#### Request Body
+```http
+Content-Type: application/json; charset=utf-8
+
+{
+  "rfid": "e8fcbceae80a396147347c3051a6cce0884e457e90929699d4de5713ff287d24"
+    or
+  "employeeid": "5994471abb01112afcc18159f6cc74b4f511b99806da59b3caf5a9c173cacfc5"
+}
+```
+#### Response Body
+```http
+HTTP/1.1 200 OK
+
+{
+  "receipt_id": 7,
+  "purchased_date": "2018-11-12T13:12:12+0900",
+  "purchase_cancels": [
+    {
+      "category": 100,
+      "code": 1,
+      "price": 1000,
+      "type": "ICED",
+      "size": "SMALL",
+      "count": 5
+    },
+    {
+      "category": 200,
+      "code": 8,
+      "price": 1500,
+      "type": "HOT",
+      "size": "REGULAR",
+      "count": 1
     }
   ]
 }
