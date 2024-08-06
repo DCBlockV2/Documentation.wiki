@@ -278,7 +278,7 @@ sequenceDiagram
 * Kitchen Display(주방)에서 필요한 API
 주방 디스플레이에서 사용되는 API는 WebSocket STOMP를 기반으로 합니다.
   * [주문 대기 목록(Server->Display)](https://github.com/DCBlockV2/Documentation/wiki/DCKitchenAPI-V2-%EC%A0%95%EC%9D%98%EC%84%9C#%EB%8C%80%EA%B8%B0-%EC%A3%BC%EB%AC%B8-%EA%B5%AC%EB%8F%85)
-  * [전체 대기 주문 전달 요청(Display->Server)](https://github.com/DCBlockV2/Documentation/wiki/DCKitchenAPI-V2-%EC%A0%95%EC%9D%98%EC%84%9C#%EC%A0%84%EC%B2%B4-%EB%8C%80%EA%B8%B0-%EC%A3%BC%EB%AC%B8-%EC%9A%94%EC%B2%AD)
+  * [대기 주문 리로드 요청(Display->Server)](https://github.com/DCBlockV2/Documentation/wiki/DCKitchenAPI-V2-%EC%A0%95%EC%9D%98%EC%84%9C#%EC%A0%84%EC%B2%B4-%EB%8C%80%EA%B8%B0%20%EC%A3%BC%EB%AC%B8%20%EB%A6%AC%EB%A1%9C%EB%93%9C%20%EC%9A%94%EC%B2%AD)
   * [주문 준비 완료(Display->Server)](https://github.com/DCBlockV2/Documentation/wiki/DCKitchenAPI-V2-%EC%A0%95%EC%9D%98%EC%84%9C#%EC%A3%BC%EB%AC%B8-%EC%B2%98%EB%A6%AC-%EC%99%84%EB%A3%8C)
   * [주문 완료 목록(Server->Display)](https://github.com/DCBlockV2/Documentation/wiki/DCKitchenAPI-V2-%EC%A0%95%EC%9D%98%EC%84%9C#%EC%A3%BC%EB%AC%B8-%EC%99%84%EB%A3%8C-%EB%AA%A9%EB%A1%9Dserver-client)
 
@@ -298,13 +298,13 @@ ws /order/pending
 **Name**  |**Type** |**Description**
 ----------|---------|---------------
 `type`    |string   |**필수**. append:추가된 신규 주문 목록(기본값), reload:전체 주문 목록
-`pending_orders`|list     |**필수**. 대기 주문 목록
+`orders`|list     |**필수**. 대기 주문 목록
 
 #### Response Example
 ```json
 {
     "type": "append",
-    "pending_orders": [
+    "orders": [
         {
             //---v1 영수증 번호 요청 응답 정보와 동일--------
             "receipt_id": 7,
@@ -364,7 +364,7 @@ ws /order/pending
 ```
 
 ***
-### 전체 대기 주문 전달 요청(Client->Server)
+### 대기 주문 리로드 요청(Client->Server)
 대기 주문 구독을 통해 전체 대기 주문을 다시 보내도록 트리거링 한다.<br>
 비동기로 reload 작업을 호출하며 호출 성공 시 아래와 같이 응답.<br>
 완료 결과는 "주문 대기 목록"을 통해 응답 됨.
@@ -434,13 +434,13 @@ ws /order/complete
 **Name**  |**Type** |**Description**
 ----------|---------|---------------
 `type`    |string   |**필수**. append:추가된 신규 주문 목록(기본값), reload:전체 주문 목록
-`complete_orders`|list     |**필수**. 완료 주문 목록
+`purchases`|list     |**필수**. 완료 주문 목록
 
 #### Response Example
 ```json
 {
     "type": "append",
-    "complete_orders": [
+    "purchases": [
         {
             //---v1 영수증 번호 요청 응답 정보와 동일--------
             "receipt_id": 7,
