@@ -34,3 +34,6 @@
 Admin > Users 테이블
 1. employeeid 컬럼 추가
 2. 기존 rfid + email 로 사용하던 복합키 -> index 사용 PK 로 변경
+
+Admin > Company 테이블
+1. prefix_code 컬럼 추가
