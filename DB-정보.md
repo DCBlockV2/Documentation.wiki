@@ -29,3 +29,8 @@
 
 ![image](https://github.com/user-attachments/assets/0d2b9bf0-d148-4da6-b7d7-14e8bdf4b684)
 ---
+
+### V2 변경점
+Admin > Users 테이블
+1. employeeid 컬럼 추가
+2. 기존 rfid + email 로 사용하던 복합키 -> index 사용 PK 로 변경
