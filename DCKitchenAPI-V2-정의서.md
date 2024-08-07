@@ -397,27 +397,12 @@ ws /api/complete/order/{receipt_id}
 #### Response Example
 > 완료 결과 전달, 기존 구매 요청 API(V1) 응답을 그대로 전달
 ```json
+HTTP/1.1 200 OK
+
 {
-  "receipt_id": 7
-  "completion_date": "2024-07-24T13:13:13+0900",
-  "completed_purchase": [
-    {
-      "category": 100,
-      "code": 1,
-      "price": 1000,
-      "type": "HOT",
-      "size": "REGULAR",
-      "count": 5
-    },
-    {
-      "category": 200,
-      "code": 8,
-      "price": 1500,
-      "type": "HOT",
-      "size": "REGULAR",
-      "count": 1
-    }
-  ]
+  "total_price": 25000,
+  "total_dc_price": 15000,
+  "purchased_date": "2018-11-12T13:12:12+0900"
 }
 ```
 
@@ -425,7 +410,7 @@ ws /api/complete/order/{receipt_id}
 ### 주문 완료 목록(Server->Client)
 구독 중인 채널로 완료 주문 전달.
 ```http
-ws /order/complete
+ws /completed/orders
 ```
 
 #### Response Parameter
@@ -433,15 +418,17 @@ ws /order/complete
 
 **Name**  |**Type** |**Description**
 ----------|---------|---------------
-`type`    |string   |**필수**. append:추가된 신규 주문 목록(기본값), reload:전체 주문 목록
-`purchases`|list     |**필수**. 완료 주문 목록
+`type`    |string   |**필수**. reload:전체 주문 목록(기본값)
+`orders`|list     |**필수**. 완료 주문 목록
 
 #### Response Example
 ```json
 {
-    "type": "append",
-    "purchases": [
+    "type": "reload",
+    "orders": [
         {
+            //---v2 영수증 처리 핸들, 만료 정책 시간 내 유효--------
+            "receipt_handle": "AQEB2TwRWKPgYPK9klDBYSmwXtguPacGOnLRHpDiZCJSuWnXJoCZfBX5LnIca9JlD6MNNp80XAP6T4k5sF+5ldb2NGyeF+ZZoR+PgdG2VchkJHDskDRSPAhU6est3ngCERi96HPbOKGpo4i4elIOR3dUhaUiJf+QlUfKevV2RscldtkTg2qb0pSDCaFxV7lpWGMvv9ooQrYkkWWs7vPFIrzazpOFHKzWWCmunD99KPEKRme+ew2D/ipp9JM703Jy9VbnQ2s8jSICyXIF23fHEJp+Y2K7cSO3AELL4x6519xkgdiySiG0S/0cnuQ0Pjbo7Qb+",
             //---v1 영수증 번호 요청 응답 정보와 동일--------
             "receipt_id": 7,
             "name": "홍길동",
@@ -469,6 +456,8 @@ ws /order/complete
             ]
         },
         {
+            //---v2 영수증 처리 핸들, 만료 정책 시간 내 유효--------
+            "receipt_handle": "AQEBQsmlJzK08yy+0X/Vz/pkqgL2ADq+utRdEym8+GNHA9cQwobx4DZi4PyoT+BdqQARf3ut8DXTS9+zU/rGcGSPwSrsHBdKFn/KjKxYUy+AJ3nO3HlVA+RKYG12AJWIlpIlS8OgPN3DJc2Ra/SRt7VRMPUjmSfgUTLwJmBZ5UBXge8qY60/Dt7rqO86UfSIMfL0tpBH+aGLUea3ZEKcDei+/H3Pl5NpYe0Ysxaq8yyyZm4g5PGt5OLVLwcsY/+XsQJqL/wGAMY8932X/xgQ6xCrHvmXAE19nJKCwEbl8/0jwOM=",
             //---v1 영수증 번호 요청 응답 정보와 동일--------
             "receipt_id": 8,
             "name": "임꺽정",
