@@ -4,7 +4,7 @@
 |2024-08-05| Admin API 정리|명성|
 |2024-08-01| Admin API 정리 및 수정범위 작성|명성|
 |2024-07-30| Admin API v2 init|명성|
-|2024-08-08|- 신규 API 추가 <br>- 사용자 비밀번호 확인| 명성 |
+|2024-08-08| 신규 API 추가 <br>- 사용자 비밀번호 확인| 명성 |
 
 ## API Version 
 * [API Versioning 3가지 방법 - 참고 자료](https://restfulapi.net/versioning/)
