@@ -4,7 +4,7 @@
 |2024-08-05| Admin API 정리|명성|
 |2024-08-01| Admin API 정리 및 수정범위 작성|명성|
 |2024-07-30| Admin API v2 init|명성|
-|2024-08-08| 신규 API 추가 <br>- 사용자 비밀번호 확인| 명성 |
+
 
 ## API Version 
 * [API Versioning 3가지 방법 - 참고 자료](https://restfulapi.net/versioning/)
@@ -150,46 +150,6 @@ DELETE /api/users/{index}
 키|설명|타입
 |-|-|-
 index|사용자의 PK인 index 값|string
-
-***
-### 사용자 비밀번호 확인
-사용자의 비밀번호를 확인한다
-
-```http
-POST /api/users/check_pwd
-```
-
-#### Request Body
-```json
-{
-    "employeeid": "142cdaaa8ab744ede4064b9fb46eed945a3837ac6161f0d7187b78b4cc9cb08b",
-    "password": "0ffe1abd1a08215353c233d6e009613e95eec4253832a761af28ff37ac5a150c"
-}
-```
-
-#### Response Body
-```http
-HTTP/1.1 200 OK
-
-// 사용자 조회 성공 시
-{
-    "code": 200,
-    "reason": "success"
-}
-
-// 사용자 조회 실패 시 (employeeid 조회 실패)
-{
-    "code": 404,
-    "reason": "can't find user"
-}
-
-// 사용자 조회 실패 시 (비밀번호 잘못입력)
-{
-    "code": 401,
-    "reason": "password is wrong"
-}
-
-```
 
 
 ***
