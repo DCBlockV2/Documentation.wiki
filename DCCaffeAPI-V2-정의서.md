@@ -9,7 +9,7 @@
 |2024-07-26|- 누적 총액 요청 API 업데이트 (employeeid 추가) | 정병옥 |
 |2024-07-26|- 일회용 구매목록 URI 생성 요청 API 업데이트 (employeeid 추가) | 정병옥 |
 |2024-08-06|- 신규 API 추가 <br>- 제조 대기 중 취소<br>- ~제조 접수 시 Queue 적재~ (구매등록 V2 에서 호출) | 명성 |
-
+|2024-08-08|- 신규 API 추가 <br>- 사용자 비밀번호 확인| 명성 |
 
 ## API Version 
 * [API Versioning 3가지 방법 - 참고 자료](https://restfulapi.net/versioning/)
@@ -214,6 +214,7 @@ sequenceDiagram
   * [손님결제 정산 금액 조회](https://github.com/DCBlockV2/Documentation/wiki/DCCaffeAPI-V2-%EC%A0%95%EC%9D%98%EC%84%9C#%EC%86%90%EB%8B%98%EA%B2%B0%EC%A0%9C-%EC%A0%95%EC%82%B0-%EA%B8%88%EC%95%A1-%EC%A1%B0%ED%9A%8C)![](https://img.shields.io/badge/status-up-brightgreen.svg)
   * [손님결제 정산 목록 조회](https://github.com/DCBlockV2/Documentation/wiki/DCCaffeAPI-V2-%EC%A0%95%EC%9D%98%EC%84%9C#%EC%86%90%EB%8B%98%EA%B2%B0%EC%A0%9C-%EC%A0%95%EC%82%B0-%EB%AA%A9%EB%A1%9D-%EC%A1%B0%ED%9A%8C)![](https://img.shields.io/badge/status-up-brightgreen.svg)
   * [구매 취소 승인](https://github.com/DCBlockV2/Documentation/wiki/DCCaffeAPI-V2-%EC%A0%95%EC%9D%98%EC%84%9C#%EA%B5%AC%EB%A7%A4-%EC%B7%A8%EC%86%8C-%EC%8A%B9%EC%9D%B8%EB%B0%B1%EC%98%A4%ED%94%BC%EC%8A%A4%EC%97%90%EC%84%9C%EB%A7%8C-%EA%B0%80%EB%8A%A5) ![](https://img.shields.io/badge/status-up-brightgreen.svg)
+  * [사용자 비밀번호 확인]
 * deprecated
   * ~[사용자 정보 조회](https://github.com/DCBlockV2/Documentation/wiki/DCCaffeAPI-V2-%EC%A0%95%EC%9D%98%EC%84%9C#%EC%82%AC%EC%9A%A9%EC%9E%90-%EC%A0%95%EB%B3%B4-%EC%A1%B0%ED%9A%8C-deprecated)~
 
@@ -574,6 +575,47 @@ HTTP/1.1 200 OK
   ]
 }
 ```
+
+***
+### 사용자 비밀번호 확인
+사용자의 비밀번호를 확인한다
+
+```http
+POST /api/users/check_pwd
+```
+
+#### Request Body
+```json
+{
+    "employeeid": "142cdaaa8ab744ede4064b9fb46eed945a3837ac6161f0d7187b78b4cc9cb08b",
+    "password": "0ffe1abd1a08215353c233d6e009613e95eec4253832a761af28ff37ac5a150c"
+}
+```
+
+#### Response Body
+```http
+HTTP/1.1 200 OK
+
+// 사용자 조회 성공 시
+{
+    "code": 200,
+    "reason": "success"
+}
+
+// 사용자 조회 실패 시 (employeeid 조회 실패)
+{
+    "code": 404,
+    "reason": "can't find user"
+}
+
+// 사용자 조회 실패 시 (비밀번호 잘못입력)
+{
+    "code": 401,
+    "reason": "password is wrong"
+}
+
+```
+
 ***
 ### 사용자 정보 조회 (Deprecated)
 사용자의 정보를 조회한다.
