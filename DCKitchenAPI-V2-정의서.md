@@ -13,6 +13,7 @@ API v2 = 주방 Display 를 이용해 주문관련 작업을 수행하는 분기
 |2024-07-26|- 시나리오와 API 설계 수정 및 보완<br>- 주문 상태 관리 미사용|권남훈|
 |2024-07-29|- 시퀀스 다이어그램 축약<br>- 개발 시작을 위한 API 검수, 보완, 확정|권남훈|
 |2024-08-06|- API용 WebSocket publish url 수정<br>- 주문 완료 목록 API 추가|권남훈|
+|2024-08-07|- 주문 취소 요청 API 추가<br>- 구매 취소 시퀀스 다이어그램 작성<br>- 불필요한 내용 삭제|권남훈|
 
 
 ## API Version 
@@ -108,58 +109,9 @@ etc...
 [DCCaffeAPI-V2-정의서#메세지-큐에-저장하는-주문-데이터-포멧](https://github.com/DCBlockV2/Documentation/wiki/DCCaffeAPI-V2-%EC%A0%95%EC%9D%98%EC%84%9C#%EB%A9%94%EC%84%B8%EC%A7%80-%ED%81%90%EC%97%90-%EC%A0%80%EC%9E%A5%ED%95%98%EB%8A%94-%EC%A3%BC%EB%AC%B8-%EB%8D%B0%EC%9D%B4%ED%84%B0-%ED%8F%AC%EB%A9%A7)
 
 ***
-## 주문 상태 정의
-기존 구매 후 영수증 상태(receipt_status)는 구매/취소 승인 대기중/취소 승인 완료 주문 상태이다.
-
-~주문 대기 상태 등록&주문 완료 처리(AWS SQS)와 관리 위해서는 주문 상태 세분화가 필요하다고 판단 된다.~
-
-  * 변경 설계 포인트 : 키오스크 구매 -> (V2 API)주문 대기열에 등록, DB 로직 X -> 주방 전달, 완료 처리 -> 주문 대기열 삭제 -> (V1 API)구매 완료,DB 로직 O
-
-[V1 데이터베이스 정의](https://github.com/DCBlock/Documentation/wiki/%EB%8D%B0%EC%9D%B4%ED%83%80%EB%B2%A0%EC%9D%B4%EC%8A%A4-%EC%A0%95%EC%9D%98#purchases-table)
-
-  * 영수증 상태 (receipt_status)
-    * -1(초깃값) / 0(구매) / 1(구매취소대기) / 2(취소완료)
-  * Code Table
-
-Value  |Type  |Description
-------|------|-----------
--3|integer|Application Default
--2|integer|ALL
--1|integer|READY
-0|integer|DB Default
-1|integer|취소 승인 대기중
-2|integer|취소 승인 완료
-
-  * 구매 타입 (purchase_type)
-    * 0(월말결재) / 1(손님결재) / 2(이월)
-  * Code Table
-
-Value  |Type  |Description
-------|------|-----------
--2|integer|Application, PURCHASE_TYPE_DEFAULT
--1|integer|PURCHASE_TYPE_ALL
-0|integer|급여공제, PURCHASE_TYPE_MONTH
-1|integer|손님구매, PURCHASE_TYPE_GUEST
-2|integer|-
-
-~### Pending (Pending Order or Ordered)~
-~"인증->메뉴 선택->주문 완료" 까지 처리 상태(대기열에 로드 되지 않음)~
-~### Processing (Processing Order)~
-~주문 대기열에 로드된 상태(자동프로세스:대기열->DCKitchenAPI->Kitchen Display에 표시)~
-~### Complete (Complete Order)~
-~주방에서 주문 처리(제조)를 완료를 한 상태(Kitchen Display에서 완료 처리 -> Kitchen Display에서 삭제 -> ...)~
-~### 신규 필드~
-~pending->processing->complete~
-~Value  |Type  |Description~
-~------|------|-----------~
-~0|integer|pending~
-~1|integer|processing~
-~2|integer|complete~
-
-~> 또는 receipt_status 값 확장 : 3, 4, 5~
-
-***
 ## Sequence Diagram
+
+### 주문과 완료
 ```mermaid
 sequenceDiagram
     %% autonumber
@@ -274,6 +226,25 @@ sequenceDiagram
     deactivate Barista
 ```
 
+### 구매 취소
+```mermaid
+sequenceDiagram
+    %% autonumber
+
+    actor Emploee as 직원
+    participant Kiosk as 키오스크
+    participant DCCaffeAPI as 카페API
+    participant Database as 데이터베이스
+    box rgb(255, 255, 234) New System
+        participant AWSSQS as AWS<br/>SQS
+        participant DCKitchenAPI as 주방API
+        participant KitchenDisplay as 주방<br/>디스플레이
+    end
+    actor Barista as 바리스타
+
+```
+
+***
 ## STOMP API 목록
 * Kitchen Display(주방)에서 필요한 API
 주방 디스플레이에서 사용되는 API는 WebSocket STOMP를 기반으로 합니다.
