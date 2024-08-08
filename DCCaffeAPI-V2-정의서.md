@@ -214,7 +214,7 @@ sequenceDiagram
   * [손님결제 정산 금액 조회](https://github.com/DCBlockV2/Documentation/wiki/DCCaffeAPI-V2-%EC%A0%95%EC%9D%98%EC%84%9C#%EC%86%90%EB%8B%98%EA%B2%B0%EC%A0%9C-%EC%A0%95%EC%82%B0-%EA%B8%88%EC%95%A1-%EC%A1%B0%ED%9A%8C)![](https://img.shields.io/badge/status-up-brightgreen.svg)
   * [손님결제 정산 목록 조회](https://github.com/DCBlockV2/Documentation/wiki/DCCaffeAPI-V2-%EC%A0%95%EC%9D%98%EC%84%9C#%EC%86%90%EB%8B%98%EA%B2%B0%EC%A0%9C-%EC%A0%95%EC%82%B0-%EB%AA%A9%EB%A1%9D-%EC%A1%B0%ED%9A%8C)![](https://img.shields.io/badge/status-up-brightgreen.svg)
   * [구매 취소 승인](https://github.com/DCBlockV2/Documentation/wiki/DCCaffeAPI-V2-%EC%A0%95%EC%9D%98%EC%84%9C#%EA%B5%AC%EB%A7%A4-%EC%B7%A8%EC%86%8C-%EC%8A%B9%EC%9D%B8%EB%B0%B1%EC%98%A4%ED%94%BC%EC%8A%A4%EC%97%90%EC%84%9C%EB%A7%8C-%EA%B0%80%EB%8A%A5) ![](https://img.shields.io/badge/status-up-brightgreen.svg)
-  * [사용자 비밀번호 확인]
+  * [사용자 비밀번호 확인](https://github.com/DCBlockV2/Documentation/wiki/DCCaffeAPI-V2-%EC%A0%95%EC%9D%98%EC%84%9C#%EC%82%AC%EC%9A%A9%EC%9E%90-%EB%B9%84%EB%B0%80%EB%B2%88%ED%98%B8-%ED%99%95%EC%9D%B8)
 * deprecated
   * ~[사용자 정보 조회](https://github.com/DCBlockV2/Documentation/wiki/DCCaffeAPI-V2-%EC%A0%95%EC%9D%98%EC%84%9C#%EC%82%AC%EC%9A%A9%EC%9E%90-%EC%A0%95%EB%B3%B4-%EC%A1%B0%ED%9A%8C-deprecated)~
 
