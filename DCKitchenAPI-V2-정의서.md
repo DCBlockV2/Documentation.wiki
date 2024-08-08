@@ -281,6 +281,7 @@ sequenceDiagram
   * [대기 주문 리로드 요청(Display->Server)](https://github.com/DCBlockV2/Documentation/wiki/DCKitchenAPI-V2-%EC%A0%95%EC%9D%98%EC%84%9C#%EB%8C%80%EA%B8%B0-%EC%A3%BC%EB%AC%B8-%EB%A6%AC%EB%A1%9C%EB%93%9C-%EC%9A%94%EC%B2%ADclient-server)
   * [주문 준비 완료(Display->Server)](https://github.com/DCBlockV2/Documentation/wiki/DCKitchenAPI-V2-%EC%A0%95%EC%9D%98%EC%84%9C#%EC%A3%BC%EB%AC%B8-%EC%A4%80%EB%B9%84-%EC%99%84%EB%A3%8Cclient-server)
   * [주문 완료 목록(Server->Display)](https://github.com/DCBlockV2/Documentation/wiki/DCKitchenAPI-V2-%EC%A0%95%EC%9D%98%EC%84%9C#%EC%A3%BC%EB%AC%B8-%EC%99%84%EB%A3%8C-%EB%AA%A9%EB%A1%9Dserver-client)
+  * [주문 취소 요청(Display->Server))](https://github.com/DCBlockV2/Documentation/wiki/DCKitchenAPI-V2-%EC%A0%95%EC%9D%98%EC%84%9C#%EC%A3%BC%EB%AC%B8-%EC%99%84%EB%A3%8C-%EB%AA%A9%EB%A1%9Dserver-client)
 
 * 백오피스에서 필요한 Ktichen API
   * 없음(SQS monitoring or management 기능 필요시 추후 고려).
@@ -485,5 +486,65 @@ ws /completed/orders
             ]
         },
     ]
+}
+```
+
+***
+### 주문 취소 요청(Client->Server)
+주문을 취소한다.
+ * 대기 중인 주문 취소
+ * 완료된 주문 취소(취소 대상을 완료 시킨 케이스
+```http
+ws /api/complete/order/{receipt_id}
+```
+
+#### Request Parameter
+> 
+
+**Name**  |**Type** |**Description**
+----------|---------|---------------
+`receipt_handle`|String|**필수**. 대기열 처리에 사용
+`receipt_id`|integer|**필수**. url와 body에 설정
+`rfid`|String|**필수**.
+`completed`|boolean|**필수**. 대기/완료 중인 주문의 구분
+
+### Request Body
+```
+Content-Type: application/json; charset=utf-8
+
+{
+  "receipt_handle": "AQEBvEzfH4cDIMZYOK+U7GDXiAovIOmyfuw1LQPxc/HpmX1Fq8qgLuiY+fmw+wiY53RyxoCHnBeFovAR/ubTwI0BVs4YLnYbIKV78O12GYIGIHZ6vBs5OcqoEvvzfWLWX65yyfodiBpIYlcqVFohEBMROMHk6bNXk+XSJY170+rydCSqAqsK3+zhVKh8SNaarEJlRLuOFvo2HpP1KaEOi7nWd3R9DwCVzt30jRd3RwryZiVMFyPCUoCLk4eEXcVCZgq4cVw8OdEljGYDkeStcycIt4o4GaqugHC/8tWrA5szxGc=",
+  "receipt_id": "13",
+  "rfid": "e8fcbceae80a396147347c3051a6cce0884e457e90929699d4de5713ff287d24",
+  "completed": false
+}
+```
+
+#### Response Example
+> 구매 취소 요청 API(V1) 응답을 그대로 전달
+```json
+HTTP/1.1 200 OK
+
+{
+  "receipt_id": 7,
+  "purchased_date": "2018-11-12T13:12:12+0900",
+  "purchase_cancels": [
+    {
+      "category": 100,
+      "code": 1,
+      "price": 1000,
+      "type": "ICED",
+      "size": "SMALL",
+      "count": 5
+    },
+    {
+      "category": 200,
+      "code": 8,
+      "price": 1500,
+      "type": "HOT",
+      "size": "REGULAR",
+      "count": 1
+    }
+  ]
 }
 ```
