@@ -495,7 +495,7 @@ ws /completed/orders
  * 대기 중인 주문 취소
  * 완료된 주문 취소(취소 대상을 완료 시킨 케이스
 ```http
-ws /api/complete/order/{receipt_id}
+ws /api/cancel/order/{receipt_id}
 ```
 
 #### Request Parameter
