@@ -581,7 +581,7 @@ HTTP/1.1 200 OK
 사용자의 비밀번호를 확인한다
 
 ```http
-POST /api/users/check_pwd
+POST /api/caffe/users/check_pwd
 ```
 
 #### Request Body
