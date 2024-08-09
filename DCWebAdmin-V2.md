@@ -5,24 +5,6 @@
 
 
 
-## API 에러
-* 제공하는 모든 API의 HTTP Status 200이면 성공이다. 
-* API의 Response Http Status가 200이면 각각의 API에서 정의된 응답이 json 형태로 전달된다.
-* Http Status 200을 제외한 3xx, 4xx, 5xx 에러는 아래와 같이 전달된다.
-
-Name  |type  |Description
-------|------|-----------
-code  |int   |Reservd. 확장이 필요하면 사용, 현재는 HTTP STATUS가 전달 
-reason|string|에러 이유
-
-```json
-{
-    "code": 500,
-    "reason": "unknown exception"
-}
-```
-
-
 ## 시나리오1. 사용자 등록
 **V2 변경 내역**
 * 사용자 등록 시 기존 RFID 외 직원ID 추가 등록
