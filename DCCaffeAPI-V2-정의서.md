@@ -10,6 +10,7 @@
 |2024-07-26|- 일회용 구매목록 URI 생성 요청 API 업데이트 (employeeid 추가) | 정병옥 |
 |2024-08-06|- 신규 API 추가 <br>- 제조 대기 중 취소<br>- ~제조 접수 시 Queue 적재~ (구매등록 V2 에서 호출) | 명성 |
 |2024-08-08|- 신규 API 추가 <br>- 사용자 비밀번호 확인| 명성 |
+|2024-08-09|- 사용자 비밀번호 확인 API 주소 변경 <br>- ~/users/check_pwd~ -> /users/auth/password | 명성 |
 
 ## API Version 
 * [API Versioning 3가지 방법 - 참고 자료](https://restfulapi.net/versioning/)
@@ -582,7 +583,7 @@ HTTP/1.1 200 OK
 사용자의 ID와 사용자가 입력한 비밀번호가 일치하는지 확인한다.
 
 ```http
-POST /api/caffe/users/check_pwd
+POST /api/caffe/users/auth/password
 ```
 
 #### Request Body
