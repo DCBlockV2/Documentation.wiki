@@ -411,7 +411,7 @@ HTTP/1.1 200 OK
  <br>-> Kitchen Display에서 주문 정보를 완료 클릭하면 Kitchen Display에서 CaffeAPI로 'POST /purchases/purchase/receipt/{receipt_id}' 호출되고 완료됨.
 
 ```http
-POST /purchases/purchase/register/{receipt_id}
+POST /purchases/purchase/receipt/{receipt_id}/order
 ```
 #### Request Body
 Key          |Type |Description
