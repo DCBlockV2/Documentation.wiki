@@ -422,11 +422,12 @@ purchase_type|int  |0: ~월말구매~ 급여공제, 1: 손님구매
 Content-Type: application/json; charset=utf-8
 
 {
+   "rfid":"hashed value",
+   "employeeid":"hashed value",
    "receipt_id":7,
    "name":"홍길동",
    "company":"digicap",
    "date":"2018-11-12T14:30:20+0900",
-
    "purchase_type":0,
    "purchases":[
       {
