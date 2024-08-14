@@ -65,10 +65,10 @@ reason|string|에러 이유
 ```
 1. Kitchen API Server WebSocket end-point
 http://IP:PORT/wss/kitchen/{Pub/Sub_URL}
-  1.1. 주문 확인(Subscribe)
-  http://IP:PORT/wss/kitchen/order/{channel}
-  1.2. 주문 요청(Publish)
-  http://IP:PORT/wss/kitchen/api/{request}/**
+  1.1. Subscribe
+  http://IP:PORT/wss/kitchen/sub/{channel}
+  1.2. Publish
+  http://IP:PORT/wss/kitchen/pub/{channel}
 // TODO: 기타 하위 경로별 용도 정의
 // Ex. Notification, http://IP:PORT/wss/kitchen/noti/{user_id}/{order_id} ?
 ```
