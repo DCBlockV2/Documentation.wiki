@@ -3,7 +3,7 @@
 |-|-|-
 |2024-07-23|- Kiosk 시나리오 추가<br>- 영수증 번호 요청 V2 API<br>- 얼굴인증 V2 API 추가|정병옥|
 |2024-07-24|- Secuface USB 연동 방식 결정<br>- Kiosk 시나리오 반영<br>- 수정/신규API 없음|정병옥|
-|2024-07-26|- 구매 등록 V2 API 추가 | 정병옥 |
+|2024-07-26|- 구매 주문 V2 API 추가 | 정병옥 |
 |2024-07-26|- 영수증 번호 요청 API 업데이트 (employeeid 추가) | 정병옥 |
 |2024-07-26|- 구매 취소 요청 API 업데이트 (employeeid 추가) | 정병옥 |
 |2024-07-26|- 누적 총액 요청 API 업데이트 (employeeid 추가) | 정병옥 |
@@ -170,9 +170,9 @@ sequenceDiagram
     Customer->>+Kiosk: 메뉴선택/완료 클릭
     rect rgb(255, 236, 161)        
     Note over Kiosk,DCCaffeAPI: (주문 등록V2) = 구매요청 api request/response 동일
-    Kiosk->>+DCCaffeAPI: (구매 등록V2) /purchases/purchase/register/{receipt_id}
+    Kiosk->>+DCCaffeAPI: (구매 주문V2) /purchases/purchase/register/{receipt_id}
     DCCaffeAPI->>+SQS: 메시지큐에 주문 저장 {이름,품목정보,receipt_id}
-    DCCaffeAPI-->>-Kiosk: (구매 등록V2) 응답 -> 화면에 구매 정보 출력 (손님 할일 끝.)
+    DCCaffeAPI-->>-Kiosk: (구매 주V2) 응답 -> 화면에 구매 정보 출력 (손님 할일 끝.)
     end
     
     SQS->>+kitchenAPI: 주문 수신
@@ -192,7 +192,7 @@ sequenceDiagram
   * [메뉴 목록 조회](https://github.com/DCBlockV2/Documentation/wiki/DCCaffeAPI-V2-%EC%A0%95%EC%9D%98%EC%84%9C#%EB%A9%94%EB%89%B4-%EB%AA%A9%EB%A1%9D-%EC%A1%B0%ED%9A%8C) ![](https://img.shields.io/badge/status-up-brightgreen.svg)
   * [영수증 번호 요청 (업데이트)](https://github.com/DCBlockV2/Documentation/wiki/DCCaffeAPI-V2-%EC%A0%95%EC%9D%98%EC%84%9C#%EC%98%81%EC%88%98%EC%A6%9D-%EB%B2%88%ED%98%B8-%EC%9A%94%EC%B2%AD-%EC%97%85%EB%8D%B0%EC%9D%B4%ED%8A%B8) ![](https://img.shields.io/badge/status-up-brightgreen.svg)
   * [구매 요청](https://github.com/DCBlockV2/Documentation/wiki/DCCaffeAPI-V2-%EC%A0%95%EC%9D%98%EC%84%9C#%EA%B5%AC%EB%A7%A4-%EC%9A%94%EC%B2%AD) ![](https://img.shields.io/badge/status-up-brightgreen.svg)
-  * [구매 등록 V2](https://github.com/DCBlockV2/Documentation/wiki/DCCaffeAPI-V2-%EC%A0%95%EC%9D%98%EC%84%9C#%EA%B5%AC%EB%A7%A4-%EB%93%B1%EB%A1%9D-v2)
+  * [구매 주 V2](https://github.com/DCBlockV2/Documentation/wiki/DCCaffeAPI-V2-%EC%A0%95%EC%9D%98%EC%84%9C#%EA%B5%AC%EB%A7%A4-%EB%93%B1%EB%A1%9D-v2)
   * [구매 취소 요청 (업데이트)](https://github.com/DCBlockV2/Documentation/wiki/DCCaffeAPI-V2-%EC%A0%95%EC%9D%98%EC%84%9C#%EA%B5%AC%EB%A7%A4-%EC%B7%A8%EC%86%8C-%EC%9A%94%EC%B2%AD-%EC%97%85%EB%8D%B0%EC%9D%B4%ED%8A%B8) ![](https://img.shields.io/badge/status-up-brightgreen.svg)
   * [누적 총액 요청 (업데이트)](https://github.com/DCBlockV2/Documentation/wiki/DCCaffeAPI-V2-%EC%A0%95%EC%9D%98%EC%84%9C#%EB%88%84%EC%A0%81-%EC%B4%9D%EC%95%A1-%EC%9A%94%EC%B2%AD-%EC%97%85%EB%8D%B0%EC%9D%B4%ED%8A%B8) ![](https://img.shields.io/badge/status-up-brightgreen.svg)
   * [일회용 구매목록 URI 생성 요청 (업데이트)](https://github.com/DCBlockV2/Documentation/wiki/DCCaffeAPI-V2-%EC%A0%95%EC%9D%98%EC%84%9C#%EC%9D%BC%ED%9A%8C%EC%9A%A9-%EA%B5%AC%EB%A7%A4%EB%AA%A9%EB%A1%9D-uri-%EC%83%9D%EC%84%B1-%EC%9A%94%EC%B2%AD-%EC%97%85%EB%8D%B0%EC%9D%B4%ED%8A%B8) ![](https://img.shields.io/badge/status-up-brightgreen.svg)
@@ -405,7 +405,7 @@ HTTP/1.1 200 OK
 
 
 ***
-### 구매 등록 V2
+### 구매 주문 V2
  구매를 등록한다. (구매가 완료된 상태가 아님) 
  <br>-> 구매 정보가 Kitchen Display로 전달되고,
  <br>-> Kitchen Display에서 주문 정보를 완료 클릭하면 Kitchen Display에서 CaffeAPI로 'POST /purchases/purchase/receipt/{receipt_id}' 호출되고 완료됨.
@@ -422,25 +422,30 @@ purchase_type|int  |0: ~월말구매~ 급여공제, 1: 손님구매
 Content-Type: application/json; charset=utf-8
 
 {
-  "purchase_type": 0,
-  "purchases": [
-    {
-      "category": 100,
-      "code": 1,
-      "price": 1000,
-      "type": "HOT",
-      "size": "REGULAR",
-      "count": 5
-    },
-    {
-      "category": 200,
-      "code": 8,
-      "price": 1500,
-      "type": "HOT",
-      "size": "REGULAR",
-      "count": 1
-    }
-  ]
+   "receipt_id":7,
+   "name":"홍길동",
+   "company":"digicap",
+   "date":"2018-11-12T14:30:20+0900",
+
+   "purchase_type":0,
+   "purchases":[
+      {
+         "category":100,
+         "code":1,
+         "price":1000,
+         "type":"HOT",
+         "size":"REGULAR",
+         "count":5
+      },
+      {
+         "category":200,
+         "code":8,
+         "price":1500,
+         "type":"HOT",
+         "size":"REGULAR",
+         "count":1
+      }
+   ]
 }
 ```
 #### Response Body
