@@ -223,7 +223,7 @@ sequenceDiagram
 
 
 * 주방 디스플레이에서 필요한 Caffe API
-  * [주문 취소 API(신규)](https://github.com/DCBlockV2/Documentation/wiki/DCCaffeAPI-V2-%EC%A0%95%EC%9D%98%EC%84%9C#%EC%A0%9C%EC%A1%B0-%EB%8C%80%EA%B8%B0-%EC%A4%91-%EC%B7%A8%EC%86%8C)
+  * [주문 취소 API(신규)](https://github.com/DCBlockV2/Documentation/wiki/DCCaffeAPI-V2-%EC%A0%95%EC%9D%98%EC%84%9C#%EC%A3%BC%EB%AC%B8-%EC%B7%A8%EC%86%8C)
 
 
 
