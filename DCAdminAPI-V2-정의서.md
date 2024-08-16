@@ -150,6 +150,20 @@ DELETE /api/users/{index}
 |-|-|-
 index|사용자의 PK인 index 값|string
 
+***
+### 사용자 휴대폰번호 확인
+사용자의 휴대폰번호를 입력값과 같은지 확인한다
+
+```http
+GET /api/users/auth/password?employeeid={employeeid}&last_phone_number={last_phone_number}
+```
+
+#### Parameter
+
+**Name**    |**Type** |**Description**
+------------|---------|---------------
+`employeeid`    |String|**필수**. 사용자 Employee ID
+`last_phone_number`     |String|**필수**. 사용자 휴대폰번호 뒷자리 4자리
 
 ***
 ###  사용자의 상세 정산 조회
