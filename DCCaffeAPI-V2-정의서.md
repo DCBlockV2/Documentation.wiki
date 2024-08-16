@@ -477,7 +477,7 @@ DCCaffeAPI는 주문 정보를 SQS 메시지큐에 삽입한다.<br>
    "company":"digicap",
    "date":"2018-11-12T14:30:20+0900",
 ---v1 구매 요청 응답 정보와 동일 --------------
-   "purchases_type":0,
+   "purchase_type":0,
    "purchases":[
       {
          "category":100,
