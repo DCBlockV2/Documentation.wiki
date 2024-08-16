@@ -11,6 +11,7 @@
 |2024-08-06|- 신규 API 추가 <br>- 제조 대기 중 취소<br>- ~제조 접수 시 Queue 적재~ (구매등록 V2 에서 호출) | 명성 |
 |2024-08-08|- 신규 API 추가 <br>- 사용자 비밀번호 확인| 명성 |
 |2024-08-09|- 사용자 비밀번호 확인 API 주소 변경 <br>- ~/users/check_pwd~ -> /users/auth/password | 명성 |
+|2024-08-09|- 사용자 비밀번호 확인 API 파라미터 변경 <br>- ~password~ -> last_phone_number | 명성 |
 
 ## API Version 
 * [API Versioning 3가지 방법 - 참고 자료](https://restfulapi.net/versioning/)
@@ -587,6 +588,7 @@ HTTP/1.1 200 OK
 ### 사용자 비밀번호 확인
 키오스크에서 얼굴 인증 방식일 경우에 해당한다.
 사용자의 ID와 사용자가 입력한 비밀번호가 일치하는지 확인한다.
+- 기존 password 사용에서 휴대폰번호 뒷자리 4자리로 파라미터 변경
 
 ```http
 POST /api/caffe/users/auth/password
@@ -596,7 +598,7 @@ POST /api/caffe/users/auth/password
 ```json
 {
     "employeeid": "142cdaaa8ab744ede4064b9fb46eed945a3837ac6161f0d7187b78b4cc9cb08b",
-    "password": "0ffe1abd1a08215353c233d6e009613e95eec4253832a761af28ff37ac5a150c"
+    "last_phone_number": "0830"
 }
 ```
 
