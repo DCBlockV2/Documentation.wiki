@@ -71,8 +71,8 @@ reason|string|에러 이유
 
 ## API 목록
 * WebAdmin 에서 사용하는 Admin API
-  * [사용자 등록](https://github.com/DCBlockV2/Documentation/wiki/DCAdminAPI-V2-%EC%A0%95%EC%9D%98%EC%84%9C/_edit#%EC%82%AC%EC%9A%A9%EC%9E%90-%EB%93%B1%EB%A1%9D)
-  * [사용자 수정](https://github.com/DCBlockV2/Documentation/wiki/DCAdminAPI-V2-%EC%A0%95%EC%9D%98%EC%84%9C/_edit#%EC%82%AC%EC%9A%A9%EC%9E%90-%EC%88%98%EC%A0%95)
+  * [사용자 등록](https://github.com/DCBlockV2/Documentation/wiki/DCAdminAPI-V2-%EC%A0%95%EC%9D%98%EC%84%9C#%EC%82%AC%EC%9A%A9%EC%9E%90-%EB%93%B1%EB%A1%9D)
+  * [사용자 수정](https://github.com/DCBlockV2/Documentation/wiki/DCAdminAPI-V2-%EC%A0%95%EC%9D%98%EC%84%9C#%EC%82%AC%EC%9A%A9%EC%9E%90-%EC%88%98%EC%A0%95)
   * [사용자 삭제](https://github.com/DCBlockV2/Documentation/wiki/DCAdminAPI-V2-%EC%A0%95%EC%9D%98%EC%84%9C#%EC%82%AC%EC%9A%A9%EC%9E%90-%EC%82%AD%EC%A0%9C)
   * [사용자의 상세 정산 조회](https://github.com/DCBlockV2/Documentation/wiki/DCAdminAPI-V2-%EC%A0%95%EC%9D%98%EC%84%9C#%EC%82%AC%EC%9A%A9%EC%9E%90%EC%9D%98-%EC%83%81%EC%84%B8-%EC%A0%95%EC%82%B0-%EC%A1%B0%ED%9A%8C)
   * [월말 정산 목록 조회](https://github.com/DCBlockV2/Documentation/wiki/DCAdminAPI-V2-%EC%A0%95%EC%9D%98%EC%84%9C#%EC%A0%95%EC%82%B0-%EB%AA%A9%EB%A1%9D-%EC%A1%B0%ED%9A%8C)
