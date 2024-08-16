@@ -241,7 +241,7 @@ sequenceDiagram
     critical 주문 취소 요청 (V2)
         note left of DCKitchenAPI: 주문 상태 -> 취소
         KitchenDisplay->>+DCKitchenAPI: 주문 취소
-        DCKitchenAPI->>+DCCaffeAPI: 주문 취소
+        DCKitchenAPI->>+DCCaffeAPI: 주문 취소<br>(/purchases/purchase/receipt/{{receipt_id}}/order/cancel)
         DCCaffeAPI->>-DCKitchenAPI: 주문 쥐소 성공
         DCKitchenAPI->>+Database: Update order satatus(20)
         Database->>-DCKitchenAPI: 성공
@@ -249,13 +249,12 @@ sequenceDiagram
     option 구매 취소 요청 (V1)
         note left of DCKitchenAPI: 구매 상태 -> 취소
         KitchenDisplay->>+DCKitchenAPI: 구매 취소
-        DCKitchenAPI->>+DCCaffeAPI: 구매 취소
+        DCKitchenAPI->>+DCCaffeAPI: 구매 취소<br>(/purchases/purchase/receipt/{{receipt_id}}/cancel)
         DCCaffeAPI->>-DCKitchenAPI: 구매 쥐소 성공
         DCKitchenAPI->>+Database: Update order satatus(40)
         Database->>-DCKitchenAPI: 성공
         DCKitchenAPI->>-KitchenDisplay: 취소 성공
     end
-
 ```
 
 ***
