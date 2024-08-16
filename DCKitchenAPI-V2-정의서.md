@@ -228,21 +228,33 @@ sequenceDiagram
     deactivate Barista
 ```
 
-### 구매 취소
+### 주문/구매 취소
 ```mermaid
 sequenceDiagram
-    %% autonumber
-
-    actor Emploee as 직원
-    participant Kiosk as 키오스크
     participant DCCaffeAPI as 카페API
     participant Database as 데이터베이스
     box rgb(255, 255, 234) New System
-        participant AWSSQS as AWS<br/>SQS
         participant DCKitchenAPI as 주방API
         participant KitchenDisplay as 주방<br/>디스플레이
     end
-    actor Barista as 바리스타
+
+    critical 주문 취소 요청 (V2)
+        note left of DCKitchenAPI: 주문 상태 -> 취소
+        KitchenDisplay->>+DCKitchenAPI: 주문 취소
+        DCKitchenAPI->>+DCCaffeAPI: 주문 취소
+        DCCaffeAPI->>-DCKitchenAPI: 주문 쥐소 성공
+        DCKitchenAPI->>+Database: Update order satatus(20)
+        Database->>-DCKitchenAPI: 성공
+        DCKitchenAPI->>-KitchenDisplay: 취소 성공
+    option 구매 취소 요청 (V1)
+        note left of DCKitchenAPI: 구매 상태 -> 취소
+        KitchenDisplay->>+DCKitchenAPI: 구매 취소
+        DCKitchenAPI->>+DCCaffeAPI: 구매 취소
+        DCCaffeAPI->>-DCKitchenAPI: 구매 쥐소 성공
+        DCKitchenAPI->>+Database: Update order satatus(40)
+        Database->>-DCKitchenAPI: 성공
+        DCKitchenAPI->>-KitchenDisplay: 취소 성공
+    end
 
 ```
 
@@ -263,7 +275,7 @@ sequenceDiagram
 ***
 ### 대기 주문 구독 - Subscribe
 구독 중인 채널로 대기 주문 전달.
-```http
+```
 /wss/kitchen/sub/pending/orders
 ```
 
@@ -294,7 +306,7 @@ sequenceDiagram
 ***
 ### 완료 주문 구독 - Subscribe
 구독 중인 채널로 완료 주문 전달.
-```http
+```
 /wss/kitchen/sub/completed/orders
 ```
 
@@ -327,7 +339,7 @@ sequenceDiagram
 대기 주문 구독 채널을 통해 전체 대기 주문을 다시 보내도록 요청 한다.<br>
 비동기로 refresh 작업을 호출하며 호출 성공 시 아래와 같이 응답.<br>
 완료 결과는 "대기 주문 구독"을 통해 응답 됨.
-```http
+```
 /wss/kitchen/pub/refresh/pending/orders
 ```
 
@@ -346,7 +358,7 @@ sequenceDiagram
 완료 주문 구독 채널을 통해 전체 완료 주문을 다시 보내도록 요청 한다.<br>
 비동기로 refresh 작업을 호출하며 호출 성공 시 아래와 같이 응답.<br>
 완료 결과는 "완료 주문 구독"을 통해 응답 됨.
-```ws/wss
+```
 /wss/kitchen/pub/refresh/complete/orders
 ```
 
@@ -363,7 +375,7 @@ sequenceDiagram
 ***
 ### 주문 완료 요청 - Publish
 **최종 구매 상태**(주문 처리 완료 상태)로 만들기 위해 사용. 즉, 주문한 음료나 음식이 처리되었음. 이후 고객에게 전달 필요.
-```http
+```
 /wss/kitchen/pub/order/{receipt_id}/complete
 ```
 
@@ -392,7 +404,7 @@ HTTP/1.1 200 OK
  * 대기 중인 주문 취소
  * 완료된 주문 취소
 
-```http
+```
 /wss/kitchen/pub/order/{receipt_id}/cancel
 ```
 
