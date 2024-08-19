@@ -223,8 +223,8 @@ sequenceDiagram
 
 
 
-* 주방 디스플레이에서 필요한 Caffe API
-  * [주문 취소 V2 API(신규)](https://github.com/DCBlockV2/Documentation/wiki/DCCaffeAPI-V2-%EC%A0%95%EC%9D%98%EC%84%9C#%EC%A3%BC%EB%AC%B8-%EC%B7%A8%EC%86%8C)
+* 주방 디스플레이에서 필요한 Caffe API (삭제)
+  * ~[주문 취소 V2 API(신규)](https://github.com/DCBlockV2/Documentation/wiki/DCCaffeAPI-V2-%EC%A0%95%EC%9D%98%EC%84%9C#%EC%A3%BC%EB%AC%B8-%EC%B7%A8%EC%86%8C)~
 
 
 
@@ -1296,9 +1296,16 @@ Content-Type: application/json;charset=UTF-8
 ```
 
 ***
-### 주문 취소 V2
-> 메뉴에 대한 제조 대기 중 취소를 요청한다   
-> 구매 취소와 Request Body 및 Response 는 동일하다.
+### ~주문 취소 V2 (삭제됨)~
+
+> 주문은 CaffeAPI가 MessageQueue에 넣고, KitchenAPI가 KitchenDisplay로 주문을 전달한다.
+
+> 전달한 주문을 취소할 때는 KitchenAPI로만 주문을 취소하면 된다.
+
+> ~메뉴에 대한 제조 대기 중 취소를 요청한다~
+
+> ~구매 취소와 Request Body 및 Response 는 동일하다.~
+
 ```http
 PATCH /purchases/purchase/receipt/{receipt_id}/order/cancel
 ```
