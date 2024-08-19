@@ -15,6 +15,7 @@ API v2 = 주방 Display 를 이용해 주문관련 작업을 수행하는 분기
 |2024-08-06|- API용 WebSocket publish url 수정<br>- 주문 완료 목록 API 추가|권남훈|
 |2024-08-07|- 주문 취소 요청 API 추가<br>- 구매 취소 시퀀스 다이어그램 작성<br>- 불필요한 내용 삭제|권남훈|
 |2024-08-14|- WebSocket API 경로,명칭 정리<br>- 시퀀스 다이어그램 추가, 수정|권남훈|
+|2024-08-19|- 최종 배포 형상과 문서 일치화<br>- 시퀀스 다이어그램 추가, 수정|권남훈|
 
 
 ## API Version 
@@ -62,6 +63,8 @@ reason|string|에러 이유
 * [스프링 프레임워크 브로커 구현](https://docs.spring.io/spring-framework/reference/web/websocket/stomp.html)
 ### URL 구조
 * WSS URL 구조는 http://IP:PORT/wss/{system} 이다.
+* 요청은 Publish 채널을 통해서 한다.
+* 응답은 공통 Subscribe 채널을 기본으로 하며, 필요시 Publish 채널에 대응되는 Subscribe 채널을 구독 한다.
 ```
 1. Kitchen API Server WebSocket end-point
 http://IP:PORT/wss/kitchen/{Pub/Sub_URL}
@@ -214,7 +217,7 @@ sequenceDiagram
     deactivate Barista
 ```
 
-### 주문/완료 목록
+### 주문 대기/완료 목록
 ```mermaid
 sequenceDiagram
     participant Database as dckitchen<br>데이터베이스
@@ -273,6 +276,10 @@ sequenceDiagram
 
 ***
 ## STOMP API 목록
+* Req/Res(Pub/Sub) 공통 사항
+  * ["DCaffe API 정의서.xls"의 Kitchen API 시트 참조](https://digicaps365-my.sharepoint.com/:x:/g/personal/nhkwon_digicaps_com/EZ7JUtZcT_FFhcU9DlLKJPEBV8brPjjfOh2KliUoOr7Lew?e=uxDtrE&nav=MTVfe0VBMTkxNjQ3LTRFOUQtNDg2NC04MTEzLUE3QzQ0MUVBMTM4N30)
+  * 요청은 지정된 Publish 채널을 통해서 한다.
+  * 응답은 지정된 공통 구독 채널을 기본으로 하며, 개별 응답 필요시 Publish 채널에 대응되는 Subscribe 채널을 구독 한다.
 * Kitchen Display(주방)에서 필요한 API
 주방 디스플레이에서 사용되는 API는 WebSocket STOMP를 기반으로 합니다.
   * [대기 주문 구독](https://github.com/DCBlockV2/Documentation/wiki/DCKitchenAPI-V2-%EC%A0%95%EC%9D%98%EC%84%9C) - Subscribe
@@ -289,7 +296,7 @@ sequenceDiagram
 ### 대기 주문 구독 - Subscribe
 구독 중인 채널로 대기 주문 전달.
 ```
-/wss/kitchen/sub/pending/orders
+sub /wss/kitchen/sub/pending/orders
 ```
 
 #### Request Parameter
@@ -320,7 +327,7 @@ sequenceDiagram
 ### 완료 주문 구독 - Subscribe
 구독 중인 채널로 완료 주문 전달.
 ```
-/wss/kitchen/sub/completed/orders
+sub /wss/kitchen/sub/completed/orders
 ```
 
 #### Request Parameter
@@ -353,7 +360,11 @@ sequenceDiagram
 비동기로 refresh 작업을 호출하며 호출 성공 시 아래와 같이 응답.<br>
 완료 결과는 "대기 주문 구독"을 통해 응답 됨.
 ```
-/wss/kitchen/pub/refresh/pending/orders
+- Req
+pub /wss/kitchen/pub/refresh/pending/orders
+- Res
+sub /wss/kitchen/sub/refresh/pending/orders
+sub /wss/kitchen/sub/pending/orders
 ```
 
 #### Request Parameter
@@ -372,7 +383,11 @@ sequenceDiagram
 비동기로 refresh 작업을 호출하며 호출 성공 시 아래와 같이 응답.<br>
 완료 결과는 "완료 주문 구독"을 통해 응답 됨.
 ```
-/wss/kitchen/pub/refresh/complete/orders
+- Req
+pub /wss/kitchen/pub/refresh/completed/orders
+- Res
+sub /wss/kitchen/sub/refresh/completed/orders
+sub /wss/kitchen/sub/completed/orders
 ```
 
 #### Request Parameter
@@ -389,7 +404,11 @@ sequenceDiagram
 ### 주문 완료 요청 - Publish
 **최종 구매 상태**(주문 처리 완료 상태)로 만들기 위해 사용. 즉, 주문한 음료나 음식이 처리되었음. 이후 고객에게 전달 필요.
 ```
-/wss/kitchen/pub/order/{receipt_id}/complete
+- Req
+pub /wss/kitchen/pub/order/{receipt_id}/complete
+- Res
+sub /wss/kitchen/sub/order/{receipt_id}/complete
+sub /wss/kitchen/sub/completed/orders
 ```
 
 #### Request Parameter
@@ -418,7 +437,10 @@ HTTP/1.1 200 OK
  * 완료된 주문 취소
 
 ```
-/wss/kitchen/pub/order/{receipt_id}/cancel
+- Req
+pub /wss/kitchen/pub/order/{receipt_id}/cancel
+- Res
+sub /wss/kitchen/sub/order/{receipt_id}/cancel
 ```
 
 #### Request Parameter
