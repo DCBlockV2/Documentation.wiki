@@ -1,6 +1,7 @@
 ## Revision
 |날자|내용|작성자|
 |-|-|-
+|2024-08-19| 등록된 회사 목록 조회 API 추가|명성|
 |2024-08-16| 비밀번호(휴대전화) 확인용 API 추가|명성|
 |2024-08-05| Admin API 정리|명성|
 |2024-08-01| Admin API 정리 및 수정범위 작성|명성|
@@ -77,7 +78,7 @@ reason|string|에러 이유
   * [사용자 수정](https://github.com/DCBlockV2/Documentation/wiki/DCAdminAPI-V2-%EC%A0%95%EC%9D%98%EC%84%9C#%EC%82%AC%EC%9A%A9%EC%9E%90-%EC%88%98%EC%A0%95)
   * [사용자 삭제](https://github.com/DCBlockV2/Documentation/wiki/DCAdminAPI-V2-%EC%A0%95%EC%9D%98%EC%84%9C#%EC%82%AC%EC%9A%A9%EC%9E%90-%EC%82%AD%EC%A0%9C)
   * [사용자 휴대폰번호 확인](https://github.com/DCBlockV2/Documentation/wiki/DCAdminAPI-V2-%EC%A0%95%EC%9D%98%EC%84%9C#%EC%82%AC%EC%9A%A9%EC%9E%90-%ED%9C%B4%EB%8C%80%ED%8F%B0%EB%B2%88%ED%98%B8-%ED%99%95%EC%9D%B8)
-  * [등록된 회사 목록 조회](https://github.com/DCBlockV2/Documentation/wiki/DCAdminAPI-V2-%EC%A0%95%EC%9D%98%EC%84%9C#%EC%86%90%EB%8B%98%EA%B2%B0%EC%A0%9C-%EC%A0%95%EC%82%B0-%EB%AA%A9%EB%A1%9D-%EC%A1%B0%ED%9A%8C)
+  * [등록된 회사 목록 조회](https://github.com/DCBlockV2/Documentation/wiki/DCAdminAPI-V2-%EC%A0%95%EC%9D%98%EC%84%9C#%EB%93%B1%EB%A1%9D%EB%90%9C-%ED%9A%8C%EC%82%AC-%EB%AA%A9%EB%A1%9D-%EC%A1%B0%ED%9A%8C)
   * [사용자의 상세 정산 조회](https://github.com/DCBlockV2/Documentation/wiki/DCAdminAPI-V2-%EC%A0%95%EC%9D%98%EC%84%9C#%EC%82%AC%EC%9A%A9%EC%9E%90%EC%9D%98-%EC%83%81%EC%84%B8-%EC%A0%95%EC%82%B0-%EC%A1%B0%ED%9A%8C)
   * [월말 정산 목록 조회](https://github.com/DCBlockV2/Documentation/wiki/DCAdminAPI-V2-%EC%A0%95%EC%9D%98%EC%84%9C#%EC%A0%95%EC%82%B0-%EB%AA%A9%EB%A1%9D-%EC%A1%B0%ED%9A%8C)
   * [손님결제 정산 금액 조회](https://github.com/DCBlockV2/Documentation/wiki/DCAdminAPI-V2-%EC%A0%95%EC%9D%98%EC%84%9C#%EC%86%90%EB%8B%98%EA%B2%B0%EC%A0%9C-%EC%A0%95%EC%82%B0-%EA%B8%88%EC%95%A1-%EC%A1%B0%ED%9A%8C)
