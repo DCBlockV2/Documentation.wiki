@@ -251,7 +251,7 @@ sequenceDiagram
 ```mermaid
 sequenceDiagram
     participant DCCaffeAPI as 카페API
-    participant Database as 데이터베이스
+    participant Database as dckitchen<br>데이터베이스
     box rgb(255, 255, 234) New System
         participant DCKitchenAPI as 주방API
         participant KitchenDisplay as 주방<br/>디스플레이
