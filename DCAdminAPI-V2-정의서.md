@@ -28,6 +28,7 @@ Content-Type: application/json; charset=utf-8
 http://IP:PORT/api/admin
 http://IP:PORT/api/login
 http://IP:PORT/api/users
+http://IP:PORT/api/companies
 ```
 
 ## API 에러
@@ -76,11 +77,11 @@ reason|string|에러 이유
   * [사용자 수정](https://github.com/DCBlockV2/Documentation/wiki/DCAdminAPI-V2-%EC%A0%95%EC%9D%98%EC%84%9C#%EC%82%AC%EC%9A%A9%EC%9E%90-%EC%88%98%EC%A0%95)
   * [사용자 삭제](https://github.com/DCBlockV2/Documentation/wiki/DCAdminAPI-V2-%EC%A0%95%EC%9D%98%EC%84%9C#%EC%82%AC%EC%9A%A9%EC%9E%90-%EC%82%AD%EC%A0%9C)
   * [사용자 휴대폰번호 확인](https://github.com/DCBlockV2/Documentation/wiki/DCAdminAPI-V2-%EC%A0%95%EC%9D%98%EC%84%9C#%EC%82%AC%EC%9A%A9%EC%9E%90-%ED%9C%B4%EB%8C%80%ED%8F%B0%EB%B2%88%ED%98%B8-%ED%99%95%EC%9D%B8)
+  * [등록된 회사 목록 조회](https://github.com/DCBlockV2/Documentation/wiki/DCAdminAPI-V2-%EC%A0%95%EC%9D%98%EC%84%9C#%EC%86%90%EB%8B%98%EA%B2%B0%EC%A0%9C-%EC%A0%95%EC%82%B0-%EB%AA%A9%EB%A1%9D-%EC%A1%B0%ED%9A%8C)
   * [사용자의 상세 정산 조회](https://github.com/DCBlockV2/Documentation/wiki/DCAdminAPI-V2-%EC%A0%95%EC%9D%98%EC%84%9C#%EC%82%AC%EC%9A%A9%EC%9E%90%EC%9D%98-%EC%83%81%EC%84%B8-%EC%A0%95%EC%82%B0-%EC%A1%B0%ED%9A%8C)
   * [월말 정산 목록 조회](https://github.com/DCBlockV2/Documentation/wiki/DCAdminAPI-V2-%EC%A0%95%EC%9D%98%EC%84%9C#%EC%A0%95%EC%82%B0-%EB%AA%A9%EB%A1%9D-%EC%A1%B0%ED%9A%8C)
   * [손님결제 정산 금액 조회](https://github.com/DCBlockV2/Documentation/wiki/DCAdminAPI-V2-%EC%A0%95%EC%9D%98%EC%84%9C#%EC%86%90%EB%8B%98%EA%B2%B0%EC%A0%9C-%EC%A0%95%EC%82%B0-%EA%B8%88%EC%95%A1-%EC%A1%B0%ED%9A%8C)
   * [손님결제 정산 목록 조회](https://github.com/DCBlockV2/Documentation/wiki/DCAdminAPI-V2-%EC%A0%95%EC%9D%98%EC%84%9C#%EC%86%90%EB%8B%98%EA%B2%B0%EC%A0%9C-%EC%A0%95%EC%82%B0-%EB%AA%A9%EB%A1%9D-%EC%A1%B0%ED%9A%8C)
-
 
 ***
 ### 사용자 등록
@@ -166,6 +167,72 @@ GET /api/users/auth/password?employeeid={employeeid}&last_phone_number={last_pho
 ------------|---------|---------------
 `employeeid`    |String|**필수**. 사용자 Employee ID
 `last_phone_number`     |String|**필수**. 사용자 휴대폰번호 뒷자리 4자리
+
+#### Response Body
+```http
+HTTP/1.1 200 OK
+
+// 사용자 조회 성공 시
+{
+    "code": 200,
+    "reason": "success"
+}
+
+// 사용자 조회 실패 시 (employeeid 조회 실패)
+{
+    "code": 404,
+    "reason": "can't find user"
+}
+
+// 사용자 조회 실패 시 (비밀번호 잘못입력)
+{
+    "code": 401,
+    "reason": "password is wrong"
+}
+
+```
+
+***
+###  등록된 회사 목록 조회
+> 현재 DB 내 등록된 회사 목록을 조회한다. (사용자 등록 및 수정 시 DB에 등록된 회사 사용)
+```http
+GET /api/companies
+```
+
+#### Response Body
+```http
+HTTP/1.1 200 OK
+
+[
+    {
+        "index": 1,
+        "name_en": "digicap",
+        "name_kr": "디지캡",
+        "reg_date": 1546597516889,
+        "update_date": 1546597516889,
+        "code": 1,
+        "prefix_code": "DC"
+    },
+    {
+        "index": 2,
+        "name_en": "covision",
+        "name_kr": "코비전",
+        "reg_date": 1546597527859,
+        "update_date": 1546597527859,
+        "code": 2,
+        "prefix_code": "CV"
+    },
+    {
+        "index": 3,
+        "name_en": "dreamsecurity",
+        "name_kr": "드림시큐리티",
+        "reg_date": 1722562788512,
+        "update_date": 1722562788512,
+        "code": 3,
+        "prefix_code": "DS"
+    }
+]
+```
 
 ***
 ###  사용자의 상세 정산 조회
