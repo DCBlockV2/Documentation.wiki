@@ -277,32 +277,25 @@ sequenceDiagram
 ***
 ## STOMP API 목록
 * Req/Res(Pub/Sub) 공통 사항
+  * 요청은 지정된 Publish 채널을 통해서 한다.
+  * 응답은 지정된 공통 구독 채널을 기본으로 하며, 개별 응답 필요시 Publish 채널에 대응되는 Subscribe 채널을 구독 한다.
+
+* Kitchen Display(주방)에서 필요한 API
+주방 디스플레이에서 사용되는 API는 WebSocket STOMP를 기반으로 합니다.
   * "DCaffe API 정의서.xls"의 Kitchen API 시트 참조(ver.2024-08-19)
 
   | Protocol | Method | Message Type | Publish Channel | Subscribe   Channel | note
 -- | -- | -- | -- | -- | -- | --
 End-Point |   | GET |   | /wss/kitchen |   |  
-대기 주문 구독 | WS\|WSS | - | Receive | - | /wss/kitchen/sub/pending/orders |  
-완료 주문 구독 | WS\|WSS | - | Receive | - | /wss/kitchen/sub/completed/orders |  
-대기 주문 갱신 요청 | WS\|WSS | - | Send | /wss/kitchen/pub/refresh/pending/orders | /wss/kitchen/sub/refresh/pending/orders | sub before pub
-완료 주문 갱신 요청 | WS\|WSS | - | Send | /wss/kitchen/pub/refresh/completed/orders | /wss/kitchen/sub/refresh/completed/orders | sub before pub
-주문 완료 요청 | WS\|WSS | - | Send | /wss/kitchen/pub/order/{receipt_id}/complete | /wss/kitchen/sub/order/{receipt_id}/complete | sub before pub
-주문 취소 요청 | WS\|WSS | - | Send | /wss/kitchen/pub/order/{receipt_id}/cancel | /wss/kitchen/sub/order/{receipt_id}/cancel | sub before pub
-
-
-  * 요청은 지정된 Publish 채널을 통해서 한다.
-  * 응답은 지정된 공통 구독 채널을 기본으로 하며, 개별 응답 필요시 Publish 채널에 대응되는 Subscribe 채널을 구독 한다.
-* Kitchen Display(주방)에서 필요한 API
-주방 디스플레이에서 사용되는 API는 WebSocket STOMP를 기반으로 합니다.
-  * [대기 주문 구독](https://github.com/DCBlockV2/Documentation/wiki/DCKitchenAPI-V2-%EC%A0%95%EC%9D%98%EC%84%9C) - Subscribe
-  * [완료 주문 구독](https://github.com/DCBlockV2/Documentation/wiki/DCKitchenAPI-V2-%EC%A0%95%EC%9D%98%EC%84%9C) - Subscribe
-  * [대기 주문 새로 고침 요청](https://github.com/DCBlockV2/Documentation/wiki/DCKitchenAPI-V2-%EC%A0%95%EC%9D%98%EC%84%9C) - Publish
-  * [완료 주문 새로 고침 요청](https://github.com/DCBlockV2/Documentation/wiki/DCKitchenAPI-V2-%EC%A0%95%EC%9D%98%EC%84%9C) - Publish
-  * [주문 완료 요청](https://github.com/DCBlockV2/Documentation/wiki/DCKitchenAPI-V2-%EC%A0%95%EC%9D%98%EC%84%9C) - Publish
-  * [주문 취소 요청](https://github.com/DCBlockV2/Documentation/wiki/DCKitchenAPI-V2-%EC%A0%95%EC%9D%98%EC%84%9C) - Publish
+[대기 주문 구독](https://github.com/DCBlockV2/Documentation/wiki/DCKitchenAPI-V2-%EC%A0%95%EC%9D%98%EC%84%9C) - Subscribe | WS\|WSS | - | Receive | - | /wss/kitchen/sub/pending/orders |  
+[완료 주문 구독](https://github.com/DCBlockV2/Documentation/wiki/DCKitchenAPI-V2-%EC%A0%95%EC%9D%98%EC%84%9C) - Subscribe | WS\|WSS | - | Receive | - | /wss/kitchen/sub/completed/orders |  
+[대기 주문 새로 고침 요청](https://github.com/DCBlockV2/Documentation/wiki/DCKitchenAPI-V2-%EC%A0%95%EC%9D%98%EC%84%9C) - Publish | WS\|WSS | - | Send | /wss/kitchen/pub/refresh/pending/orders | /wss/kitchen/sub/refresh/pending/orders | sub before pub
+[완료 주문 새로 고침 요청](https://github.com/DCBlockV2/Documentation/wiki/DCKitchenAPI-V2-%EC%A0%95%EC%9D%98%EC%84%9C) - Publish | WS\|WSS | - | Send | /wss/kitchen/pub/refresh/completed/orders | /wss/kitchen/sub/refresh/completed/orders | sub before pub
+[주문 완료 요청](https://github.com/DCBlockV2/Documentation/wiki/DCKitchenAPI-V2-%EC%A0%95%EC%9D%98%EC%84%9C) - Publish | WS\|WSS | - | Send | /wss/kitchen/pub/order/{receipt_id}/complete | /wss/kitchen/sub/order/{receipt_id}/complete | sub before pub
+[주문 취소 요청](https://github.com/DCBlockV2/Documentation/wiki/DCKitchenAPI-V2-%EC%A0%95%EC%9D%98%EC%84%9C) - Publish | WS\|WSS | - | Send | /wss/kitchen/pub/order/{receipt_id}/cancel | /wss/kitchen/sub/order/{receipt_id}/cancel | sub before pub
 
 * 백오피스에서 필요한 Ktichen API
-  * 없음(SQS monitoring or management 기능 필요시 추후 고려).
+  * 없음(필요시 추후 고려).
 
 ***
 ### 대기 주문 구독 - Subscribe
