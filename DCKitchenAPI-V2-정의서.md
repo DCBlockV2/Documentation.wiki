@@ -104,7 +104,7 @@ etc...
     * [메시지 가져오기 (ReceiveMessage)](https://docs.aws.amazon.com/ko_kr/AWSSimpleQueueService/latest/APIReference/API_ReceiveMessage.html)
     * [메시지 삭제하기 (DeleteMessage)](https://docs.aws.amazon.com/ko_kr/AWSSimpleQueueService/latest/APIReference/API_DeleteMessage.html)
     * [메시지 가져오기 취소 (ChangeMessageVisibility)](https://docs.aws.amazon.com/ko_kr/AWSSimpleQueueService/latest/APIReference/API_ChangeMessageVisibility.html)
-([모든 기능 보기](https://docs.aws.amazon.com/ko_kr/AWSSimpleQueueService/latest/APIReference/API_Operations.html))
+  * [모든 기능 보기](https://docs.aws.amazon.com/ko_kr/AWSSimpleQueueService/latest/APIReference/API_Operations.html)
 
 ***
 ## 주문서 메시지 포멧
@@ -149,16 +149,13 @@ sequenceDiagram
     Emploee->>Kiosk: 메뉴 선택
     Emploee->>Kiosk: 구매 결정
 
-    Note over Kiosk: V2 API - 구매 등록
-    Kiosk->>+DCCaffeAPI: 주문 요청
+    Note over Kiosk: V2 API - 구매 주문 V2
+    Kiosk->>+DCCaffeAPI: 구매 주문 요청
 
     DCCaffeAPI->>+AWSSQS: 전자 주문서 발행
     AWSSQS->>-DCCaffeAPI: 발행 성공 응답
-    %% DCCaffeAPI->>+Database: 주문 내역 저장(구매 상태X)
-    %% note right of Database: purchase_type<br>-2 : Application, PURCHASE_TYPE_DEFAULT<br>-1 : PURCHASE_TYPE_ALL<br>0 : 급여공제, PURCHASE_TYPE_MONTH<br>1 : 손님구매, PURCHASE_TYPE_GUEST<br>2 : -
-    %% Database->>-DCCaffeAPI: 저장 성공
 
-    DCCaffeAPI->>-Kiosk: 주문 요청 응답
+    DCCaffeAPI->>-Kiosk: 구매 주문 요청 응답
     Kiosk->>Emploee: 주문 완료
     deactivate Kiosk
 
@@ -169,16 +166,16 @@ sequenceDiagram
     rect rgb(240, 255, 240)
         critical 
         activate DCKitchenAPI
-        KitchenDisplay->>DCKitchenAPI: 대기 주문 구독<br>(WSS://)
+        KitchenDisplay->>DCKitchenAPI: 대기 주문 구독<br>(WS/WSS)
         DCKitchenAPI->>KitchenDisplay: 구독 성공
         alt Trigger
-            KitchenDisplay-)+DCKitchenAPI: 전체 대기 주문 전달 요청<br>(WSS://)<br>- 수동 요청<br>- WebSocket Initialize
+            KitchenDisplay-)+DCKitchenAPI: 전체 대기 주문 전달 요청<br>(WS/WSS)<br>- 수동 요청<br>- WebSocket Initialize
             DCKitchenAPI-)-KitchenDisplay: 성공
         end
             loop 주문 목록 전달
                 DCKitchenAPI->>+AWSSQS: 주문 대기 목록 조회
                 AWSSQS->>-DCKitchenAPI: 주문 대기 목록 응답(type:append)
-                DCKitchenAPI->>+KitchenDisplay: 주문 목록 전달<br>(WSS://)
+                DCKitchenAPI->>+KitchenDisplay: 주문 목록 전달<br>(WS/WSS)
                 KitchenDisplay->>-KitchenDisplay: 주문 표시
                 
             end
@@ -196,14 +193,7 @@ sequenceDiagram
         Barista->>+KitchenDisplay: 완료 선택
         deactivate Barista
 
-        KitchenDisplay->>+DCKitchenAPI: 주문 완료 요청<br>(WSS://)
-        %% alt 직접 상태 변경
-        %%     DCKitchenAPI->>+Database: 상태 업데이트
-        %%     Database->>-DCKitchenAPI: 업데이트 성공
-        %% else DCCaffeAPI 호출
-        %%     DCKitchenAPI->>+DCCaffeAPI: 구매 완료 요청
-        %%     DCCaffeAPI->>-DCKitchenAPI: 구매 완료 응답
-        %% end
+        KitchenDisplay->>+DCKitchenAPI: 주문 완료 요청<br>(WS/WSS)
         rect rgb(244, 244, 244)
             DCKitchenAPI->>+DCCaffeAPI: 구매 완료 요청
             note over DCCaffeAPI: V1 API - 구매요청
@@ -211,14 +201,10 @@ sequenceDiagram
             Database->>-DCCaffeAPI: 저장 성공
             DCCaffeAPI->>-DCKitchenAPI: 구매 완료 응답
         end
-        DCKitchenAPI->>+AWSSQS: 대기 주문 삭제
-        AWSSQS->>-DCKitchenAPI: 삭제 성공
-        alt (옵션)<br>별도의 완료 대기열 관리
-            DCKitchenAPI->>+AWSSQS: 완료 대기열에 저장
-            note left of AWSSQS: 일정 시간 저장,<br>취소or완료 모니터링
-            AWSSQS->>-DCKitchenAPI: 완료 대기열에 저장
-        end
-        DCKitchenAPI->>-KitchenDisplay: 주문 완료 응답
+        DCKitchenAPI->>+Database: 주문 상태 변경<br>Update order satatus(30)
+        Database->>-DCKitchenAPI: 업데이트 응답
+        DCKitchenAPI->>-KitchenDisplay: 개별 주문 완료 채널로 주문 완료 요청 결과 응답(Publish)
+        DCKitchenAPI->>KitchenDisplay: 주문 완료 목록 전달(Publish)
         KitchenDisplay->>-Barista: 주문 사라짐
     end
 
@@ -226,6 +212,36 @@ sequenceDiagram
 
     Barista->>Emploee: 음료 전달
     deactivate Barista
+```
+
+### 주문/완료 목록
+```mermaid
+sequenceDiagram
+    participant Database as dckitchen<br>데이터베이스
+    box rgb(255, 255, 234) New System
+        participant DCKitchenAPI as 주방API
+        participant KitchenDisplay as 주방<br/>디스플레이
+    end
+
+    critical 주문 대기 목록 요청 (V2)
+        note right of DCKitchenAPI: Kitchen API 구독 채널 참조
+        KitchenDisplay->>+DCKitchenAPI: 대기 주문 갱신 요청(Pub)<br>(/wss/kitchen/pub/refresh/pending/orders)
+        DCKitchenAPI->>+Database: Select order satatus(10)
+        Database->>-DCKitchenAPI: result
+        opt: 필요시 구독
+            DCKitchenAPI->>KitchenDisplay: 갱신 요청 응답(Pub)<br>(/wss/kitchen/sub/refresh/pending/orders)
+        end
+        DCKitchenAPI->>-KitchenDisplay: 당일 전체 대기 목록 응답(Pub)<br>(/wss/kitchen/sub/pending/orders)
+    option 주문 완료 목록 요청 (V2)
+        note right of DCKitchenAPI: Kitchen API 구독 채널 참조
+        KitchenDisplay->>+DCKitchenAPI: 완료 주문 갱신 요청(Pub)<br>(/wss/kitchen/pub/refresh/completed/orders)
+        DCKitchenAPI->>+Database: Select order satatus(30)
+        Database->>-DCKitchenAPI: result
+        opt: 필요시 구독
+            DCKitchenAPI->>KitchenDisplay: 갱신 요청 응답(Pub)<br>(/wss/kitchen/sub/refresh/pending/orders)
+        end
+        DCKitchenAPI->>-KitchenDisplay: 당일 전체 완료 목록 응답(Pub)<br>(/wss/kitchen/sub/completed/orders)
+    end
 ```
 
 ### 주문/구매 취소
@@ -241,8 +257,6 @@ sequenceDiagram
     critical 주문 취소 요청 (V2)
         note left of DCKitchenAPI: 주문 상태 -> 취소
         KitchenDisplay->>+DCKitchenAPI: 주문 취소
-        DCKitchenAPI->>+DCCaffeAPI: 주문 취소<br>(/purchases/purchase/receipt/{{receipt_id}}/order/cancel)
-        DCCaffeAPI->>-DCKitchenAPI: 주문 쥐소 성공
         DCKitchenAPI->>+Database: Update order satatus(20)
         Database->>-DCKitchenAPI: 성공
         DCKitchenAPI->>-KitchenDisplay: 취소 성공
