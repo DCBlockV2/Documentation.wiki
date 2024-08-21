@@ -281,18 +281,28 @@ sequenceDiagram
   * 응답은 지정된 공통 구독 채널을 기본으로 하며, 개별 응답 필요시 Publish 채널에 대응되는 Subscribe 채널을 구독 한다.
 
 * Kitchen Display(주방)에서 필요한 API
-주방 디스플레이에서 사용되는 API는 WebSocket STOMP를 기반으로 합니다.
-  * "DCaffe API 정의서.xls"의 Kitchen API 시트 참조(ver.2024-08-19)
+주방 디스플레이에서 사용되는 API는 WebSocket STOMP 기반과 REST 기반 두 가지로 합니다.
+  * "DCaffe API 정의서.xls"의 Kitchen API 시트 참조(ver.2024-08-20)
 
-  | Protocol | Method | Message Type | Publish Channel | Subscribe   Channel | note
+**[WebScoket   STOMP API]**
+  | Protocol | Publish Channel | Subscribe   Channel | note
+-- | -- | -- | -- | --
+End-Point |   |   | /wss/kitchen |   |  
+[대기 주문 구독](https://github.com/DCBlockV2/Documentation/wiki/DCKitchenAPI-V2-%EC%A0%95%EC%9D%98%EC%84%9C) - Subscribe | WS\|WSS | - | /wss/kitchen/sub/pending/orders |  
+[완료 주문 구독](https://github.com/DCBlockV2/Documentation/wiki/DCKitchenAPI-V2-%EC%A0%95%EC%9D%98%EC%84%9C) - Subscribe | WS\|WSS | - | /wss/kitchen/sub/completed/orders |  
+~~[대기 주문 새로 고침 요청](https://github.com/DCBlockV2/Documentation/wiki/DCKitchenAPI-V2-%EC%A0%95%EC%9D%98%EC%84%9C) - Publish~~ | ~~WS\|WSS~~ | ~~/wss/kitchen/pub/refresh/pending/orders~~ | ~~/wss/kitchen/sub/refresh/pending/orders~~ | ~~sub before pub~~
+~~[완료 주문 새로 고침 요청](https://github.com/DCBlockV2/Documentation/wiki/DCKitchenAPI-V2-%EC%A0%95%EC%9D%98%EC%84%9C) - Publish~~ | ~~WS\|WSS~~ | ~~/wss/kitchen/pub/refresh/completed/orders~~ | ~~/wss/kitchen/sub/refresh/completed/orders~~ | ~~sub before pub~~
+~~[주문 완료 요청](https://github.com/DCBlockV2/Documentation/wiki/DCKitchenAPI-V2-%EC%A0%95%EC%9D%98%EC%84%9C) - Publish~~ | ~~WS\|WSS~~ | ~~/wss/kitchen/pub/order/{receipt_id}/complete~~ | ~~/wss/kitchen/sub/order/{receipt_id}/complete~~ | ~~sub before pub~~
+~~[주문 취소 요청](https://github.com/DCBlockV2/Documentation/wiki/DCKitchenAPI-V2-%EC%A0%95%EC%9D%98%EC%84%9C) - Publish~~ | ~~WS\|WSS~~ | ~~/wss/kitchen/pub/order/{receipt_id}/cancel~~ | ~~/wss/kitchen/sub/order/{receipt_id}/cancel~~ | ~~sub before pub~~
+
+**[REST API]**
+API 이름 | Protocol | Method | URI | 설명 | 내/외부 연결 | note 
 -- | -- | -- | -- | -- | -- | --
-End-Point |   | GET |   | /wss/kitchen |   |  
-[대기 주문 구독](https://github.com/DCBlockV2/Documentation/wiki/DCKitchenAPI-V2-%EC%A0%95%EC%9D%98%EC%84%9C) - Subscribe | WS\|WSS | - | Receive | - | /wss/kitchen/sub/pending/orders |  
-[완료 주문 구독](https://github.com/DCBlockV2/Documentation/wiki/DCKitchenAPI-V2-%EC%A0%95%EC%9D%98%EC%84%9C) - Subscribe | WS\|WSS | - | Receive | - | /wss/kitchen/sub/completed/orders |  
-[대기 주문 새로 고침 요청](https://github.com/DCBlockV2/Documentation/wiki/DCKitchenAPI-V2-%EC%A0%95%EC%9D%98%EC%84%9C) - Publish | WS\|WSS | - | Send | /wss/kitchen/pub/refresh/pending/orders | /wss/kitchen/sub/refresh/pending/orders | sub before pub
-[완료 주문 새로 고침 요청](https://github.com/DCBlockV2/Documentation/wiki/DCKitchenAPI-V2-%EC%A0%95%EC%9D%98%EC%84%9C) - Publish | WS\|WSS | - | Send | /wss/kitchen/pub/refresh/completed/orders | /wss/kitchen/sub/refresh/completed/orders | sub before pub
-[주문 완료 요청](https://github.com/DCBlockV2/Documentation/wiki/DCKitchenAPI-V2-%EC%A0%95%EC%9D%98%EC%84%9C) - Publish | WS\|WSS | - | Send | /wss/kitchen/pub/order/{receipt_id}/complete | /wss/kitchen/sub/order/{receipt_id}/complete | sub before pub
-[주문 취소 요청](https://github.com/DCBlockV2/Documentation/wiki/DCKitchenAPI-V2-%EC%A0%95%EC%9D%98%EC%84%9C) - Publish | WS\|WSS | - | Send | /wss/kitchen/pub/order/{receipt_id}/cancel | /wss/kitchen/sub/order/{receipt_id}/cancel | sub before pub
+[대기 주문 새로고침 요청](https://github.com/DCBlockV2/Documentation/wiki/DCKitchenAPI-V2-%EC%A0%95%EC%9D%98%EC%84%9C) | HTTP/HTTPS | GET | /api/kitchen/refresh/pending/orders |  | - | 
+[완료 주문 새로고침 요청](https://github.com/DCBlockV2/Documentation/wiki/DCKitchenAPI-V2-%EC%A0%95%EC%9D%98%EC%84%9C) | HTTP/HTTPS | GET | /api/kitchen/refresh/completed/orders |  | - | 
+[주문 완료 요청](https://github.com/DCBlockV2/Documentation/wiki/DCKitchenAPI-V2-%EC%A0%95%EC%9D%98%EC%84%9C) | HTTP/HTTPS | GET | /api/kitchen/order/{receipt_id}/complete |  | (내부) CAFFE API | 
+[주문 취소 요청](https://github.com/DCBlockV2/Documentation/wiki/DCKitchenAPI-V2-%EC%A0%95%EC%9D%98%EC%84%9C) | HTTP/HTTPS | GET | /api/kitchen/order/{receipt_id}/cancel |  | (내부) CAFFE API | 
+[주문 목록 요청](https://github.com/DCBlockV2/Documentation/wiki/DCKitchenAPI-V2-%EC%A0%95%EC%9D%98%EC%84%9C) | HTTP/HTTPS | GET | /api/kitchen/order/list/{order_status} | 상태별 주문 목록 | - | 미개발 상태, 디스플레이 앱 도입시
 
 * 백오피스에서 필요한 Ktichen API
   * 없음(필요시 추후 고려).
@@ -318,7 +328,7 @@ sub /wss/kitchen/sub/pending/orders
 #### Response Example
 ```json
 {
-    "type": "append",
+    "type": "put",
     "orders": [
         {
             // DCCaffeAPIServer 영수증 데이터 포맷과 동일
@@ -360,16 +370,15 @@ sub /wss/kitchen/sub/completed/orders
 ```
 
 ***
-### 대기 주문 새로 고침 요청 - Publish
+### 대기 주문 새로 고침 요청 - ~Publish~ -> REST, GET
 대기 주문 구독 채널을 통해 전체 대기 주문을 다시 보내도록 요청 한다.<br>
-비동기로 refresh 작업을 호출하며 호출 성공 시 아래와 같이 응답.<br>
-완료 결과는 "대기 주문 구독"을 통해 응답 됨.
+refresh 작업을 호출하며 호출 성공 시 아래와 같이 응답.<br>
+전체 대기 주문 목록은 "대기 주문 구독"을 통해 응답 됨.
 ```
-- Req
-pub /wss/kitchen/pub/refresh/pending/orders
-- Res
-sub /wss/kitchen/sub/refresh/pending/orders
-sub /wss/kitchen/sub/pending/orders
+(Deprecated) pub /wss/kitchen/pub/refresh/pending/orders
+(Deprecated) sub /wss/kitchen/sub/refresh/pending/orders
+(Deprecated) sub /wss/kitchen/sub/pending/orders
+GET /api/kitchen/refresh/pending/orders
 ```
 
 #### Request Parameter
@@ -383,16 +392,15 @@ sub /wss/kitchen/sub/pending/orders
 ```
 
 ***
-### 완료 주문 새로 고침 요청 - Publish
+### 완료 주문 새로 고침 요청 - ~~Publish~~ -> REST, GET
 완료 주문 구독 채널을 통해 전체 완료 주문을 다시 보내도록 요청 한다.<br>
-비동기로 refresh 작업을 호출하며 호출 성공 시 아래와 같이 응답.<br>
-완료 결과는 "완료 주문 구독"을 통해 응답 됨.
+refresh 작업을 호출하며 호출 성공 시 아래와 같이 응답.<br>
+완료 주문 목록은 "완료 주문 구독"을 통해 응답 됨.
 ```
-- Req
-pub /wss/kitchen/pub/refresh/completed/orders
-- Res
-sub /wss/kitchen/sub/refresh/completed/orders
-sub /wss/kitchen/sub/completed/orders
+(Deprecated) pub /wss/kitchen/pub/refresh/completed/orders
+(Deprecated) sub /wss/kitchen/sub/refresh/completed/orders
+(Deprecated) sub /wss/kitchen/sub/completed/orders
+GET /api/kitchen/refresh/completed/orders
 ```
 
 #### Request Parameter
@@ -406,14 +414,13 @@ sub /wss/kitchen/sub/completed/orders
 ```
 
 ***
-### 주문 완료 요청 - Publish
+### 주문 완료 요청 - ~~Publish~~ -> REST, GET
 **최종 구매 상태**(주문 처리 완료 상태)로 만들기 위해 사용. 즉, 주문한 음료나 음식이 처리되었음. 이후 고객에게 전달 필요.
 ```
-- Req
-pub /wss/kitchen/pub/order/{receipt_id}/complete
-- Res
-sub /wss/kitchen/sub/order/{receipt_id}/complete
-sub /wss/kitchen/sub/completed/orders
+(Deprecated) pub /wss/kitchen/pub/order/{receipt_id}/complete
+(Deprecated) sub /wss/kitchen/sub/order/{receipt_id}/complete
+(Deprecated) sub /wss/kitchen/sub/completed/orders
+/api/kitchen/order/{receipt_id}/complete
 ```
 
 #### Request Parameter
@@ -435,17 +442,16 @@ HTTP/1.1 200 OK
 ```
 
 ***
-### 주문 취소 요청 - Publish
+### 주문 취소 요청 - ~~Publish~~ -> REST, GET
 주문을 취소한다.
 주문 취소 대상은 아래 두 가지로 분류 된다.
  * 대기 중인 주문 취소
  * 완료된 주문 취소
 
 ```
-- Req
-pub /wss/kitchen/pub/order/{receipt_id}/cancel
-- Res
-sub /wss/kitchen/sub/order/{receipt_id}/cancel
+(Deprecated) pub /wss/kitchen/pub/order/{receipt_id}/cancel
+(Deprecated) sub /wss/kitchen/sub/order/{receipt_id}/cancel
+/api/kitchen/order/{receipt_id}/cancel
 ```
 
 #### Request Parameter
@@ -454,12 +460,12 @@ sub /wss/kitchen/sub/order/{receipt_id}/cancel
 `receipt_id`|integer|**필수**. url에 설정
 
 #### Response Example
-> 구매 취소 요청 API(V1) 응답을 그대로 전달
+> 구매 취소 요청 API(V1) 응답을 그대로 전달, 주문 취소의 경우도 동일하게 응답
 ```json
 HTTP/1.1 200 OK
 
 {
-  "receipt_id": 7,
+  "receipt_id": 13,
   "purchased_date": "2018-11-12T13:12:12+0900",
   "purchase_cancels": [
     {
@@ -479,5 +485,32 @@ HTTP/1.1 200 OK
       "count": 1
     }
   ]
+}
+```
+
+***
+### 주문 목록 요청 - REST, GET
+요청한 상태 별 당일의 주문 목록을 응답 한다.
+[대기, 완료, 취소]의 상태를 가진다.
+```
+GET /api/kitchen/order/list/{order_status}
+```
+
+#### Request Parameter
+**Name**  |**Type** |**Description**
+----------|---------|---------------
+`order_status`|integer|**필수**. url에 설정, [pending, complete, cancel]
+
+#### Response Example
+> 구독과 동일한 형식으로 응답
+```json
+{
+    "type": "refresh",
+    "orders": [
+        {
+            // DCCaffeAPIServer 영수증 데이터 포맷과 동일
+        },
+        ...
+    ]
 }
 ```
