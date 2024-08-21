@@ -16,6 +16,7 @@ API v2 = 주방 Display 를 이용해 주문관련 작업을 수행하는 분기
 |2024-08-07|- 주문 취소 요청 API 추가<br>- 구매 취소 시퀀스 다이어그램 작성<br>- 불필요한 내용 삭제|권남훈|
 |2024-08-14|- WebSocket API 경로,명칭 정리<br>- 시퀀스 다이어그램 추가, 수정|권남훈|
 |2024-08-19|- 최종 배포 형상과 문서 일치화<br>- 시퀀스 다이어그램 추가, 수정|권남훈|
+|2024-08-21|- 일부 WS API를 REST API 지원하도록 수정<br>- 문서-개발형상 최신화|권남훈|
 
 
 ## API Version 
@@ -302,7 +303,7 @@ API 이름 | Protocol | Method | URI | 설명 | 내/외부 연결 | note
 [완료 주문 새로고침 요청](https://github.com/DCBlockV2/Documentation/wiki/DCKitchenAPI-V2-%EC%A0%95%EC%9D%98%EC%84%9C) | HTTP/HTTPS | GET | /api/kitchen/refresh/completed/orders |  | - | 
 [주문 완료 요청](https://github.com/DCBlockV2/Documentation/wiki/DCKitchenAPI-V2-%EC%A0%95%EC%9D%98%EC%84%9C) | HTTP/HTTPS | GET | /api/kitchen/order/{receipt_id}/complete |  | (내부) CAFFE API | 
 [주문 취소 요청](https://github.com/DCBlockV2/Documentation/wiki/DCKitchenAPI-V2-%EC%A0%95%EC%9D%98%EC%84%9C) | HTTP/HTTPS | GET | /api/kitchen/order/{receipt_id}/cancel |  | (내부) CAFFE API | 
-[주문 목록 요청](https://github.com/DCBlockV2/Documentation/wiki/DCKitchenAPI-V2-%EC%A0%95%EC%9D%98%EC%84%9C) | HTTP/HTTPS | GET | /api/kitchen/order/list/{order_status} | 상태별 주문 목록 | - | 미개발 상태, 디스플레이 앱 도입시
+[주문 목록 요청](https://github.com/DCBlockV2/Documentation/wiki/DCKitchenAPI-V2-%EC%A0%95%EC%9D%98%EC%84%9C) | HTTP/HTTPS | GET | /api/kitchen/order/list/{order_status} | 상태별 목록 | - | 미개발
 
 * 백오피스에서 필요한 Ktichen API
   * 없음(필요시 추후 고려).
